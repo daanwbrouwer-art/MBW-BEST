@@ -878,52 +878,49 @@ const DECK_EXERCISES: Record<
             defaultImagePath:
               "/assets/exercises/male_ub_beg_normal_push_up.webp",
           },
-          // Hearts — Pike / Vertical Push
+          // Hearts — Push-up variations + Pike. Tester feedback: too many
+          // pikes and too few normal push-ups, so pike only on 10–12.
           Hearts: {
             cardMap: {
               2: {
-                exerciseName: "Pike Push-up",
-                imagePath: "/assets/exercises/decks/male_ub_beg_pike_push_up.webp",
+                exerciseName: "Wide Push-up",
+                imagePath: "/assets/exercises/decks/male_ub_beg_wide_push_up.webp",
                 eachLeg: false,
               },
               3: {
-                exerciseName: "Pike Push-up",
-                imagePath: "/assets/exercises/decks/male_ub_beg_pike_push_up.webp",
+                exerciseName: "Wide Push-up",
+                imagePath: "/assets/exercises/decks/male_ub_beg_wide_push_up.webp",
                 eachLeg: false,
               },
               4: {
-                exerciseName: "Pike Push-up",
-                imagePath: "/assets/exercises/decks/male_ub_beg_pike_push_up.webp",
+                exerciseName: "Wide Push-up",
+                imagePath: "/assets/exercises/decks/male_ub_beg_wide_push_up.webp",
                 eachLeg: false,
               },
               5: {
-                exerciseName: "Pike Push-up",
-                imagePath: "/assets/exercises/decks/male_ub_beg_pike_push_up.webp",
+                exerciseName: "Wide Push-up",
+                imagePath: "/assets/exercises/decks/male_ub_beg_wide_push_up.webp",
                 eachLeg: false,
               },
               6: {
-                exerciseName: "Pike Push-up",
-                imagePath: "/assets/exercises/decks/male_ub_beg_pike_push_up.webp",
+                exerciseName: "Tricep Push-up",
+                imagePath: "/assets/exercises/decks/male_ub_beg_tricep_push_up.webp",
                 eachLeg: false,
-                specialInstruction: "Feet elevated on a low surface",
               },
               7: {
-                exerciseName: "Pike Push-up",
-                imagePath: "/assets/exercises/decks/male_ub_beg_pike_push_up.webp",
+                exerciseName: "Tricep Push-up",
+                imagePath: "/assets/exercises/decks/male_ub_beg_tricep_push_up.webp",
                 eachLeg: false,
-                specialInstruction: "Feet elevated on a low surface",
               },
               8: {
-                exerciseName: "Pike Push-up",
-                imagePath: "/assets/exercises/decks/male_ub_beg_pike_push_up.webp",
+                exerciseName: "Tricep Push-up",
+                imagePath: "/assets/exercises/decks/male_ub_beg_tricep_push_up.webp",
                 eachLeg: false,
-                specialInstruction: "Feet elevated on a low surface",
               },
               9: {
-                exerciseName: "Pike Push-up",
-                imagePath: "/assets/exercises/decks/male_ub_beg_pike_push_up.webp",
+                exerciseName: "Tricep Push-up",
+                imagePath: "/assets/exercises/decks/male_ub_beg_tricep_push_up.webp",
                 eachLeg: false,
-                specialInstruction: "Feet elevated on a low surface",
               },
               // Decline pike was too hard for Advanced (tester feedback).
               10: {
