@@ -51,6 +51,7 @@ export function composeSession<T extends ComposableCard>(
   const bandCount: Record<string, number> = {};
   const picks: T[] = [];
   const used = new Set<T>();
+  let queens = 0;
   for (let n = 0; n < slots.length; n++) {
     // Only suits that still have cards count toward the balance.
     const open = suits.filter((s) => pool.some((c) => c.suit === s && !used.has(c)));
@@ -67,6 +68,9 @@ export function composeSession<T extends ComposableCard>(
         2 * (recent[`${c.exerciseName}|${band}`] ?? 0) + // rule 3: not the same as lately
         1.5 * (recent[`${c.exerciseName}|${c.rank}`] ?? 0) + // rule 3: not the same reps as lately
         0.7 * (recent[c.exerciseName] ?? 0) +
+        // Queens are the rare challenge cards: never-played-lately must not
+        // make them common (a test deal drew 3 Queens in 8 cards).
+        (c.rank === "Queen" ? 1 + 3 * queens : 0) +
         rand() * 1.2; // tie-break, so no two sessions match
       if (score < bestScore) {
         bestScore = score;
@@ -76,6 +80,7 @@ export function composeSession<T extends ComposableCard>(
     if (!best) break;
     used.add(best);
     picks.push(best);
+    if (best.rank === "Queen") queens += 1;
     suitUsed[best.suit]! += 1;
     exCount[best.exerciseName] = (exCount[best.exerciseName] ?? 0) + 1;
     const key = `${best.suit}|${rankBand(best.rank)}`;

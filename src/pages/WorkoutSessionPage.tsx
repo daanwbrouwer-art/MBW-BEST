@@ -40,6 +40,13 @@ import {
 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
+import {
+  isRestTimerOn,
+  needsWarmUp,
+  RestOverlay,
+  restSecondsFor,
+  WarmUpOverlay,
+} from "@/components/CoachOverlays";
 import { ModifierOverlay } from "../components/ModifierOverlay";
 
 interface StatPillProps {
@@ -185,6 +192,13 @@ export default function WorkoutSessionPage() {
   const { tier: equipmentTier } = useEquipmentTier();
 
   const [isPaused, setIsPaused] = useState(false);
+  const [resting, setResting] = useState(false);
+  // Warm-up before hard decks, only on a fresh start (not a resumed workout).
+  const [warmingUp, setWarmingUp] = useState(
+    () =>
+      needsWarmUp(selectedDifficulty) &&
+      useWorkoutStore.getState().elapsedSeconds === 0,
+  );
   const isActive = shuffledDeck.length > 0 && !isSummary;
   // The session clock continues from the saved training time when a workout
   // resumes (after a reload, or coming back from Home), instead of 00:00.
@@ -195,7 +209,8 @@ export default function WorkoutSessionPage() {
     () => useWorkoutStore.getState().elapsedSeconds,
   );
   const { formatted, elapsed } = useTimer(
-    isActive && !jokerActive && !isPaused,
+    // Warm-up time isn't training time; rest between cards is.
+    isActive && !jokerActive && !isPaused && !warmingUp,
     resumedSeconds,
   );
 
@@ -465,6 +480,15 @@ export default function WorkoutSessionPage() {
       markSummary();
       return;
     }
+    if (isRestTimerOn()) {
+      setResting(true);
+      return;
+    }
+    drawAfterRest();
+  };
+
+  const drawAfterRest = () => {
+    setResting(false);
     setIsAnimating(true);
     setTimeout(() => setIsAnimating(false), 600);
     drawNextCard();
@@ -900,6 +924,14 @@ export default function WorkoutSessionPage() {
         isHold={hasHoldTimer}
         onDismiss={() => setModifierOverlay({ visible: false, type: null })}
       />
+
+      {resting && (
+        <RestOverlay
+          seconds={restSecondsFor(selectedDifficulty)}
+          onDone={drawAfterRest}
+        />
+      )}
+      {warmingUp && <WarmUpOverlay onDone={() => setWarmingUp(false)} />}
 
       {/* ── Pause Modal ── */}
       <AnimatePresence>

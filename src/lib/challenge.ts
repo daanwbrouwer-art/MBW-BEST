@@ -181,7 +181,7 @@ function buildChallenge(
           ...base,
           target: 1,
           unitLabel: "sessions",
-          description: "Complete a Full Deck session (52 cards)",
+          description: "Complete a Full Deck session (50 cards)",
           isSubscriberVariant: true,
         };
       }

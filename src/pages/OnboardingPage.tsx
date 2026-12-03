@@ -460,6 +460,8 @@ function BodyMetricsStep({
           <Slider
             value={[weightKg]}
             onValueChange={([v]) => onChangeWeight(v)}
+            // A tap on the current value fires no change: it still counts as set.
+            onPointerDown={() => onChangeWeight(weightKg)}
             aria-label="Weight in kilograms"
             min={30}
             max={180}
@@ -478,6 +480,8 @@ function BodyMetricsStep({
           <Slider
             value={[heightCm]}
             onValueChange={([v]) => onChangeHeight(v)}
+            // A tap on the current value fires no change: it still counts as set.
+            onPointerDown={() => onChangeHeight(heightCm)}
             aria-label="Height in centimetres"
             min={130}
             max={220}
@@ -496,6 +500,8 @@ function BodyMetricsStep({
           <Slider
             value={[age]}
             onValueChange={([v]) => onChangeAge(v)}
+            // A tap on the current value fires no change: it still counts as set.
+            onPointerDown={() => onChangeAge(age)}
             aria-label="Age in years"
             min={16}
             max={90}
@@ -596,7 +602,7 @@ function GoalsStep({
 
 function MotivationStep({ onAutoAdvance }: { onAutoAdvance: () => void }) {
   // A real number (cards per deck) — not a made-up user count.
-  const target = 52;
+  const target = 50;
   const [count, setCount] = useState(0);
 
   useEffect(() => {
@@ -668,6 +674,8 @@ function FitnessLevelStep({
           <Slider
             value={[level]}
             onValueChange={([v]) => onChange(v)}
+            // A tap on the current value fires no change: it still counts as set.
+            onPointerDown={() => onChange(level)}
             aria-label="Fitness level"
             min={0}
             max={100}

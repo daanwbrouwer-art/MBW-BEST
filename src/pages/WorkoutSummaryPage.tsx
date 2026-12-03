@@ -685,7 +685,9 @@ export default function WorkoutSummaryPage() {
           onComplete={handleUnlockComplete}
         />
       )}
-      {showPaywall && <PaywallModal onDismiss={() => setShowPaywall(false)} />}
+      {showPaywall && (
+        <PaywallModal guest={guestMode && localStorage.getItem("mbw_user") === null} onDismiss={() => setShowPaywall(false)} />
+      )}
 
       {/* Confetti burst */}
       {hasSummary && (

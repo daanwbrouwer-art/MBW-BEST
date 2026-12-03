@@ -1000,28 +1000,28 @@ const DECK_EXERCISES: Record<
                 imagePath: "/assets/exercises/decks/male_ub_adv_normal_pull_up.webp",
                 eachLeg: false,
                 specialInstruction:
-                  "Supinated grip, full dead hang between reps",
+                  "Overhand grip, full dead hang between reps",
               },
               7: {
                 exerciseName: "Pull-up",
                 imagePath: "/assets/exercises/decks/male_ub_adv_normal_pull_up.webp",
                 eachLeg: false,
                 specialInstruction:
-                  "Supinated grip, full dead hang between reps",
+                  "Overhand grip, full dead hang between reps",
               },
               8: {
                 exerciseName: "Pull-up",
                 imagePath: "/assets/exercises/decks/male_ub_adv_normal_pull_up.webp",
                 eachLeg: false,
                 specialInstruction:
-                  "Supinated grip, full dead hang between reps",
+                  "Overhand grip, full dead hang between reps",
               },
               9: {
                 exerciseName: "Pull-up",
                 imagePath: "/assets/exercises/decks/male_ub_adv_normal_pull_up.webp",
                 eachLeg: false,
                 specialInstruction:
-                  "Supinated grip, full dead hang between reps",
+                  "Overhand grip, full dead hang between reps",
               },
               // Pull-up with Pause moved to Pro. Close Grip stays hidden for
               // men until its picture exists (hiddenExercises.ts).
@@ -1378,28 +1378,28 @@ const DECK_EXERCISES: Record<
                 imagePath: "/assets/exercises/decks/female_ub_adv_chin_up.webp",
                 eachLeg: false,
                 specialInstruction:
-                  "Supinated grip, full dead hang between reps",
+                  "Overhand grip, full dead hang between reps",
               },
               7: {
                 exerciseName: "Full Chin-up",
                 imagePath: "/assets/exercises/decks/female_ub_adv_chin_up.webp",
                 eachLeg: false,
                 specialInstruction:
-                  "Supinated grip, full dead hang between reps",
+                  "Overhand grip, full dead hang between reps",
               },
               8: {
                 exerciseName: "Full Chin-up",
                 imagePath: "/assets/exercises/decks/female_ub_adv_chin_up.webp",
                 eachLeg: false,
                 specialInstruction:
-                  "Supinated grip, full dead hang between reps",
+                  "Overhand grip, full dead hang between reps",
               },
               9: {
                 exerciseName: "Full Chin-up",
                 imagePath: "/assets/exercises/decks/female_ub_adv_chin_up.webp",
                 eachLeg: false,
                 specialInstruction:
-                  "Supinated grip, full dead hang between reps",
+                  "Overhand grip, full dead hang between reps",
               },
               10: {
                 exerciseName: "Chin-up with Pause",
@@ -8417,7 +8417,8 @@ function fisherYatesShuffle<T>(arr: T[]): T[] {
 export function cardCountToNumber(cc: CardCount): number {
   if (cc === CardCount.Ten) return 10;
   if (cc === CardCount.Twenty) return 20;
-  return 52;
+  // The full deck: 44 numbered + Queens, 2 Aces, 2 Kings, 2 Jokers.
+  return 50;
 }
 
 /**
