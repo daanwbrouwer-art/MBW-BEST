@@ -925,26 +925,24 @@ const DECK_EXERCISES: Record<
                 eachLeg: false,
                 specialInstruction: "Feet elevated on a low surface",
               },
+              // Decline pike was too hard for Advanced (tester feedback).
               10: {
-                exerciseName: "Pike Push-up Decline",
-                imagePath:
-                  "/assets/exercises/decks/male_ub_adv_declined_pike_push_up.webp",
+                exerciseName: "Pike Push-up",
+                imagePath: "/assets/exercises/decks/male_ub_beg_pike_push_up.webp",
                 eachLeg: false,
-                specialInstruction: "Feet elevated high, near-vertical pike",
+                specialInstruction: "Feet elevated on a low surface",
               },
               11: {
-                exerciseName: "Pike Push-up Decline",
-                imagePath:
-                  "/assets/exercises/decks/male_ub_adv_declined_pike_push_up.webp",
+                exerciseName: "Pike Push-up",
+                imagePath: "/assets/exercises/decks/male_ub_beg_pike_push_up.webp",
                 eachLeg: false,
-                specialInstruction: "Feet elevated high, near-vertical pike",
+                specialInstruction: "Feet elevated on a low surface",
               },
               12: {
-                exerciseName: "Pike Push-up Decline",
-                imagePath:
-                  "/assets/exercises/decks/male_ub_adv_declined_pike_push_up.webp",
+                exerciseName: "Pike Push-up",
+                imagePath: "/assets/exercises/decks/male_ub_beg_pike_push_up.webp",
                 eachLeg: false,
-                specialInstruction: "Feet elevated high, near-vertical pike",
+                specialInstruction: "Feet elevated on a low surface",
               },
             },
             queen: {
@@ -957,56 +955,32 @@ const DECK_EXERCISES: Record<
             },
             defaultImagePath: "/assets/exercises/male_ub_beg_pike_push_up.webp",
           },
-          // Diamonds — Pull-up Progression
+          // Diamonds — Row + Pull-up Progression (rows so the back isn't only pull-ups)
           Diamonds: {
             cardMap: {
               2: {
-                exerciseName: "Assisted Pull-up",
-                imagePath: "/assets/exercises/decks/male_ub_adv_normal_pull_up.webp",
+                exerciseName: "Horizontal Row",
+                imagePath: "/assets/exercises/decks/male_ub_beg_inverted_row.webp",
                 eachLeg: false,
-                specialInstruction: "use resistance band",
-                requiresEquipment: "resistanceBandLong",
-                substitute: {
-                  exerciseName: "Negative Pull-up",
-                  imagePath: "/assets/exercises/decks/male_ub_adv_normal_pull_up.webp",
-                  specialInstruction: "Jump to top, lower slowly (3-5 sec)",
-                },
+                specialInstruction: "Body parallel, low bar",
               },
               3: {
-                exerciseName: "Assisted Pull-up",
-                imagePath: "/assets/exercises/decks/male_ub_adv_normal_pull_up.webp",
+                exerciseName: "Horizontal Row",
+                imagePath: "/assets/exercises/decks/male_ub_beg_inverted_row.webp",
                 eachLeg: false,
-                specialInstruction: "use resistance band",
-                requiresEquipment: "resistanceBandLong",
-                substitute: {
-                  exerciseName: "Negative Pull-up",
-                  imagePath: "/assets/exercises/decks/male_ub_adv_normal_pull_up.webp",
-                  specialInstruction: "Jump to top, lower slowly (3-5 sec)",
-                },
+                specialInstruction: "Body parallel, low bar",
               },
               4: {
-                exerciseName: "Assisted Pull-up",
-                imagePath: "/assets/exercises/decks/male_ub_adv_normal_pull_up.webp",
+                exerciseName: "Horizontal Row",
+                imagePath: "/assets/exercises/decks/male_ub_beg_inverted_row.webp",
                 eachLeg: false,
-                specialInstruction: "use resistance band",
-                requiresEquipment: "resistanceBandLong",
-                substitute: {
-                  exerciseName: "Negative Pull-up",
-                  imagePath: "/assets/exercises/decks/male_ub_adv_normal_pull_up.webp",
-                  specialInstruction: "Jump to top, lower slowly (3-5 sec)",
-                },
+                specialInstruction: "Body parallel, low bar",
               },
               5: {
-                exerciseName: "Assisted Pull-up",
-                imagePath: "/assets/exercises/decks/male_ub_adv_normal_pull_up.webp",
+                exerciseName: "Horizontal Row",
+                imagePath: "/assets/exercises/decks/male_ub_beg_inverted_row.webp",
                 eachLeg: false,
-                specialInstruction: "use resistance band",
-                requiresEquipment: "resistanceBandLong",
-                substitute: {
-                  exerciseName: "Negative Pull-up",
-                  imagePath: "/assets/exercises/decks/male_ub_adv_normal_pull_up.webp",
-                  specialInstruction: "Jump to top, lower slowly (3-5 sec)",
-                },
+                specialInstruction: "Body parallel, low bar",
               },
               6: {
                 exerciseName: "Pull-up",
@@ -1036,23 +1010,25 @@ const DECK_EXERCISES: Record<
                 specialInstruction:
                   "Supinated grip, full dead hang between reps",
               },
+              // Pull-up with Pause moved to Pro. Close Grip stays hidden for
+              // men until its picture exists (hiddenExercises.ts).
               10: {
-                exerciseName: "Pull-up with Pause",
-                imagePath: "/assets/exercises/decks/male_ub_adv_normal_pull_up.webp",
+                exerciseName: "Close Grip Pull-up",
+                imagePath: "/assets/exercises/decks/male_ub_pro_chin_up.webp",
                 eachLeg: false,
-                specialInstruction: "2 sec hold at top",
+                specialInstruction: "Hands nearly touching at bar centre",
               },
               11: {
-                exerciseName: "Pull-up with Pause",
-                imagePath: "/assets/exercises/decks/male_ub_adv_normal_pull_up.webp",
+                exerciseName: "Chin-up",
+                imagePath: "/assets/exercises/decks/male_ub_pro_chin_up.webp",
                 eachLeg: false,
-                specialInstruction: "2 sec hold at top",
+                specialInstruction: "Underhand grip, chin over the bar",
               },
               12: {
-                exerciseName: "Pull-up with Pause",
-                imagePath: "/assets/exercises/decks/male_ub_adv_normal_pull_up.webp",
+                exerciseName: "Chin-up",
+                imagePath: "/assets/exercises/decks/male_ub_pro_chin_up.webp",
                 eachLeg: false,
-                specialInstruction: "2 sec hold at top",
+                specialInstruction: "Underhand grip, chin over the bar",
               },
             },
             queen: {
@@ -1140,11 +1116,10 @@ const DECK_EXERCISES: Record<
               },
             },
             queen: {
-              exerciseName: "Dip Slow Negative",
-              imagePath: "/assets/exercises/decks/male_ub_adv_dip_slow_negative.webp",
-              reps: 5,
-              specialInstruction:
-                "5 reps, 5-second descent, full lockout at top, 5-second descent",
+              exerciseName: "Parallel Bar Dip",
+              imagePath: "/assets/exercises/decks/male_ub_adv_deep_dip.webp",
+              reps: 12,
+              specialInstruction: "Full depth, full lockout at top",
             },
             defaultImagePath: "/assets/exercises/male_ub_adv_deep_dip.webp",
           },
@@ -1311,23 +1286,24 @@ const DECK_EXERCISES: Record<
                 eachLeg: false,
                 specialInstruction: "Feet elevated on a low surface",
               },
+              // Decline pike was too hard for Advanced (tester feedback).
               10: {
-                exerciseName: "Pike Push-up Decline",
+                exerciseName: "Pike Push-up Elevated",
                 imagePath: "/assets/exercises/decks/female_ub_adv_pike_push_up_elevated.webp",
                 eachLeg: false,
-                specialInstruction: "Feet elevated high, near-vertical pike",
+                specialInstruction: "Feet elevated on a low surface",
               },
               11: {
-                exerciseName: "Pike Push-up Decline",
+                exerciseName: "Pike Push-up Elevated",
                 imagePath: "/assets/exercises/decks/female_ub_adv_pike_push_up_elevated.webp",
                 eachLeg: false,
-                specialInstruction: "Feet elevated high, near-vertical pike",
+                specialInstruction: "Feet elevated on a low surface",
               },
               12: {
-                exerciseName: "Pike Push-up Decline",
+                exerciseName: "Pike Push-up Elevated",
                 imagePath: "/assets/exercises/decks/female_ub_adv_pike_push_up_elevated.webp",
                 eachLeg: false,
-                specialInstruction: "Feet elevated high, near-vertical pike",
+                specialInstruction: "Feet elevated on a low surface",
               },
             },
             queen: {
@@ -1522,11 +1498,10 @@ const DECK_EXERCISES: Record<
               },
             },
             queen: {
-              exerciseName: "Dip Slow Negative",
-              imagePath: "/assets/exercises/decks/female_ub_adv_slow_dip.webp",
-              reps: 5,
-              specialInstruction:
-                "5 reps, 5-second descent, full lockout at top, 5-second descent",
+              exerciseName: "Parallel Bar Dip",
+              imagePath: "/assets/exercises/decks/female_ub_adv_tricep_dip_parallel_bar.webp",
+              reps: 12,
+              specialInstruction: "Full depth, full lockout at top",
             },
             defaultImagePath: "/assets/exercises/dips.webp",
           },
@@ -1771,23 +1746,24 @@ const DECK_EXERCISES: Record<
                 eachLeg: false,
                 specialInstruction: "Hands 15 cm wider each side",
               },
+              // Pull-up with Pause belongs in Pro (moved from Advanced).
               10: {
-                exerciseName: "Close Grip Pull-up", imagePath: "/assets/exercises/decks/male_ub_pro_chin_up.webp",
-                illustrationComingSoon: true,
+                exerciseName: "Pull-up with Pause",
+                imagePath: "/assets/exercises/decks/male_ub_pro_normal_pull_up.webp",
                 eachLeg: false,
-                specialInstruction: "Hands nearly touching at bar centre",
+                specialInstruction: "2 sec hold at top",
               },
               11: {
-                exerciseName: "Close Grip Pull-up", imagePath: "/assets/exercises/decks/male_ub_pro_chin_up.webp",
-                illustrationComingSoon: true,
+                exerciseName: "Pull-up with Pause",
+                imagePath: "/assets/exercises/decks/male_ub_pro_normal_pull_up.webp",
                 eachLeg: false,
-                specialInstruction: "Hands nearly touching at bar centre",
+                specialInstruction: "2 sec hold at top",
               },
               12: {
-                exerciseName: "Close Grip Pull-up", imagePath: "/assets/exercises/decks/male_ub_pro_chin_up.webp",
-                illustrationComingSoon: true,
+                exerciseName: "Pull-up with Pause",
+                imagePath: "/assets/exercises/decks/male_ub_pro_normal_pull_up.webp",
                 eachLeg: false,
-                specialInstruction: "Hands nearly touching at bar centre",
+                specialInstruction: "2 sec hold at top",
               },
             },
             queen: {

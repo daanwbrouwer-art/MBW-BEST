@@ -8,6 +8,8 @@ interface ModifierOverlayProps {
   exerciseName?: string;
   /** The final calculated rep count after modifier applied */
   finalReps?: number;
+  /** A timed hold shows seconds, not reps. */
+  isHold?: boolean;
   /** Called when overlay completes (auto or tap dismiss) */
   onDismiss?: () => void;
   /** Backward-compatible alias for onDismiss */
@@ -20,6 +22,7 @@ export const ModifierOverlay: React.FC<ModifierOverlayProps> = ({
   type,
   exerciseName = "",
   finalReps = 0,
+  isHold = false,
   onDismiss,
   onComplete,
   visible = true,
@@ -137,7 +140,7 @@ export const ModifierOverlay: React.FC<ModifierOverlayProps> = ({
                 color: "oklch(0.97 0.005 var(--neutral-hue))",
               }}
             >
-              REPS
+              {isHold ? "TIME" : "REPS"}
             </p>
 
             {/* DOUBLED / HALVED text */}
@@ -189,7 +192,7 @@ export const ModifierOverlay: React.FC<ModifierOverlayProps> = ({
                 color: isAce ? "oklch(var(--prestige))" : "oklch(var(--pulse))",
               }}
             >
-              REPS
+              {isHold ? "SECONDS" : "REPS"}
             </p>
 
             {/* Exercise name */}

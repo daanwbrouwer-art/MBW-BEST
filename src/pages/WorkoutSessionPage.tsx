@@ -896,7 +896,8 @@ export default function WorkoutSessionPage() {
         type={modifierOverlay.type}
         visible={modifierOverlay.visible}
         exerciseName={exerciseName}
-        finalReps={repCount}
+        finalReps={hasHoldTimer ? (currentCard?.card.holdSeconds ?? 0) : repCount}
+        isHold={hasHoldTimer}
         onDismiss={() => setModifierOverlay({ visible: false, type: null })}
       />
 

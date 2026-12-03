@@ -47,6 +47,7 @@ import {
   Flame,
   Home,
   LogIn,
+  Plus,
   RotateCcw,
   Sparkles,
   Trophy,
@@ -357,6 +358,12 @@ export default function WorkoutSummaryPage() {
   const handleNewWorkout = () => {
     resetWorkout();
     navigate({ to: "/decks" });
+  };
+
+  // Same deck, pick a card count again: a new round, saved as its own workout
+  // (this one is already saved above), so no reset of the deck choice.
+  const handleAddMore = () => {
+    navigate({ to: "/workout/setup" });
   };
 
   const handleHome = () => {
@@ -1163,6 +1170,29 @@ export default function WorkoutSummaryPage() {
             NEW WORKOUT
           </Button>
         </motion.div>
+
+        {(selectedCategory || selectedDeck) && (
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.76, duration: 0.4 }}
+            whileTap={{ scale: 0.97 }}
+          >
+            <Button
+              variant="outline"
+              className="w-full h-14 font-display font-black text-lg tracking-widest rounded-2xl hover:border-primary/40"
+              style={{
+                background: "oklch(0.16 0.01 var(--neutral-hue) / 0.8)",
+                border: "1px solid oklch(0.38 0.01 var(--neutral-hue) / 0.8)",
+              }}
+              onClick={handleAddMore}
+              data-ocid="workout-summary.add_more_button"
+            >
+              <Plus className="w-5 h-5 mr-2" />
+              ADD MORE EXERCISES
+            </Button>
+          </motion.div>
+        )}
 
         <motion.div
           initial={{ opacity: 0, y: 12 }}
