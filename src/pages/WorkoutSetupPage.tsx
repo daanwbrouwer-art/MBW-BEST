@@ -15,6 +15,7 @@ import {
   getDeckExerciseConfig,
   getDeckExerciseList,
   getMovementCategory,
+  maxCardReps,
   reorderNoConsecutiveCategories,
   useWorkout,
 } from "@/hooks/use-workout";
@@ -1405,7 +1406,14 @@ function IdleShufflePreview({
           // imageUrl intentionally left empty — PlayingCard resolves the
           // gender-correct illustration via resolveExerciseIllustration.
           imageUrl: "",
-          repSpec: { __kind__: "Fixed", Fixed: BigInt(entry.reps || 10) },
+          // Same rule as the real deal: the card value is the rep count.
+          repSpec: {
+            __kind__: "Fixed",
+            Fixed: BigInt(
+              entry.reps ||
+                Math.min(maxCardReps(difficulty), Math.max(3, Number(rankKey))),
+            ),
+          },
           videoUrl: "",
           holdSeconds: entry.holdSeconds,
         });

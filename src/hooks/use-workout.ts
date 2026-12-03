@@ -6,6 +6,8 @@ import {
 import { isDeckComingSoon, isExerciseHidden } from "@/data/hiddenExercises";
 import { useOnboarding } from "@/hooks/use-onboarding";
 import { capCaloriesByTime, estimateCardCalories } from "@/lib/calories";
+import { composeSession } from "@/lib/sessionComposer";
+import { loadDeckHistory, recentWeights, recordDeal } from "@/lib/sessionHistory";
 import type { LocalCard, LocalSessionCard } from "@/store/workout";
 import { useWorkoutStore } from "@/store/workout";
 import type { EquipmentProfile } from "@/types/user";
@@ -1320,7 +1322,7 @@ const DECK_EXERCISES: Record<
                 exerciseName: "Assisted Chin-up",
                 imagePath: "/assets/exercises/decks/female_ub_adv_assisted_pull_up.webp",
                 eachLeg: false,
-                specialInstruction: "use resistance band",
+                specialInstruction: "Use a resistance band",
                 requiresEquipment: "resistanceBandLong",
                 substitute: {
                   exerciseName: "Negative Chin-up",
@@ -1332,7 +1334,7 @@ const DECK_EXERCISES: Record<
                 exerciseName: "Assisted Chin-up",
                 imagePath: "/assets/exercises/decks/female_ub_adv_assisted_pull_up.webp",
                 eachLeg: false,
-                specialInstruction: "use resistance band",
+                specialInstruction: "Use a resistance band",
                 requiresEquipment: "resistanceBandLong",
                 substitute: {
                   exerciseName: "Negative Chin-up",
@@ -1344,7 +1346,7 @@ const DECK_EXERCISES: Record<
                 exerciseName: "Assisted Chin-up",
                 imagePath: "/assets/exercises/decks/female_ub_adv_assisted_pull_up.webp",
                 eachLeg: false,
-                specialInstruction: "use resistance band",
+                specialInstruction: "Use a resistance band",
                 requiresEquipment: "resistanceBandLong",
                 substitute: {
                   exerciseName: "Negative Chin-up",
@@ -1356,7 +1358,7 @@ const DECK_EXERCISES: Record<
                 exerciseName: "Assisted Chin-up",
                 imagePath: "/assets/exercises/decks/female_ub_adv_assisted_pull_up.webp",
                 eachLeg: false,
-                specialInstruction: "use resistance band",
+                specialInstruction: "Use a resistance band",
                 requiresEquipment: "resistanceBandLong",
                 substitute: {
                   exerciseName: "Negative Chin-up",
@@ -2369,7 +2371,7 @@ const DECK_EXERCISES: Record<
               exerciseName: "Squat Hold",
               imagePath: "/assets/exercises/decks/male_lb_all_squat_hold.webp",
               holdSeconds: 15,
-              specialInstruction: "HOLD 15 sec",
+              specialInstruction: "Hold 15 sec",
             },
             defaultImagePath: "/assets/exercises/normal_squat.webp",
           },
@@ -2569,7 +2571,7 @@ const DECK_EXERCISES: Record<
               exerciseName: "Wall Sit",
               imagePath: "/assets/exercises/decks/male_lb_all_untitled_design.webp",
               holdSeconds: 20,
-              specialInstruction: "HOLD 20 sec",
+              specialInstruction: "Hold 20 sec",
             },
             defaultImagePath: "/assets/exercises/calf_raise.webp",
           },
@@ -2656,7 +2658,7 @@ const DECK_EXERCISES: Record<
               imagePath: "/assets/exercises/decks/female_lb_beg_wall_sit.webp",
               isIsometric: true,
               holdSeconds: 30,
-              specialInstruction: "HOLD 30 sec, back flat against wall",
+              specialInstruction: "Hold 30 sec, back flat against the wall",
             },
             defaultImagePath: "/assets/exercises/normal_squat.webp",
           },
@@ -2864,7 +2866,7 @@ const DECK_EXERCISES: Record<
               isIsometric: true,
               holdSeconds: 20,
               eachSide: true,
-              specialInstruction: "HOLD 20 sec each side, eyes fixed",
+              specialInstruction: "Hold 20 sec each side, eyes fixed",
             },
             defaultImagePath: "/assets/exercises/calf_raise.webp",
           },
@@ -2954,7 +2956,7 @@ const DECK_EXERCISES: Record<
               exerciseName: "Squat Hold",
               imagePath: "/assets/exercises/decks/male_lb_all_squat_hold.webp",
               holdSeconds: 30,
-              specialInstruction: "HOLD 30 sec",
+              specialInstruction: "Hold 30 sec",
             },
             defaultImagePath: "/assets/exercises/jump_squat.webp",
           },
@@ -3154,7 +3156,7 @@ const DECK_EXERCISES: Record<
               exerciseName: "Wall Sit",
               imagePath: "/assets/exercises/decks/male_lb_all_untitled_design.webp",
               holdSeconds: 45,
-              specialInstruction: "HOLD 45 sec",
+              specialInstruction: "Hold 45 sec",
             },
             defaultImagePath: "/assets/exercises/calf_raise.webp",
           },
@@ -3555,7 +3557,7 @@ const DECK_EXERCISES: Record<
               imagePath: "/assets/exercises/decks/male_lb_all_squat_hold.webp",
               holdSeconds: 45,
               isIsometric: true,
-              specialInstruction: "SQUAT HOLD · 45 SECONDS",
+              specialInstruction: "Hold 45 seconds",
             },
             defaultImagePath: "/assets/exercises/pistol_squat_pro.webp",
           },
@@ -3622,7 +3624,7 @@ const DECK_EXERCISES: Record<
               imagePath: "/assets/exercises/decks/male_lb_all_lunge_with_knee_drive.webp",
               eachLeg: true,
               reps: 12,
-              specialInstruction: "LUNGE WITH KNEE DRIVE · 12 REPS EACH LEG",
+              specialInstruction: "12 reps each leg",
             },
             defaultImagePath: "/assets/exercises/jumping_lunges.webp",
           },
@@ -3689,7 +3691,7 @@ const DECK_EXERCISES: Record<
               imagePath: "/assets/exercises/decks/male_lb_all_one_leg_step_up.webp",
               eachLeg: true,
               reps: 10,
-              specialInstruction: "SINGLE-LEG STEP-UP · 10 REPS EACH LEG",
+              specialInstruction: "10 reps each leg",
             },
             defaultImagePath: "/assets/exercises/tuck_jump.webp",
           },
@@ -3765,7 +3767,7 @@ const DECK_EXERCISES: Record<
               eachLeg: true,
               isIsometric: true,
               holdSeconds: 30,
-              specialInstruction: "SINGLE-LEG WALL SIT · 30 SECONDS EACH LEG",
+              specialInstruction: "30 seconds each leg",
             },
             defaultImagePath: "/assets/exercises/single_leg_calf_raise.webp",
           },
@@ -3933,7 +3935,7 @@ const DECK_EXERCISES: Record<
               eachLeg: false,
               holdSeconds: 30,
               reps: 0,
-              specialInstruction: "MAX JUMP SQUATS · 30 SEC TIMER + COUNT REPS",
+              specialInstruction: "30 sec, max reps",
             },
             defaultImagePath: "/assets/exercises/jump_squat.webp",
           },
@@ -4012,7 +4014,7 @@ const DECK_EXERCISES: Record<
               imagePath: "/assets/exercises/good morning.webp",
               eachSide: true,
               reps: 8,
-              specialInstruction: "SINGLE-LEG GOOD MORNING · 8 REPS EACH SIDE",
+              specialInstruction: "8 reps each side",
             },
             defaultImagePath: "/assets/exercises/shrimp squat.webp",
           },
@@ -4285,7 +4287,7 @@ const DECK_EXERCISES: Record<
               exerciseName: "Sit-up",
               imagePath: "/assets/exercises/normal_squat.webp",
               reps: 15,
-              specialInstruction: "Sit-up - 15 reps, full range of motion",
+              specialInstruction: "Full range of motion",
             },
             defaultImagePath: "/assets/exercises/normal_squat.webp",
           },
@@ -4378,7 +4380,6 @@ const DECK_EXERCISES: Record<
                 isIsometric: true,
                 holdSeconds: 10,
                 eachLeg: false,
-                specialInstruction: "2 sec hold per rep",
               },
               3: {
                 exerciseName: "Superman Hold",
@@ -4386,7 +4387,6 @@ const DECK_EXERCISES: Record<
                 isIsometric: true,
                 holdSeconds: 10,
                 eachLeg: false,
-                specialInstruction: "2 sec hold per rep",
               },
               4: {
                 exerciseName: "Superman Hold",
@@ -4394,7 +4394,6 @@ const DECK_EXERCISES: Record<
                 isIsometric: true,
                 holdSeconds: 15,
                 eachLeg: false,
-                specialInstruction: "2 sec hold per rep",
               },
               5: {
                 exerciseName: "Superman Hold",
@@ -4402,7 +4401,6 @@ const DECK_EXERCISES: Record<
                 isIsometric: true,
                 holdSeconds: 15,
                 eachLeg: false,
-                specialInstruction: "2 sec hold per rep",
               },
               6: {
                 exerciseName: "Superman Hold",
@@ -4410,7 +4408,6 @@ const DECK_EXERCISES: Record<
                 isIsometric: true,
                 holdSeconds: 15,
                 eachLeg: false,
-                specialInstruction: "2 sec hold per rep",
               },
               7: {
                 exerciseName: "Superman Hold",
@@ -4418,7 +4415,6 @@ const DECK_EXERCISES: Record<
                 isIsometric: true,
                 holdSeconds: 20,
                 eachLeg: false,
-                specialInstruction: "2 sec hold per rep",
               },
               8: {
                 exerciseName: "Superman Hold",
@@ -4426,7 +4422,6 @@ const DECK_EXERCISES: Record<
                 isIsometric: true,
                 holdSeconds: 20,
                 eachLeg: false,
-                specialInstruction: "2 sec hold per rep",
               },
               9: {
                 exerciseName: "Superman Hold",
@@ -4434,7 +4429,6 @@ const DECK_EXERCISES: Record<
                 isIsometric: true,
                 holdSeconds: 20,
                 eachLeg: false,
-                specialInstruction: "2 sec hold per rep",
               },
               10: {
                 exerciseName: "Superman Hold",
@@ -4442,7 +4436,6 @@ const DECK_EXERCISES: Record<
                 isIsometric: true,
                 holdSeconds: 25,
                 eachLeg: false,
-                specialInstruction: "2 sec hold per rep",
               },
               11: {
                 exerciseName: "Superman Hold",
@@ -4450,7 +4443,6 @@ const DECK_EXERCISES: Record<
                 isIsometric: true,
                 holdSeconds: 25,
                 eachLeg: false,
-                specialInstruction: "2 sec hold per rep",
               },
               12: {
                 exerciseName: "Superman Hold",
@@ -4458,7 +4450,6 @@ const DECK_EXERCISES: Record<
                 isIsometric: true,
                 holdSeconds: 30,
                 eachLeg: false,
-                specialInstruction: "2 sec hold per rep",
               },
             },
             queen: {
@@ -4500,53 +4491,53 @@ const DECK_EXERCISES: Record<
                 exerciseName: "Plank Hold",
                 imagePath: "/assets/exercises/decks/female_core_beg_plank.webp",
                 reps: 2,
-                specialInstruction: "5 sec per hold",
+                specialInstruction: "Each rep is a 5 sec hold",
               },
               3: {
                 exerciseName: "Plank Hold",
                 imagePath: "/assets/exercises/decks/female_core_beg_plank.webp",
                 reps: 3,
-                specialInstruction: "5 sec per hold",
+                specialInstruction: "Each rep is a 5 sec hold",
               },
               4: {
                 exerciseName: "Plank Hold",
                 imagePath: "/assets/exercises/decks/female_core_beg_plank.webp",
                 reps: 4,
-                specialInstruction: "5 sec per hold",
+                specialInstruction: "Each rep is a 5 sec hold",
               },
               5: {
                 exerciseName: "Plank Hold",
                 imagePath: "/assets/exercises/decks/female_core_beg_plank.webp",
                 reps: 5,
-                specialInstruction: "5 sec per hold",
+                specialInstruction: "Each rep is a 5 sec hold",
               },
               6: {
                 exerciseName: "Side Plank",
                 imagePath: "/assets/exercises/decks/female_core_beg_side_plank.webp",
                 isIsometric: true,
-                holdSeconds: 6,
-                specialInstruction: "hold for rep-count seconds",
+                holdSeconds: 18,
+                specialInstruction: "Each side",
               },
               7: {
                 exerciseName: "Side Plank",
                 imagePath: "/assets/exercises/decks/female_core_beg_side_plank.webp",
                 isIsometric: true,
-                holdSeconds: 7,
-                specialInstruction: "hold for rep-count seconds",
+                holdSeconds: 21,
+                specialInstruction: "Each side",
               },
               8: {
                 exerciseName: "Side Plank",
                 imagePath: "/assets/exercises/decks/female_core_beg_side_plank.webp",
                 isIsometric: true,
-                holdSeconds: 8,
-                specialInstruction: "hold for rep-count seconds",
+                holdSeconds: 24,
+                specialInstruction: "Each side",
               },
               9: {
                 exerciseName: "Side Plank",
                 imagePath: "/assets/exercises/decks/female_core_beg_side_plank.webp",
                 isIsometric: true,
-                holdSeconds: 9,
-                specialInstruction: "hold for rep-count seconds",
+                holdSeconds: 27,
+                specialInstruction: "Each side",
               },
               10: {
                 exerciseName: "Plank with Shoulder Tap",
@@ -4569,7 +4560,7 @@ const DECK_EXERCISES: Record<
               imagePath: "/assets/exercises/decks/female_core_beg_plank.webp",
               isIsometric: true,
               holdSeconds: 45,
-              specialInstruction: "#QueenChallenge hold full plank 45 seconds",
+              specialInstruction: "hold full plank 45 seconds",
             },
             defaultImagePath: "/assets/exercises/plank hold.webp",
           },
@@ -4647,7 +4638,7 @@ const DECK_EXERCISES: Record<
               imagePath: "/assets/exercises/decks/female_core_beg_crunch.webp",
               reps: 5,
               specialInstruction:
-                "#QueenChallenge 5 reps, 3-second ascent and 3-second descent each rep",
+                "5 reps, 3-second ascent and 3-second descent each rep",
             },
             defaultImagePath: "/assets/exercises/crunch.webp",
           },
@@ -4738,7 +4729,7 @@ const DECK_EXERCISES: Record<
               isIsometric: true,
               holdSeconds: 30,
               specialInstruction:
-                "#QueenChallenge knees 2 cm off floor, hold 30 seconds",
+                "knees 2 cm off floor, hold 30 seconds",
             },
             defaultImagePath: "/assets/exercises/bird dog.webp",
           },
@@ -4825,7 +4816,7 @@ const DECK_EXERCISES: Record<
               isIsometric: true,
               holdSeconds: 20,
               specialInstruction:
-                "#QueenChallenge raise legs to 45 degrees, hold 20 seconds",
+                "raise legs to 45 degrees, hold 20 seconds",
             },
             defaultImagePath: "/assets/exercises/knee tuck.webp",
           },
@@ -5108,7 +5099,6 @@ const DECK_EXERCISES: Record<
                 isIsometric: true,
                 holdSeconds: 20,
                 eachLeg: false,
-                specialInstruction: "3 sec hold per rep",
               },
               3: {
                 exerciseName: "Superman Hold",
@@ -5116,7 +5106,6 @@ const DECK_EXERCISES: Record<
                 isIsometric: true,
                 holdSeconds: 20,
                 eachLeg: false,
-                specialInstruction: "3 sec hold per rep",
               },
               4: {
                 exerciseName: "Pike Hold",
@@ -5131,7 +5120,6 @@ const DECK_EXERCISES: Record<
                 isIsometric: true,
                 holdSeconds: 25,
                 eachLeg: false,
-                specialInstruction: "3 sec hold per rep",
               },
               6: {
                 exerciseName: "Pike Hold",
@@ -5146,7 +5134,6 @@ const DECK_EXERCISES: Record<
                 isIsometric: true,
                 holdSeconds: 25,
                 eachLeg: false,
-                specialInstruction: "3 sec hold per rep",
               },
               8: {
                 exerciseName: "Pike Hold",
@@ -5161,7 +5148,6 @@ const DECK_EXERCISES: Record<
                 isIsometric: true,
                 holdSeconds: 30,
                 eachLeg: false,
-                specialInstruction: "3 sec hold per rep",
               },
               10: {
                 exerciseName: "Pike Hold",
@@ -5176,7 +5162,6 @@ const DECK_EXERCISES: Record<
                 isIsometric: true,
                 holdSeconds: 30,
                 eachLeg: false,
-                specialInstruction: "3 sec hold per rep",
               },
               12: {
                 exerciseName: "Pike Hold",
@@ -5298,7 +5283,7 @@ const DECK_EXERCISES: Record<
               isIsometric: true,
               holdSeconds: 30,
               specialInstruction:
-                "#QueenChallenge Hollow Body Hold 30 sec, maximum effort. Show countdown timer.",
+                "Hollow Body Hold 30 sec, maximum effort.",
             },
             defaultImagePath: "/assets/exercises/hollow body hold.webp",
           },
@@ -5310,28 +5295,28 @@ const DECK_EXERCISES: Record<
                 imagePath: "/assets/exercises/decks/female_core_adv_russian_twist.webp",
                 reps: 10,
                 eachSide: true,
-                specialInstruction: "reps per side",
+                specialInstruction: "Reps per side",
               },
               3: {
                 exerciseName: "Russian Twist",
                 imagePath: "/assets/exercises/decks/female_core_adv_russian_twist.webp",
                 reps: 12,
                 eachSide: true,
-                specialInstruction: "reps per side",
+                specialInstruction: "Reps per side",
               },
               4: {
                 exerciseName: "Russian Twist",
                 imagePath: "/assets/exercises/decks/female_core_adv_russian_twist.webp",
                 reps: 14,
                 eachSide: true,
-                specialInstruction: "reps per side",
+                specialInstruction: "Reps per side",
               },
               5: {
                 exerciseName: "Russian Twist",
                 imagePath: "/assets/exercises/decks/female_core_adv_russian_twist.webp",
                 reps: 16,
                 eachSide: true,
-                specialInstruction: "reps per side",
+                specialInstruction: "Reps per side",
               },
               6: {
                 exerciseName: "Cross-Body Crunch",
@@ -5389,7 +5374,7 @@ const DECK_EXERCISES: Record<
               isIsometric: true,
               holdSeconds: 30,
               specialInstruction:
-                "#QueenChallenge Russian Twist 30 sec, max reps with 2-sec pause per side. Show timer.",
+                "Russian Twist 30 sec, max reps with 2-sec pause per side.",
             },
             defaultImagePath: "/assets/exercises/russian twist.webp",
           },
@@ -5477,7 +5462,7 @@ const DECK_EXERCISES: Record<
               isIsometric: true,
               holdSeconds: 30,
               specialInstruction:
-                "#QueenChallenge Mountain Climber 30 sec, max reps. Show timer and rep counter.",
+                "Mountain Climber 30 sec, max reps.",
             },
             defaultImagePath: "/assets/exercises/mountain climber.webp",
           },
@@ -5541,21 +5526,18 @@ const DECK_EXERCISES: Record<
                 imagePath: "/assets/exercises/decks/female_core_adv_l_sit.webp",
                 isIsometric: true,
                 holdSeconds: 10,
-                specialInstruction: "5 sec per hold",
               },
               11: {
                 exerciseName: "L-Sit Hold",
                 imagePath: "/assets/exercises/decks/female_core_adv_l_sit.webp",
                 isIsometric: true,
                 holdSeconds: 11,
-                specialInstruction: "5 sec per hold",
               },
               12: {
                 exerciseName: "L-Sit Hold",
                 imagePath: "/assets/exercises/decks/female_core_adv_l_sit.webp",
                 isIsometric: true,
                 holdSeconds: 12,
-                specialInstruction: "5 sec per hold",
               },
             },
             queen: {
@@ -5563,7 +5545,7 @@ const DECK_EXERCISES: Record<
               imagePath: "/assets/exercises/decks/female_core_adv_toes_to_bar.webp",
               reps: 5,
               specialInstruction:
-                "#QueenChallenge Toes to Bar, straight legs touch bar each rep. 5 reps.",
+                "Toes to Bar, straight legs touch bar each rep. 5 reps.",
             },
             defaultImagePath: "/assets/exercises/hanging knee raise.webp",
           },
@@ -6019,7 +6001,7 @@ const DECK_EXERCISES: Record<
               isIsometric: true,
               holdSeconds: 5,
               specialInstruction:
-                "#QueenChallenge Front Lever Hold, 5-second hold, tuck version acceptable. Show countdown timer.",
+                "Front Lever Hold, 5-second hold, tuck version acceptable.",
             },
             defaultImagePath: "/assets/exercises/dragon flag.webp",
           },
@@ -6115,7 +6097,7 @@ const DECK_EXERCISES: Record<
               isIsometric: true,
               holdSeconds: 20,
               specialInstruction:
-                "#QueenChallenge Hanging L-hold, 20 seconds, legs extended at 90°. Show countdown timer.",
+                "Hanging L-hold, 20 seconds, legs extended at 90°.",
             },
             defaultImagePath: "/assets/exercises/windshield wipers.webp",
           },
@@ -6155,28 +6137,24 @@ const DECK_EXERCISES: Record<
                 imagePath: "/assets/exercises/tuck planche.webp",
                 isIsometric: true,
                 holdSeconds: 5,
-                specialInstruction: "5 sec per hold",
               },
               7: {
                 exerciseName: "Tuck Planche Hold",
                 imagePath: "/assets/exercises/tuck planche.webp",
                 isIsometric: true,
                 holdSeconds: 6,
-                specialInstruction: "5 sec per hold",
               },
               8: {
                 exerciseName: "Tuck Planche Hold",
                 imagePath: "/assets/exercises/tuck planche.webp",
                 isIsometric: true,
                 holdSeconds: 7,
-                specialInstruction: "5 sec per hold",
               },
               9: {
                 exerciseName: "Tuck Planche Hold",
                 imagePath: "/assets/exercises/tuck planche.webp",
                 isIsometric: true,
                 holdSeconds: 8,
-                specialInstruction: "5 sec per hold",
               },
               10: {
                 exerciseName: "Straddle Planche Attempt",
@@ -6205,7 +6183,7 @@ const DECK_EXERCISES: Record<
               imagePath: "/assets/exercises/planche lean.webp",
               reps: 10,
               specialInstruction:
-                "#QueenChallenge Hollow Body Planche Rock, 10 controlled rocks, maintain hollow body. Show rep counter.",
+                "Hollow Body Planche Rock, 10 controlled rocks, maintain hollow body.",
             },
             defaultImagePath: "/assets/exercises/planche lean.webp",
           },
@@ -6246,7 +6224,7 @@ const DECK_EXERCISES: Record<
                 isIsometric: true,
                 holdSeconds: 5,
                 eachSide: true,
-                specialInstruction: "5 sec per hold, each side",
+                specialInstruction: "Each side",
               },
               7: {
                 exerciseName: "Copenhagen Plank",
@@ -6254,7 +6232,7 @@ const DECK_EXERCISES: Record<
                 isIsometric: true,
                 holdSeconds: 6,
                 eachSide: true,
-                specialInstruction: "5 sec per hold, each side",
+                specialInstruction: "Each side",
               },
               8: {
                 exerciseName: "Copenhagen Plank",
@@ -6262,7 +6240,7 @@ const DECK_EXERCISES: Record<
                 isIsometric: true,
                 holdSeconds: 7,
                 eachSide: true,
-                specialInstruction: "5 sec per hold, each side",
+                specialInstruction: "Each side",
               },
               9: {
                 exerciseName: "Copenhagen Plank",
@@ -6270,7 +6248,7 @@ const DECK_EXERCISES: Record<
                 isIsometric: true,
                 holdSeconds: 8,
                 eachSide: true,
-                specialInstruction: "5 sec per hold, each side",
+                specialInstruction: "Each side",
               },
               10: {
                 exerciseName: "Human Flag Attempt",
@@ -6300,7 +6278,7 @@ const DECK_EXERCISES: Record<
               reps: 5,
               eachSide: true,
               specialInstruction:
-                "#QueenChallenge Star Side Plank, full side plank, raise top arm and leg simultaneously. 5 each side.",
+                "Star Side Plank, full side plank, raise top arm and leg simultaneously. 5 each side.",
             },
             defaultImagePath: "/assets/exercises/side plank hip dip.webp",
           },
@@ -7500,7 +7478,7 @@ const DECK_EXERCISES: Record<
               exerciseName: "Non-stop Jump Lunge",
               imagePath: "/assets/exercises/decks/female_lb_adv_continuous_swithcing_the_legs_every_jump.webp",
               holdSeconds: 30,
-              specialInstruction: "30 sec max reps, timer + rep counter",
+              specialInstruction: "30 sec, max reps",
             },
             defaultImagePath: "/assets/exercises/jump lunge.webp",
           },
@@ -8116,7 +8094,7 @@ const DECK_EXERCISES: Record<
               exerciseName: "Freestanding Handstand Attempt",
               imagePath: "/assets/exercises/decks/female_fb_pro_freestanding_handstand_attempt.webp",
               isIsometric: true,
-              specialInstruction: "max hold, running timer",
+              specialInstruction: "Max hold",
             },
             defaultImagePath: "/assets/exercises/handstand push up.webp",
           },
@@ -8232,7 +8210,21 @@ function withoutHiddenExercises(
     let queen = s.queen;
     if (hidden(queen)) {
       changed = true;
-      queen = visibleQueens[0] ?? { ...pool[0]!, reps: 10 };
+      // Stay in the suit's movement family: its hardest visible card, as a
+      // 12-rep (or longer-hold) challenge. Borrowing another suit's Queen made
+      // 3 of 4 Advanced Queens the same Wall Handstand Hold.
+      const top = [...ranks].reverse().map((r) => s.cardMap[r]!).find((e) => !hidden(e));
+      queen = top
+        ? {
+            ...top,
+            reps: top.holdSeconds || top.isIsometric ? undefined : 12,
+            holdSeconds: top.holdSeconds
+              ? top.holdSeconds + 10
+              : top.isIsometric
+                ? 60
+                : undefined,
+          }
+        : (visibleQueens[0] ?? { ...pool[0]!, reps: 10 });
     }
     if (Object.keys(cardMap).length === 0) continue;
     suits[suit] = { ...s, cardMap, queen };
@@ -8329,9 +8321,15 @@ function applySubstitution(
  * down to 10 would make it a no-op whenever the base card was already at
  * the ceiling.
  */
-function clampReps(reps: number): number {
+function clampReps(reps: number, max = 10): number {
   if (reps === 0) return 0;
-  return Math.min(10, Math.max(3, reps));
+  return Math.min(max, Math.max(3, reps));
+}
+
+/** Top rep count a number card can ask for. Beginner stops at 10; Advanced
+ * and Pro go to 12 so the Jack and Queen-rank cards are harder than the 10. */
+export function maxCardReps(difficulty: string): number {
+  return difficulty === "Beginner" ? 10 : 12;
 }
 
 /** Very hard exercises: the card asks for at most this many reps; anyone
@@ -8341,8 +8339,8 @@ const REP_CAPS: Record<string, number> = {
   "Handstand Push-up": 5,
 };
 
-function cardReps(name: string, reps: number): number {
-  const r = clampReps(reps);
+function cardReps(name: string, reps: number, max = 10): number {
+  const r = clampReps(reps, max);
   const cap = REP_CAPS[name];
   return cap ? Math.min(r, cap) : r;
 }
@@ -8373,6 +8371,7 @@ function buildFullDeck(
     resistanceBandShort: false,
     rings: false,
   },
+  maxReps = 10,
 ): LocalCard[] {
   const suits: SuitKey[] = ["Hearts", "Spades", "Clubs", "Diamonds"];
   const suitsWithAceKing: SuitKey[] = ["Hearts", "Spades"];
@@ -8423,6 +8422,7 @@ function buildFullDeck(
           reps: cardReps(
             entry.exerciseName,
             isQueen ? (entry.reps ?? 0) : rankNum,
+            maxReps,
           ),
           isJoker: false,
           isAce: false,
@@ -8453,7 +8453,7 @@ function buildFullDeck(
           rank,
           suit,
           exerciseName,
-          reps: clampReps(rankNum),
+          reps: clampReps(rankNum, maxReps),
           isJoker: false,
           isAce,
           isKing,
@@ -8581,13 +8581,33 @@ export function getMovementCategory(exerciseName: string): MovementCategory {
     // Whole word: "narrow squat" / "throw" / "crow" are not rows.
     /\brow/.test(name) ||
     name.includes("commando") ||
+    name.includes("muscle-up") ||
+    name.includes("muscle up") ||
     name.includes("hang")
   ) {
     return "Pull";
   }
 
+  // Lower-body moves whose names would otherwise hit a Core keyword
+  // ("Lunge with Torso Twist", "High Knee March") or no keyword at all.
+  if (
+    name.includes("lunge") ||
+    name.includes("clamshell") ||
+    name.includes("donkey kick") ||
+    name.includes("kickback") ||
+    name.includes("fire hydrant") ||
+    name.includes("high knee") ||
+    name.includes("nordic") ||
+    name.includes("rdl") ||
+    name.includes("bridge") ||
+    name.includes("thrust")
+  ) {
+    return "Legs";
+  }
+
   // Dip — any dip variant.
-  if (name.includes("dip")) {
+  // "Side Plank Hip Dip" is a core move, not a dip.
+  if (name.includes("dip") && !name.includes("hip dip")) {
     return "Dip";
   }
 
@@ -8609,7 +8629,6 @@ export function getMovementCategory(exerciseName: string): MovementCategory {
     name.includes("twist") ||
     name.includes("mountain climber") ||
     name.includes("climber") ||
-    name.includes("march") ||
     name.includes("bicycle") ||
     name.includes("inchworm") ||
     name.includes("crawl") ||
@@ -9372,6 +9391,8 @@ export function buildLocalDeck(
    * only once the "real" window had already passed and they'd been
    * shuffled toward the end of the padded pool. */
   sessionLength: number = cardCount,
+  /** recentWeights() of this deck's last workouts, so the next deal differs. */
+  recent?: Record<string, number>,
 ): LocalCard[] {
   const richConfig = getDeckExerciseConfig(category, difficulty, gender);
   const simple = getDeckExercises(category, difficulty, gender);
@@ -9385,7 +9406,7 @@ export function buildLocalDeck(
 
   const suitMap = buildSuitExerciseMap(category, difficulty, gender);
   let full = fisherYatesShuffle(
-    buildFullDeck(suitMap, richConfig, category, equipment),
+    buildFullDeck(suitMap, richConfig, category, equipment, maxCardReps(difficulty)),
   );
 
   // Never start with King or Ace — swap with first non-modifier card
@@ -9405,44 +9426,23 @@ export function buildLocalDeck(
   // session length, not the padded pool size (see sessionLength param doc).
   full = applyCardDistributionAlgorithm(full, difficulty, sessionLength);
 
-  // Second shuffle pass: ensure no two consecutive cards share the same
-  // movement category (Push / Pull / Dip / Core / Legs). Runs after the
-  // random shuffle and distribution algorithm — only fixes collisions. This
-  // is a best-effort pass: some decks are skewed enough (e.g. a deck that's
-  // ~44% Push-category exercises) that full category variety is
-  // mathematically unachievable, so on a hard pool it falls back to
-  // reshuffle-and-keep-best-attempt, which can still land on an arrangement
-  // with residual collisions.
-  full = ensureNoConsecutiveMovementCategories(full);
+  // Session composer: decides WHICH cards make up the played window (equal
+  // share per suit, mixed rep ranges, nothing you did in your last workouts
+  // if it can help it). See src/lib/sessionComposer.ts.
+  const composed = composeSession(
+    full.slice(0, sessionLength),
+    full.slice(sessionLength),
+    recent,
+  );
 
-  // Re-run the exercise-variety pass (Rule 4) here, not just inside
-  // applyCardDistributionAlgorithm above: the movement-category pass just
-  // above has no concept of "the session window" and reorders the entire
-  // deck purely to avoid category collisions, which can freely undo Rule
-  // 4's careful placement (swap a distinct exercise this pass placed
-  // inside the window back out past it). Running it again last — after
-  // movement-category, before the final exact-name dedup below — makes
-  // sure nothing downstream of this point can undo it, while still
-  // leaving the exact-name pass as the true final word (see its own
-  // comment on why that ordering matters).
-  full = ensureExerciseVarietyBySessionLength(full, sessionLength);
-
-  // Final guarantee pass: re-run exact-exercise-name dedup LAST. Category
-  // variety above is best-effort and can leave a residual collision on a
-  // skewed pool (confirmed by simulation against the real catalog — see
-  // git history), and a residual category collision can itself be two
-  // cards with the IDENTICAL exercise name, not just the same broad
-  // category. Exact-name avoidance is a strictly easier constraint (far
-  // fewer cards share one exact name than share one of only 5 categories),
-  // so it succeeds even on pools where full category variety cannot — this
-  // pass is what actually guarantees "no exercise repeats back-to-back",
-  // the one rule that must never be violated even when category variety is
-  // infeasible.
-  // Run it on the session window and the padding separately: on a hard pool
-  // it reshuffles, and a whole-deck reshuffle undid Rule 4 (testers got the
-  // same exercise 3x in 10 cards). Splitting keeps the window's mix intact.
-  const win = ensureNoConsecutiveExercises(full.slice(0, sessionLength));
-  const rest = ensureNoConsecutiveExercises(full.slice(sessionLength));
+  // Then the order: no two cards of the same movement category in a row
+  // (best effort on skewed decks), and never the same exercise twice in a
+  // row (the hard rule). Window and padding are ordered separately so the
+  // composed window never loses cards to the padding.
+  const win = ensureNoConsecutiveExercises(
+    ensureNoConsecutiveMovementCategories(composed.window),
+  );
+  const rest = ensureNoConsecutiveExercises(composed.spare);
   const nameAt = (c: LocalCard | undefined) => (!c || c.isAce || c.isKing ? "" : c.exerciseName);
   if (rest.length > 1 && win.length && nameAt(win[win.length - 1]) === nameAt(rest[0])) {
     const k = rest.findIndex(
@@ -9678,6 +9678,7 @@ export function useWorkout() {
         ? String(selectedDeck.id)
         : `${category}-${difficulty}`;
       const equipment = readEquipmentProfile(guestMode);
+      const historyKey = `${category}:${difficulty}:${gender}`;
       let deck = buildLocalDeck(
         deckId,
         cardCount * 2,
@@ -9686,6 +9687,7 @@ export function useWorkout() {
         gender,
         equipment,
         cardCount,
+        recentWeights(loadDeckHistory(historyKey)),
       ); // build larger then filter, but keep modifier placement scoped to the real session length
 
       // Filter excluded exercises (keep Joker/Ace/King always)
@@ -9714,6 +9716,7 @@ export function useWorkout() {
         deck = rigFilmModePullupOpener(deck);
       }
 
+      recordDeal(historyKey, deck);
       const actualCount = deck.length;
       store.setShuffledDeck(deck, actualCount);
       store.setWorkoutStartTime(Date.now());

@@ -79,7 +79,6 @@ function getTempoCue(exerciseName: string): string | null {
  */
 function getExerciseSubtext(exerciseName: string): string | null {
   const n = exerciseName.toLowerCase();
-  if (n.includes("superman hold")) return "2 sec hold per rep";
   if (n.includes("horizontal row")) return "Body parallel";
   if (n.includes("incline row")) return "Body at 45 deg";
   if (n.includes("elevated bench dip")) return "feet also elevated";
@@ -103,7 +102,7 @@ function getDisplayReps(
   }
   if (rank === "King") {
     const prev = toNum(previousCard?.reps);
-    return Math.max(1, Math.ceil(prev > 0 ? prev / 2 : 1));
+    return Math.max(3, Math.ceil(prev > 0 ? prev / 2 : 1));
   }
   return toNum(sessionCard.reps);
 }
@@ -891,8 +890,9 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
         >
           {exercise.name}
         </div>
-        {/* Tempo cue for slow/negative exercises */}
+        {/* Tempo cue for slow/negative exercises (the deck's own cue wins) */}
         {(() => {
+          if (sessionCard.card.specialInstruction) return null;
           const tempo = getTempoCue(exercise.name);
           if (!tempo) return null;
           return (
@@ -915,9 +915,12 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
             </div>
           );
         })()}
-        {/* Subtext note (shared illustrations / extra cues) */}
+        {/* The deck's coaching cue ("Feet elevated", "2 sec hold at top"),
+            else a built-in note for cards that share an illustration. */}
         {(() => {
-          const sub = getExerciseSubtext(exercise.name);
+          const sub =
+            sessionCard.card.specialInstruction ||
+            getExerciseSubtext(exercise.name);
           if (!sub) return null;
           return (
             <div
@@ -935,7 +938,8 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
           );
         })()}
         {/* Each leg / each side label */}
-        {(sessionCard.card.eachLeg || sessionCard.card.eachSide) && (
+        {(sessionCard.card.eachLeg || sessionCard.card.eachSide) &&
+          !/each (leg|side)/i.test(sessionCard.card.specialInstruction ?? "") && (
           <div
             style={{
               fontSize: "12px",

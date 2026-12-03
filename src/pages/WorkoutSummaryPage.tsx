@@ -169,8 +169,9 @@ const SUIT_GROUP: Record<string, { label: string; emoji: string }> = {
 // deck, so a suit-keyed label table would mislabel decks where e.g. Spades
 // isn't the pull-up suit.
 const CATEGORY_GROUP: Record<string, { label: string; emoji: string }> = {
-  Push: { label: "Push Ups", emoji: "💪" },
-  Pull: { label: "Pull Ups", emoji: "🧗" },
+  // Push also holds pike and handstand work, Pull holds rows: name the family.
+  Push: { label: "Push", emoji: "💪" },
+  Pull: { label: "Pull", emoji: "🧗" },
   Dip: { label: "Dips", emoji: "🔻" },
   Core: { label: "Core", emoji: "🔥" },
   Legs: { label: "Legs", emoji: "🦵" },

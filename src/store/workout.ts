@@ -234,7 +234,8 @@ export const useWorkoutStore = create<WorkoutState & WorkoutActions>()(
             resolvedReps = currentCard.reps * 2;
             resolvedHoldSeconds = prevHold ? prevHold * 2 : undefined;
           } else {
-            resolvedReps = Math.max(1, Math.ceil(currentCard.reps / 2));
+            // Never below 3: a King asking for 2 reps isn't worth a card.
+            resolvedReps = Math.max(3, Math.ceil(currentCard.reps / 2));
             resolvedHoldSeconds = prevHold
               ? Math.max(MIN_HOLD_SECONDS, Math.round(prevHold / 2))
               : undefined;
