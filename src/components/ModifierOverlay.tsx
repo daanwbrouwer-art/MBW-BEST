@@ -96,11 +96,7 @@ export const ModifierOverlay: React.FC<ModifierOverlayProps> = ({
             }
           }}
           data-ocid="modifier-overlay.panel"
-          aria-label={
-            isAce
-              ? "Reps doubled. Tap to continue"
-              : "Reps halved. Tap to continue"
-          }
+          aria-label={`${isHold ? "Time" : "Reps"} ${isAce ? "doubled" : "halved"}. Tap to continue`}
         >
           {/* Corner badge */}
           <div
