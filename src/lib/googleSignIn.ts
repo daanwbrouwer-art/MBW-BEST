@@ -77,15 +77,25 @@ export function parseAuthLink(link: string): { code: string } | null {
 /** Android: sends the link Google came back on to the callback page. */
 export function installAuthLinks(open: (code: string) => void): void {
   if (!Capacitor.isNativePlatform()) return;
-  void App.addListener("appUrlOpen", (event) => {
-    const link = parseAuthLink(event.url);
+  let handled = "";
+  const handle = (url: string) => {
+    // The same link can come as the launch URL and as appUrlOpen.
+    if (url === handled) return;
+    const link = parseAuthLink(url);
     // Any app can open our link: ignore it unless we started a sign-in.
     const started =
       localStorage.getItem(`${OAUTH_STORAGE_KEY}-code-verifier`) !== null;
     if (!link || !started) return;
+    handled = url;
     Browser.close().catch(() => {});
     open(link.code);
-  });
+  };
+  void App.addListener("appUrlOpen", (event) => handle(event.url));
+  // Android may kill the app while Google is open: then the link only
+  // arrives as the launch URL.
+  void App.getLaunchUrl()
+    .then((r) => r?.url && handle(r.url))
+    .catch(() => {});
 }
 
 /** Trades the one-time code for a session on the main client. */
