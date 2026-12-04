@@ -13,6 +13,9 @@ import { type User, createClient } from "@supabase/supabase-js";
 export const GOOGLE_CALLBACK_PATH = "/onboarding/google";
 const NATIVE_CALLBACK_URL = "com.mybodyweight.app://auth-callback";
 const OAUTH_STORAGE_KEY = "mbw-oauth";
+// Our own record of a started sign-in: the PKCE flow id to trade the code
+// with. Kept apart from auth-js's verifier keys, whose layout may change.
+const FLOW_KEY = "mbw-google-flow";
 
 const url = import.meta.env.VITE_SUPABASE_URL;
 const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
@@ -63,19 +66,27 @@ export async function startGoogleSignIn(): Promise<void> {
     },
   });
   if (error) throw error;
+  localStorage.setItem(FLOW_KEY, data.flowId ?? "");
   if (isNative) await Browser.open({ url: data.url });
 }
 
 /** The one-time code in our own callback link, or null for any other link. */
-export function parseAuthLink(link: string): { code: string } | null {
+export function parseAuthLink(
+  link: string,
+): { code: string; flowId?: string } | null {
   if (!link.startsWith(`${NATIVE_CALLBACK_URL}?`)) return null;
   const params = new URLSearchParams(link.slice(link.indexOf("?")));
   // No code means Google or the user refused: the callback page says so.
-  return { code: params.get("code") ?? "" };
+  return {
+    code: params.get("code") ?? "",
+    flowId: params.get("sb_flow_id") ?? undefined,
+  };
 }
 
 /** Android: sends the link Google came back on to the callback page. */
-export function installAuthLinks(open: (code: string) => void): void {
+export function installAuthLinks(
+  open: (code: string, flowId?: string) => void,
+): void {
   if (!Capacitor.isNativePlatform()) return;
   let handled = "";
   const handle = (url: string) => {
@@ -83,12 +94,11 @@ export function installAuthLinks(open: (code: string) => void): void {
     if (url === handled) return;
     const link = parseAuthLink(url);
     // Any app can open our link: ignore it unless we started a sign-in.
-    const started =
-      localStorage.getItem(`${OAUTH_STORAGE_KEY}-code-verifier`) !== null;
+    const started = localStorage.getItem(FLOW_KEY) !== null;
     if (!link || !started) return;
     handled = url;
     Browser.close().catch(() => {});
-    open(link.code);
+    open(link.code, link.flowId);
   };
   void App.addListener("appUrlOpen", (event) => handle(event.url));
   // Android may kill the app while Google is open: then the link only
@@ -98,9 +108,22 @@ export function installAuthLinks(open: (code: string) => void): void {
     .catch(() => {});
 }
 
-/** Trades the one-time code for a session on the main client. */
-export async function finishGoogleSignIn(code: string): Promise<User> {
-  const { data, error } = await oauthClient.auth.exchangeCodeForSession(code);
+/**
+ * Trades the one-time code for a session on the main client. The flow id
+ * picks this sign-in's verifier: from the link when Supabase added one,
+ * else the one saved when the sign-in started.
+ */
+export async function finishGoogleSignIn(
+  code: string,
+  linkFlowId?: string,
+): Promise<User> {
+  const flowId = linkFlowId || localStorage.getItem(FLOW_KEY) || undefined;
+  const { data, error } = await oauthClient.auth.exchangeCodeForSession(
+    code,
+    flowId ? { flowId } : undefined,
+  );
+  // The code is single-use either way.
+  localStorage.removeItem(FLOW_KEY);
   if (error) throw error;
   const { access_token, refresh_token } = data.session;
   const { error: sessionError } = await supabase.auth.setSession({

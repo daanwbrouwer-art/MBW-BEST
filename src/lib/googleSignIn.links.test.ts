@@ -24,7 +24,7 @@ vi.mock("@capacitor/app", () => ({
 import { installAuthLinks } from "./googleSignIn";
 
 const LINK = "com.mybodyweight.app://auth-callback?code=abc";
-const startSignIn = () => localStorage.setItem("mbw-oauth-code-verifier", "v");
+const startSignIn = () => localStorage.setItem("mbw-google-flow", "f1");
 
 describe("installAuthLinks", () => {
   beforeEach(() => {
@@ -38,7 +38,7 @@ describe("installAuthLinks", () => {
     app.launchUrl = { url: LINK };
     const open = vi.fn();
     installAuthLinks(open);
-    await vi.waitFor(() => expect(open).toHaveBeenCalledWith("abc"));
+    await vi.waitFor(() => expect(open).toHaveBeenCalledWith("abc", undefined));
   });
 
   it("handles a link once when it comes as launch URL and appUrlOpen", async () => {
