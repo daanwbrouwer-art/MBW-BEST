@@ -63,4 +63,10 @@ describe("hidden exercises", () => {
     expect(isDeckComingSoon("Core", "Pro", "male")).toBe(false);
     expect(getDeckExerciseConfig("Core", "Pro", "female")).toBeNull();
   });
+
+  it("men's Upper Advanced Diamonds keeps pulling on 10+ (no Row swapped in)", () => {
+    const d = getDeckExerciseConfig("UpperBody", "Advanced", "male")!.suits.Diamonds!;
+    const top = [10, 11, 12].map((r) => d.cardMap[r]!.exerciseName).concat(d.queen.exerciseName);
+    expect(top.filter((n) => n.includes("Row"))).toEqual([]);
+  });
 });

@@ -1023,13 +1023,13 @@ const DECK_EXERCISES: Record<
                 specialInstruction:
                   "Overhand grip, full dead hang between reps",
               },
-              // Pull-up with Pause moved to Pro. Close Grip stays hidden for
-              // men until its picture exists (hiddenExercises.ts).
+              // Pull-up with Pause moved to Pro. Chin-up until the Close Grip
+              // Pull-up picture exists (hidden for men, it became a Row).
               10: {
-                exerciseName: "Close Grip Pull-up",
+                exerciseName: "Chin-up",
                 imagePath: "/assets/exercises/decks/male_ub_pro_chin_up.webp",
                 eachLeg: false,
-                specialInstruction: "Hands nearly touching at bar centre",
+                specialInstruction: "Underhand grip, chin over the bar",
               },
               11: {
                 exerciseName: "Chin-up",
