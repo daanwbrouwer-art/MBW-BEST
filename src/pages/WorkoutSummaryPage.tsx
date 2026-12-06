@@ -563,9 +563,11 @@ export default function WorkoutSummaryPage() {
       const streakResult = recordCompletedWorkout(isGuest, {
         cardsDrawn: completedCards,
         deckUsed: deckName,
-        exercises: exerciseRows
-          .filter((r) => !r.hold)
-          .map((r) => ({ name: r.name, reps: r.reps })),
+        exercises: exerciseRows.map((r) =>
+          r.hold
+            ? { name: r.name, reps: 0, seconds: r.reps }
+            : { name: r.name, reps: r.reps },
+        ),
       });
 
       const equipmentSnapshot = buildActualEquipmentSnapshot(playedLocalCards);

@@ -10,6 +10,7 @@ import { motion } from "motion/react";
 interface ExerciseTotal {
   name: string;
   reps: number;
+  seconds: number;
 }
 
 /**
@@ -23,17 +24,19 @@ interface ExerciseTotal {
  */
 function lifetimeRepsByExercise(isGuest: boolean): ExerciseTotal[] {
   const { history } = readStreak(isGuest);
-  const totals = new Map<string, number>();
+  const totals = new Map<string, ExerciseTotal>();
   for (const day of history) {
     for (const ex of day.exercises) {
-      // Timed holds are no longer logged here (see WorkoutSummaryPage);
-      // rep-based "hold" variants (e.g. Superman Hold, 2 s per rep) are.
-      totals.set(ex.name, (totals.get(ex.name) ?? 0) + ex.reps);
+      // Timed holds log seconds (see WorkoutSummaryPage), reps-based cards log reps.
+      const t = totals.get(ex.name) ?? { name: ex.name, reps: 0, seconds: 0 };
+      t.reps += ex.reps;
+      t.seconds += ex.seconds ?? 0;
+      totals.set(ex.name, t);
     }
   }
-  return [...totals.entries()]
-    .map(([name, reps]) => ({ name, reps }))
-    .sort((a, b) => b.reps - a.reps);
+  return [...totals.values()].sort(
+    (a, b) => b.reps + b.seconds - (a.reps + a.seconds),
+  );
 }
 
 export default function ExerciseProgressPage() {
@@ -154,13 +157,13 @@ export default function ExerciseProgressPage() {
                     className="font-display font-black text-lg leading-none"
                     style={{ color: "oklch(var(--energy))" }}
                   >
-                    {row.reps}
+                    {row.reps > 0 ? row.reps : row.seconds}
                   </span>
                   <span
                     className="font-body text-xs uppercase tracking-wide"
                     style={{ color: "oklch(0.75 0.008 var(--neutral-hue))" }}
                   >
-                    reps
+                    {row.reps > 0 ? "reps" : "sec"}
                   </span>
                 </div>
               </div>
