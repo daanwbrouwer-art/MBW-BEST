@@ -27,6 +27,8 @@ export interface PlayedCardFact {
   suit: string;
   exercise: string;
   reps: number;
+  /** Seconds of a timed hold (reps is 0 then). */
+  holdSeconds?: number;
 }
 
 export interface AchievementSessionRecord {
@@ -64,6 +66,8 @@ export interface AchievementSessionRecord {
   hour: number;
   /** Estimated calories (sessions saved before this field existed: absent). */
   caloriesBurned?: number;
+  /** Seconds spent in timed holds (sessions saved before this field existed: absent). */
+  holdSeconds?: number;
 }
 
 function storageKey(isGuest: boolean): string {
@@ -127,6 +131,7 @@ export function buildSessionRecord(params: {
   const startedAt = completedAt - durationSeconds * 1000;
 
   let totalReps = 0;
+  let holdSeconds = 0;
   let kingCount = 0;
   let aceCount = 0;
   let jokerCount = 0;
@@ -139,6 +144,7 @@ export function buildSessionRecord(params: {
 
   playedCards.forEach((pc, i) => {
     totalReps += pc.reps ?? 0;
+    holdSeconds += pc.holdSeconds ?? 0;
     if (pc.exercise) exerciseSet.add(pc.exercise);
     if (pc.rank === "King") kingCount++;
     if (pc.rank === "Ace") aceCount++;
@@ -206,6 +212,7 @@ export function buildSessionRecord(params: {
     dayOfWeek: startDate.getDay(),
     hour: startDate.getHours(),
     caloriesBurned,
+    holdSeconds,
   };
 }
 

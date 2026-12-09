@@ -585,6 +585,7 @@ export default function WorkoutSummaryPage() {
           exercise: sc.card.exercise,
           // Same rule as the rep totals on screen: holds are seconds.
           reps: isHoldCard(sc) ? 0 : sc.reps,
+          holdSeconds: isHoldCard(sc) ? (sc.card.holdSeconds ?? 0) : 0,
         })),
         equipmentSnapshot,
         caloriesBurned: calories,
