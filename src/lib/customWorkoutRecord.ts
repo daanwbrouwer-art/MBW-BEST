@@ -60,6 +60,7 @@ export function recordCustomWorkout(params: {
         suit: "Custom",
         exercise: s.name,
         reps: s.isIsometric ? 0 : s.value,
+        holdSeconds: s.isIsometric ? s.value : 0,
       })),
       equipmentSnapshot: {
         weightVest: false,

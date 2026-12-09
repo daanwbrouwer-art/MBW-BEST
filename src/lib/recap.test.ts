@@ -48,6 +48,28 @@ describe("recap", () => {
     expect(r.previousWorkouts).toBe(1);
   });
 
+  it("adds up seconds held in timed holds; old sessions without the field count as 0", () => {
+    const plank = buildSessionRecord({
+      id: "plank",
+      completedAt: new Date("2026-12-04T10:00:00").getTime(),
+      durationSeconds: 300,
+      totalCardsInSession: 2,
+      deckCategory: "Core",
+      deckDifficulty: "Beginner",
+      deckGender: "female",
+      playedCards: [
+        { rank: "5", suit: "Clubs", exercise: "Plank", reps: 0, holdSeconds: 30 },
+        { rank: "Ace", suit: "Clubs", exercise: "Plank", reps: 0, holdSeconds: 60 },
+      ],
+      equipmentSnapshot: NO_GEAR,
+    });
+    const old = { ...session("2026-12-05T10:00:00"), holdSeconds: undefined };
+    const r = computeRecap([plank, old], [], { kind: "month", year: 2026, month: 11 });
+    expect(plank.holdSeconds).toBe(90);
+    expect(r.holdSeconds).toBe(90);
+    expect(r.reps).toBe(11);
+  });
+
   it("year in review adds month-by-month data and the best month", () => {
     const r = computeRecap(log, [], { kind: "year", year: 2026 });
     expect(r.workouts).toBe(5);

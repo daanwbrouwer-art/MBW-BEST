@@ -185,6 +185,13 @@ function RecapBody({ stats, period }: { stats: RecapStats; period: RecapPeriod }
     [hours > 0 ? `${hours}h ${mins}m` : `${mins}m`, "Time trained"],
     [`${stats.calories.toLocaleString()}`, "Est. kcal"],
   ];
+  const held = stats.holdSeconds;
+  const heldText =
+    held >= 3600
+      ? `${Math.floor(held / 3600)}h ${Math.floor((held % 3600) / 60)}m`
+      : held >= 60
+        ? `${Math.floor(held / 60)}m ${held % 60}s`
+        : `${held}s`;
 
   return (
     <motion.div
@@ -230,6 +237,14 @@ function RecapBody({ stats, period }: { stats: RecapStats; period: RecapPeriod }
             </p>
           </div>
         ))}
+        {held > 0 && (
+          <div className="col-span-3 rounded-2xl bg-card border border-border/60 p-3 text-center">
+            <p className="font-display font-black text-lg text-foreground leading-tight">{heldText}</p>
+            <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-display font-bold mt-0.5">
+              Time held (planks, wall sits &amp; other holds)
+            </p>
+          </div>
+        )}
       </div>
 
       {/* Year in Review: month-by-month chart */}

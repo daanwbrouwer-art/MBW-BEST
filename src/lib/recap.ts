@@ -13,6 +13,8 @@ export interface RecapStats {
   cards: number;
   reps: number;
   minutes: number;
+  /** Seconds spent in timed holds. */
+  holdSeconds: number;
   calories: number;
   achievements: number;
   /** Most consecutive calendar days trained within the period. */
@@ -146,6 +148,7 @@ export function computeRecap(
     cards: sessions.reduce((a, s) => a + s.cardsDrawn, 0),
     reps: sessions.reduce((a, s) => a + s.totalReps, 0),
     minutes: Math.round(sessions.reduce((a, s) => a + s.durationSeconds, 0) / 60),
+    holdSeconds: sessions.reduce((a, s) => a + (s.holdSeconds ?? 0), 0),
     calories: Math.round(sessions.reduce((a, s) => a + (s.caloriesBurned ?? 0), 0)),
     achievements: unlockTimes.filter((t) => inPeriod(t, p)).length,
     longestDayRun: longestRun(sessions.map((s) => s.dateKey)),
