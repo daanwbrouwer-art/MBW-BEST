@@ -73,12 +73,6 @@ export const CATEGORY_LABEL: Record<DeckCategory, string> = {
   FullBody: "full body",
 };
 
-const DIFFICULTY_DESCRIPTOR: Record<DeckDifficulty, string> = {
-  Beginner: "beginner",
-  Advanced: "intermediate",
-  Pro: "advanced",
-};
-
 function buildReason(
   goals: string[],
   difficulty: DeckDifficulty,
@@ -88,7 +82,10 @@ function buildReason(
   const goalPhrase = topGoal
     ? `your goal to ${topGoal}`
     : `a well-rounded ${CATEGORY_LABEL[category]} focus`;
-  return `Based on ${goalPhrase} and your ${DIFFICULTY_DESCRIPTOR[difficulty]} fitness level.`;
+  // Name the deck level, not the person: "your beginner fitness level" read
+  // as a judgement, even for someone who answered "I aim for excellence".
+  const next = difficulty === "Pro" ? "" : " and move up when it feels easy";
+  return `Based on ${goalPhrase}. Start at ${difficulty}${next}.`;
 }
 
 export function getRecommendation(input: {

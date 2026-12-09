@@ -8,6 +8,12 @@ describe("parseAuthLink", () => {
     ).toEqual({ code: "abc-123" });
   });
 
+  it("reads Supabase's flow id when the link carries one", () => {
+    expect(
+      parseAuthLink("com.mybodyweight.app://auth-callback?code=c&sb_flow_id=f1"),
+    ).toEqual({ code: "c", flowId: "f1" });
+  });
+
   it("returns an empty code when the user refused", () => {
     expect(
       parseAuthLink("com.mybodyweight.app://auth-callback?error=access_denied"),

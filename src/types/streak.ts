@@ -1,6 +1,8 @@
 export interface StreakExerciseEntry {
   name: string;
   reps: number;
+  /** Timed holds log seconds here (reps stays 0). */
+  seconds?: number;
 }
 
 export interface StreakDayEntry {

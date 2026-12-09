@@ -16,18 +16,19 @@ const STEPS: { icon: ReactNode; title: string; description: string }[] = [
     icon: <Dices className="w-10 h-10" />,
     title: "Draw a Card",
     description:
-      "Each card reveals a bodyweight exercise and its rep count. No planning, just draw and move.",
+      "Each card is a bodyweight exercise. The card value is your reps: a 7 means 7. No planning, just draw and move.",
   },
   {
     icon: <Layers className="w-10 h-10" />,
     title: "Choose Your Session",
     description:
-      "Pick 10, 20, or 52 cards, or set a custom number. Short on time? Draw fewer cards.",
+      "Pick 10, 20, or the full deck of 50 cards, or set a custom number. Short on time? Draw fewer cards.",
   },
   {
     icon: <Sparkles className="w-10 h-10" />,
     title: "Special Cards",
-    description: "ACE doubles your reps. KING cuts them in half.",
+    description:
+      "ACE doubles the card before it, KING halves it. The QUEEN is each suit's hardest challenge.",
   },
   {
     icon: <Zap className="w-10 h-10" />,

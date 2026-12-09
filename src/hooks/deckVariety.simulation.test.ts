@@ -1,10 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { buildLocalDeck } from "./use-workout";
+import { buildLocalDeck, maxCardReps } from "./use-workout";
 import type { DeckCategory, DeckDifficulty } from "@/types/workout";
 
 // Verifies two things the exact-name-repeat guarantee (deckBuild.simulation.test.ts)
-// doesn't cover: that reps stay within the 3-10 range every deck/difficulty
-// now targets, and that a session actually shows a healthy SPREAD of
+// doesn't cover: that reps stay within 3-10 (Beginner) or 3-12 (Advanced/Pro), and that a session actually shows a healthy SPREAD of
 // distinct exercises (not just "no two adjacent cards match") — scaling
 // with session length but never exceeding what the deck's pool actually
 // has. See ensureExerciseVarietyBySessionLength in use-workout.ts for the
@@ -52,7 +51,7 @@ describe("deck variety + reps range — real exercise catalog", () => {
               for (const c of deck) {
                 if (c.isAce || c.isKing || c.reps === 0) continue;
                 expect(c.reps).toBeGreaterThanOrEqual(3);
-                expect(c.reps).toBeLessThanOrEqual(10);
+                expect(c.reps).toBeLessThanOrEqual(maxCardReps(difficulty));
               }
 
               // Variety: the played session (first cardCount cards) should

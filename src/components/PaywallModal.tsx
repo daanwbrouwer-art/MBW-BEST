@@ -14,8 +14,20 @@ const VALUE_PROPS: { emoji: string; text: string }[] = [
  * real checkout flow — the actual payment provider integration lives
  * there, behind `src/lib/payments.ts`).
  */
-export function PaywallModal({ onDismiss }: { onDismiss: () => void }) {
+export function PaywallModal({
+  onDismiss,
+  guest = false,
+}: {
+  onDismiss: () => void;
+  /** A guest can still get more cards for free by signing up: offer that first. */
+  guest?: boolean;
+}) {
   const navigate = useNavigate();
+
+  const handleSignUp = () => {
+    onDismiss();
+    navigate({ to: "/onboarding/create-account" });
+  };
 
   const handleSubscribe = () => {
     onDismiss();
@@ -45,10 +57,12 @@ export function PaywallModal({ onDismiss }: { onDismiss: () => void }) {
       >
         <div className="px-6 pt-8 pb-7">
           <h2 className="font-display font-black text-2xl text-white text-center leading-tight mb-2">
-            Unlock your full potential 💪
+            {guest ? "You used your 10 free cards" : "Unlock your full potential 💪"}
           </h2>
           <p className="text-sm text-white/70 font-body text-center mb-6">
-            Get unlimited workouts, all decks, achievements, and more.
+            {guest
+              ? "Sign up free for 20 cards a week, or subscribe for unlimited workouts and all decks."
+              : "Get unlimited workouts, all decks, achievements, and more."}
           </p>
 
           <div className="flex flex-col gap-3 mb-7">
@@ -71,10 +85,24 @@ export function PaywallModal({ onDismiss }: { onDismiss: () => void }) {
             ))}
           </div>
 
+          {guest && (
+            <button
+              type="button"
+              onClick={handleSignUp}
+              className="w-full h-14 rounded-full flex items-center justify-center font-display font-bold text-base tracking-wide bg-prestige text-background transition-smooth hover:opacity-90 active:scale-[0.98] mb-3"
+              data-ocid="paywall.signup_button"
+            >
+              Sign up free for 20 cards
+            </button>
+          )}
           <button
             type="button"
             onClick={handleSubscribe}
-            className="w-full h-14 rounded-full flex items-center justify-center font-display font-bold text-base tracking-wide bg-prestige text-background transition-smooth hover:opacity-90 active:scale-[0.98] mb-3"
+            className={
+              guest
+                ? "w-full h-12 rounded-full flex items-center justify-center font-display font-bold text-sm tracking-wide border border-prestige/40 text-white transition-smooth hover:opacity-90 active:scale-[0.98] mb-3"
+                : "w-full h-14 rounded-full flex items-center justify-center font-display font-bold text-base tracking-wide bg-prestige text-background transition-smooth hover:opacity-90 active:scale-[0.98] mb-3"
+            }
             data-ocid="paywall.subscribe_button"
           >
             Subscribe now

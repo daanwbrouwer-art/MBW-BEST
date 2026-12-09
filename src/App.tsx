@@ -326,8 +326,12 @@ const onboardingGoogleRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: GOOGLE_CALLBACK_PATH,
   component: GoogleCallbackPage,
-  validateSearch: (search: Record<string, unknown>): { code?: string } =>
-    search.code ? { code: String(search.code) } : {},
+  validateSearch: (
+    search: Record<string, unknown>,
+  ): { code?: string; sb_flow_id?: string } => ({
+    ...(search.code ? { code: String(search.code) } : {}),
+    ...(search.sb_flow_id ? { sb_flow_id: String(search.sb_flow_id) } : {}),
+  }),
 });
 
 const onboardingNotificationsRoute = createRoute({
@@ -626,10 +630,10 @@ installAndroidBack((to) => {
   void router.navigate({ to });
 });
 
-installAuthLinks((code) => {
+installAuthLinks((code, flowId) => {
   void router.navigate({
     to: GOOGLE_CALLBACK_PATH,
-    search: { code },
+    search: flowId ? { code, sb_flow_id: flowId } : { code },
     replace: true,
   });
 });

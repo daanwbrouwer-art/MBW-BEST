@@ -13,7 +13,10 @@ import { useEffect, useRef, useState } from "react";
 export default function GoogleCallbackPage() {
   const navigate = useNavigate();
   const { actor } = useActor();
-  const { code = "" } = useSearch({ strict: false }) as { code?: string };
+  const { code = "", sb_flow_id } = useSearch({ strict: false }) as {
+    code?: string;
+    sb_flow_id?: string;
+  };
   const [error, setError] = useState("");
   // Each code works once.
   const handledCode = useRef<string | null>(null);
@@ -27,7 +30,7 @@ export default function GoogleCallbackPage() {
     }
     setError("");
     const finish = async () => {
-      const user = await finishGoogleSignIn(code);
+      const user = await finishGoogleSignIn(code, sb_flow_id);
       const result = await actor.getMyProfile();
       if (result.__kind__ === "err") throw new Error(result.err);
       if (isNewAccount(user)) {
@@ -50,7 +53,7 @@ export default function GoogleCallbackPage() {
       console.warn("Google sign-in failed:", err);
       setError("Google sign-in didn't complete. Please try again.");
     });
-  }, [code, actor, navigate]);
+  }, [code, sb_flow_id, actor, navigate]);
 
   return (
     <div

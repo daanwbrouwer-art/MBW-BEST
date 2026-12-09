@@ -15,6 +15,7 @@ import {
   getDeckExerciseConfig,
   getDeckExerciseList,
   getMovementCategory,
+  maxCardReps,
   reorderNoConsecutiveCategories,
   useWorkout,
 } from "@/hooks/use-workout";
@@ -78,7 +79,7 @@ const CARD_COUNTS = [
   },
   {
     value: CardCount.FullDeck,
-    label: "52 Cards",
+    label: "50 Cards",
     badge: "FULL CHALLENGE",
     sub: "Complete Gauntlet",
     time: "~90 min",
@@ -182,8 +183,8 @@ export default function WorkoutSetupPage() {
       return;
     }
     const n = Number(val);
-    if (!Number.isInteger(n) || n < 2 || n > 52) {
-      setCustomError("Enter a number between 2 and 52");
+    if (!Number.isInteger(n) || n < 2 || n > 50) {
+      setCustomError("Enter a number between 2 and 50");
     } else {
       setCustomError("");
     }
@@ -707,7 +708,7 @@ export default function WorkoutSetupPage() {
                         value={customInput}
                         onFocus={handleCustomFocus}
                         onChange={(e) => handleCustomChange(e.target.value)}
-                        placeholder="2-52 cards"
+                        placeholder="2-50 cards"
                         className="w-32 h-8 rounded-lg px-3 font-display font-bold text-sm text-foreground outline-none transition-smooth"
                         style={{
                           background: "oklch(0.12 0.008 var(--neutral-hue))",
@@ -1405,7 +1406,14 @@ function IdleShufflePreview({
           // imageUrl intentionally left empty — PlayingCard resolves the
           // gender-correct illustration via resolveExerciseIllustration.
           imageUrl: "",
-          repSpec: { __kind__: "Fixed", Fixed: BigInt(entry.reps || 10) },
+          // Same rule as the real deal: the card value is the rep count.
+          repSpec: {
+            __kind__: "Fixed",
+            Fixed: BigInt(
+              entry.reps ||
+                Math.min(maxCardReps(difficulty), Math.max(3, Number(rankKey))),
+            ),
+          },
           videoUrl: "",
           holdSeconds: entry.holdSeconds,
         });

@@ -169,7 +169,8 @@ export function buildSessionRecord(params: {
   const hasMirrorImage = Object.values(rankSuits).some(
     (suits) => suits.size >= 4,
   );
-  const isFullDeckSession = totalCardsInSession >= 52 && cardsDrawn >= 52;
+  // A full deck is 50 cards (44 numbered + Queens, 2 Aces, 2 Kings, 2 Jokers).
+  const isFullDeckSession = totalCardsInSession >= 50 && cardsDrawn >= 50;
   const startDate = new Date(startedAt);
 
   return {
