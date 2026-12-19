@@ -38,7 +38,7 @@ const ART_FIX: Record<"male" | "female", Record<string, string | null>> = {
   },
   female: {
     "Push-up to Downward Dog": "/assets/exercises/push up down dog.webp",
-    "Hip Hinge": "/assets/exercises/good morning.webp",
+    "Hip Hinge": null, // the library picture has a solid black background
   },
 };
 const cardImage = (move: WarmUpMove, gender: "male" | "female") => {
