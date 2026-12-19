@@ -59,13 +59,14 @@ const elbows = (secs: number) =>
 const wrists = (secs: number, circlesOnly = false) =>
   M(
     "Wrist Prep",
-    circlesOnly ? "Circles both ways" : "Circles + 2 stretches",
+    circlesOnly ? "Circles + 2 short stretches" : "Circles + 2 stretches",
     secs,
     circlesOnly
       ? [
-          "Interlace your fingers or make loose fists.",
-          "Circle your wrists slowly, 10 times each way.",
-          "Move through the full range without forcing it.",
+          "Make loose fists and circle your wrists slowly, 10 times each way.",
+          "Arm straight in front, palm up: with the other hand, gently pull the fingers down. Hold 5 s.",
+          "Turn the palm down and gently pull the back of the hand towards you. Hold 5 s.",
+          "Switch arms. A gentle stretch, never painful.",
         ]
       : [
           "Circle your wrists slowly, 10 times each way.",
@@ -135,7 +136,7 @@ const legSwings = (frontBackOnly: boolean, secs: number) =>
       : "10 per leg, front-back + side-side",
     secs,
     [
-      "Hold on to a wall or a pole and stand on one leg.",
+      "Stand tall on one leg. Hold a wall or a chair if you need balance.",
       "Swing the free leg forward and back, starting small.",
       "Let the swing grow bigger as the leg loosens. Never force it.",
       frontBackOnly
@@ -184,7 +185,7 @@ const balance = (dose: string, secs: number) =>
 // ---- Core & activation ----
 const breathing = () =>
   M("Belly Breathing + Pelvic-Floor Lift", "3 slow breaths", 30, [
-    "Stand or lie down, one hand on your belly.",
+    "Lie on your back with your knees bent (or stand), one hand on your belly.",
     "Breathe in through your nose and let your belly rise.",
     "As you breathe out, gently lift your pelvic floor, as if stopping the flow of urine.",
     "Relax fully on the next breath in.",
@@ -224,8 +225,8 @@ const scapPushUp = (knees: boolean) =>
     knees
       ? "Get into a plank on your hands; knees down is fine."
       : "Get into a plank on your hands, arms straight.",
-    "Keep your arms straight and let your chest sink between your shoulder blades.",
-    "Then push the floor away so your upper back rounds slightly.",
+    "Keep your arms straight and let your chest sink down; your shoulder blades squeeze together.",
+    "Then push the floor away so your upper back lifts and rounds; the shoulder blades spread apart.",
     "Only the shoulder blades move; elbows stay locked.",
   ]);
 const proneYTW = () =>

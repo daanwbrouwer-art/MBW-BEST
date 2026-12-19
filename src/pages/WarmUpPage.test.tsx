@@ -66,12 +66,12 @@ describe("WarmUpPage", () => {
     const moves = WARM_UPS.Core.female;
     const cards = host.querySelectorAll('[data-ocid^="warm-up.card."]');
     expect(cards.length).toBe(moves.length);
-    // every card has a picture (library art or Coming Soon), its how-to under it, and no timer
+    // every card has its picture, its how-to under it, and no timer
     const srcs = [
       ...host.querySelectorAll('[data-ocid^="warm-up.card."] img'),
     ].map((i) => i.getAttribute("src"));
     expect(srcs.every(Boolean)).toBe(true);
-    expect(srcs).toContain(COMING_SOON_ILLUSTRATION); // Neck & Shoulder Rolls has no art yet
+    expect(srcs).not.toContain(COMING_SOON_ILLUSTRATION); // every warm-up move has art now
     expect(srcs.some((s) => s?.startsWith("/assets/exercises/"))).toBe(true);
     expect(host.textContent).toContain(moves[1].steps[0]);
     expect(host.textContent).not.toMatch(/\d:\d\d/);

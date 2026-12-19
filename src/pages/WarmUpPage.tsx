@@ -1,8 +1,5 @@
 import { Button } from "@/components/ui/button";
-import {
-  COMING_SOON_ILLUSTRATION,
-  resolveExerciseIllustration,
-} from "@/data/exerciseAssets";
+import { cardImage } from "@/data/warmupArt";
 import { WARM_UPS, WARM_UP_TIPS, type WarmUpMove } from "@/data/warmups";
 import { useOnboarding } from "@/hooks/use-onboarding";
 import { useWorkoutStore } from "@/store/workout";
@@ -29,29 +26,6 @@ const CATEGORIES: DeckCategory[] = [
   "FullBody",
 ];
 
-// shortcut: test preview with the exercise library's art; swap in the dedicated warm-up pictures once they are approved.
-// Per-gender fixes where the library's keyword match shows the wrong move (null = keep Coming Soon).
-const ART_FIX: Record<"male" | "female", Record<string, string | null>> = {
-  male: {
-    "Incline Push-up": "/assets/exercises/male_ub_beg_incline_push_up.webp",
-    "Lateral Lunge": "/assets/exercises/male_lateral_lunge.webp",
-    "World's Greatest Stretch": "/assets/exercises/male_worlds_greatest_stretch.webp",
-    "Scapular Push-up": "/assets/exercises/male_scapular_push_up.webp",
-    "Ankle Circles + Calf Raise": "/assets/exercises/male_ankle_circles.webp",
-    "Neck & Shoulder Rolls": "/assets/exercises/male_neck_shoulder_rolls.webp",
-    "Arm Circles": "/assets/exercises/male_arm_circles.webp",
-    "Elbow Circles & Forearm Turns": "/assets/exercises/male_elbow_circles.webp",
-  },
-  female: {
-    "Push-up to Downward Dog": "/assets/exercises/push up down dog.webp",
-    "Hip Hinge": null, // the library picture has a solid black background
-  },
-};
-const cardImage = (move: WarmUpMove, gender: "male" | "female") => {
-  const fix = ART_FIX[gender][move.name];
-  if (fix !== undefined) return fix ?? COMING_SOON_ILLUSTRATION;
-  return resolveExerciseIllustration(move.name, gender);
-};
 export default function WarmUpPage() {
   const navigate = useNavigate();
   const { selectedCategory, selectedDifficulty, setSelectedCategory } =
