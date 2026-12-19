@@ -5,6 +5,7 @@ import { PlayingCard } from "@/components/PlayingCard";
 import { RegisterPromptModal } from "@/components/RegisterPromptModal";
 import { Button } from "@/components/ui/button";
 import { resolveExerciseIllustration } from "@/data/exerciseAssets";
+import { useEscapeToClose } from "@/hooks/use-escape-to-close";
 import { useOnboarding } from "@/hooks/use-onboarding";
 import { useTier } from "@/hooks/use-tier";
 import {
@@ -50,7 +51,6 @@ import {
 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useEscapeToClose } from "@/hooks/use-escape-to-close";
 
 const CARD_COUNTS = [
   {
@@ -819,6 +819,15 @@ export default function WorkoutSetupPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
           >
+            <Button
+              variant="outline"
+              className="w-full h-12 mb-3 font-display font-black text-base tracking-widest rounded-2xl"
+              onClick={() => navigate({ to: "/warm-up" })}
+              data-ocid="workout-setup.warm_up_button"
+            >
+              <Flame className="w-5 h-5 mr-2" />
+              WARM UP FIRST
+            </Button>
             <Button
               className="w-full h-14 font-display font-black text-xl tracking-widest rounded-2xl disabled:shadow-none disabled:opacity-30 transition-smooth"
               style={{

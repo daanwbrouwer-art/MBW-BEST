@@ -2,6 +2,7 @@ import { AchievementProgressCard } from "@/components/AchievementProgressCard";
 import { AchievementUnlockAnimation } from "@/components/AchievementUnlockAnimation";
 import { HowToPlayModal } from "@/components/HowToPlayModal";
 import { NotificationBell } from "@/components/NotificationBell";
+import { RecapTeaser } from "@/components/RecapTeaser";
 import { RecoveryTip } from "@/components/RecoveryTip";
 import { UsageIndicator } from "@/components/UsageIndicator";
 import { WeeklyChallengeCard } from "@/components/WeeklyChallengeCard";
@@ -13,10 +14,9 @@ import { useOnboarding } from "@/hooks/use-onboarding";
 import { useProfile } from "@/hooks/use-profile";
 import { useStreak } from "@/hooks/use-streak";
 import { useTier } from "@/hooks/use-tier";
+import { useTrainingTotals } from "@/hooks/use-training-totals";
 import { useTrialExpiryModal } from "@/hooks/use-trial";
 import { useWeeklyChallenge } from "@/hooks/use-weekly-challenge";
-import { RecapTeaser } from "@/components/RecapTeaser";
-import { useTrainingTotals } from "@/hooks/use-training-totals";
 import {
   type AchievementView,
   drainPendingUnlockAnimations,
@@ -47,8 +47,9 @@ import { useNavigate } from "@tanstack/react-router";
 import {
   ChevronRight,
   CircleHelp,
-  Play,
+  Flame,
   Crown,
+  Play,
   Sparkles,
   Star,
   User,
@@ -433,6 +434,56 @@ export default function HomePage() {
           progress={challengeProgress}
           tier={challengeTier}
         />
+
+        {/* 2g. QUICK WARM-UP — free for everyone, sits right above the deck choice */}
+        <motion.section
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.08, duration: 0.5 }}
+          className="mb-6 px-5"
+        >
+          <motion.button
+            type="button"
+            whileTap={{ scale: 0.98 }}
+            onClick={() => navigate({ to: "/warm-up" })}
+            className="relative w-full overflow-hidden rounded-2xl border text-left p-4 flex items-center gap-3.5 transition-smooth"
+            style={{
+              borderColor: "oklch(var(--primary) / 0.45)",
+              background:
+                "linear-gradient(135deg, oklch(var(--primary) / 0.22) 0%, oklch(0.16 0.015 var(--neutral-hue) / 0.7) 70%)",
+              boxShadow: "0 0 28px oklch(var(--primary) / 0.18)",
+            }}
+            data-ocid="home.warm_up_button"
+          >
+            <motion.div
+              animate={{ scale: [1, 1.08, 1] }}
+              transition={{
+                duration: 2.4,
+                repeat: Number.POSITIVE_INFINITY,
+                ease: "easeInOut",
+              }}
+              className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0"
+              style={{
+                background: "oklch(var(--primary))",
+                color: "oklch(0.08 0.005 var(--neutral-hue))",
+              }}
+            >
+              <Flame className="w-6 h-6" />
+            </motion.div>
+            <div className="flex-1 min-w-0">
+              <p className="font-display font-black text-base text-white leading-tight">
+                Quick warm-up
+              </p>
+              <p
+                className="text-xs font-body leading-snug mt-0.5"
+                style={{ color: "oklch(var(--primary))" }}
+              >
+                Warm bodies lift more. Ready your joints in 5 minutes.
+              </p>
+            </div>
+            <ChevronRight className="w-5 h-5 text-white/70 shrink-0" />
+          </motion.button>
+        </motion.section>
 
         {/* 3. CHOOSE YOUR DECK */}
         <motion.section

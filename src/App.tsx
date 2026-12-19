@@ -37,6 +37,7 @@ const SplashPage = lazy(() => import("@/pages/SplashPage"));
 const HomePage = lazy(loadHome);
 const DecksPage = lazy(() => import("@/pages/DecksPage"));
 const WorkoutSetupPage = lazy(() => import("@/pages/WorkoutSetupPage"));
+const WarmUpPage = lazy(() => import("@/pages/WarmUpPage"));
 const WorkoutSessionPage = lazy(() => import("@/pages/WorkoutSessionPage"));
 const WorkoutSummaryPage = lazy(() => import("@/pages/WorkoutSummaryPage"));
 const WelcomePage = lazy(() => import("@/pages/onboarding/WelcomePage"));
@@ -274,6 +275,16 @@ const workoutSetupRoute = createRoute({
   component: () => (
     <OnboardingGuard>
       <WorkoutSetupPage />
+    </OnboardingGuard>
+  ),
+});
+
+const warmUpRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/warm-up",
+  component: () => (
+    <OnboardingGuard>
+      <WarmUpPage />
     </OnboardingGuard>
   ),
 });
@@ -579,6 +590,7 @@ const routeTree = rootRoute.addChildren([
   homeRoute,
   decksRoute,
   workoutSetupRoute,
+  warmUpRoute,
   workoutSessionRoute,
   workoutSummaryRoute,
   onboardingWelcomeRoute,
