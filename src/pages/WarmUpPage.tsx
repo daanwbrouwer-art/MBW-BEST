@@ -38,6 +38,9 @@ const ART_FIX: Record<"male" | "female", Record<string, string | null>> = {
     "World's Greatest Stretch": "/assets/exercises/male_worlds_greatest_stretch.webp",
     "Scapular Push-up": "/assets/exercises/male_scapular_push_up.webp",
     "Ankle Circles + Calf Raise": "/assets/exercises/male_ankle_circles.webp",
+    "Neck & Shoulder Rolls": "/assets/exercises/male_neck_shoulder_rolls.webp",
+    "Arm Circles": "/assets/exercises/male_arm_circles.webp",
+    "Elbow Circles & Forearm Turns": "/assets/exercises/male_elbow_circles.webp",
   },
   female: {
     "Push-up to Downward Dog": "/assets/exercises/push up down dog.webp",
