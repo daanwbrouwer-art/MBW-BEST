@@ -34,7 +34,10 @@ const CATEGORIES: DeckCategory[] = [
 const ART_FIX: Record<"male" | "female", Record<string, string | null>> = {
   male: {
     "Incline Push-up": "/assets/exercises/male_ub_beg_incline_push_up.webp",
-    "Lateral Lunge": null,
+    "Lateral Lunge": "/assets/exercises/male_lateral_lunge.webp",
+    "World's Greatest Stretch": "/assets/exercises/male_worlds_greatest_stretch.webp",
+    "Scapular Push-up": "/assets/exercises/male_scapular_push_up.webp",
+    "Ankle Circles + Calf Raise": "/assets/exercises/male_ankle_circles.webp",
   },
   female: {
     "Push-up to Downward Dog": "/assets/exercises/push up down dog.webp",
