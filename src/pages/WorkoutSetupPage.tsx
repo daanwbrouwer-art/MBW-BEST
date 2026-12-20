@@ -58,7 +58,7 @@ const CARD_COUNTS = [
     label: "10 Cards",
     badge: "QUICK",
     sub: "Quick Session",
-    time: "~20 min",
+    time: "10–20 min",
     calories: "~120 cal",
     badgeStyle: {
       background: "oklch(0.65 0.18 160 / 0.2)",
@@ -70,7 +70,7 @@ const CARD_COUNTS = [
     label: "20 Cards",
     badge: "STANDARD",
     sub: "Standard Workout",
-    time: "~40 min",
+    time: "20–40 min",
     calories: "~240 cal",
     badgeStyle: {
       background: "oklch(var(--primary) / 0.2)",
@@ -82,7 +82,7 @@ const CARD_COUNTS = [
     label: "50 Cards",
     badge: "FULL CHALLENGE",
     sub: "Complete Gauntlet",
-    time: "~90 min",
+    time: "50–90 min",
     calories: "~550 cal",
     badgeStyle: {
       background: "oklch(var(--energy) / 0.2)",

@@ -71,7 +71,9 @@ export function PlayingCard({
 
   // Card value label (2-10, J, Q, K, A, JOKER).
   const rankKey = card?.rank ?? "";
-  const valueLabel = RANK_LABEL[rankKey] ?? "";
+  const valueLabel = ["Ace", "King", "Joker"].includes(rankKey)
+    ? (RANK_LABEL[rankKey] ?? "")
+    : "";
   const isJoker = suit === "Joker" || rankKey === "Joker";
 
   // Rep count: Card.repSpec is a variant; Fixed carries the bigint count.

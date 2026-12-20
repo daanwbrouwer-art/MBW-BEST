@@ -5,7 +5,11 @@
 // mapping here, the rest are high-impact/cardio/skill/combo work that
 // intentionally gets no equipment tag — see that doc's "no equipment
 // recommended" tables).
-import type { EquipmentSuggestion, EquipmentTier } from "@/types/equipment";
+import type {
+  EquipmentSuggestion,
+  EquipmentTier,
+  EquipmentType,
+} from "@/types/equipment";
 import { TIER_INCLUDES } from "@/types/equipment";
 
 export const EQUIPMENT_MAPPING: Record<string, EquipmentSuggestion[]> = {
@@ -685,6 +689,58 @@ export const EQUIPMENT_MAPPING: Record<string, EquipmentSuggestion[]> = {
     },
   ],
 
+  // ─── Strength cards that had no tip (deck review 2026-12-20) ─────────────
+  "Chin-up Negative": [
+    { equipment: "elastic", direction: "easier", label: "Elastic under foot for assist" },
+    { equipment: "vest", direction: "harder", label: "Add weighted vest" },
+  ],
+  "Burpee Chin-up": [
+    { equipment: "elastic", direction: "easier", label: "Elastic under foot for assist" },
+  ],
+  "Dead Hang": [
+    { equipment: "rings", direction: "harder", label: "Hang from rings" },
+    { equipment: "vest", direction: "harder", label: "Add weighted vest" },
+  ],
+  "Hanging Knee Raise": [
+    { equipment: "rings", direction: "harder", label: "Try on rings" },
+  ],
+  "Toes to Bar": [
+    { equipment: "elastic", direction: "easier", label: "Band under feet for assist" },
+  ],
+  "Deep Dip": [
+    { equipment: "elastic", direction: "easier", label: "Elastic across bars for assist" },
+    { equipment: "vest", direction: "harder", label: "Add weighted vest" },
+  ],
+  "Slow Dip": [
+    { equipment: "elastic", direction: "easier", label: "Elastic across bars for assist" },
+    { equipment: "vest", direction: "harder", label: "Add weighted vest" },
+  ],
+  "Explosive Dip": [
+    { equipment: "elastic", direction: "easier", label: "Elastic across bars for assist" },
+  ],
+  "One-arm Push-up": [
+    { equipment: "elastic", direction: "easier", label: "Band from above for assist" },
+  ],
+  "One-arm Push-up Deep": [
+    { equipment: "elastic", direction: "easier", label: "Band from above for assist" },
+  ],
+  "Plank Hold": [
+    { equipment: "vest", direction: "harder", label: "Weighted vest on back" },
+  ],
+  "Long Plank Hold": [
+    { equipment: "vest", direction: "harder", label: "Weighted vest on back" },
+  ],
+  "Side Plank": [
+    { equipment: "vest", direction: "harder", label: "Add weighted vest" },
+  ],
+  "Hollow Body Hold": [
+    { equipment: "vest", direction: "harder", label: "Add weighted vest" },
+  ],
+  "Planche Lean": [
+    { equipment: "parallel_bars", direction: "easier", label: "Parallettes ease the wrists" },
+    { equipment: "vest", direction: "harder", label: "Add weighted vest" },
+  ],
+
   // ─── Core — Holds ───────────────────────────────────────────────────────
   "L-sit Hold": [
     {
@@ -718,7 +774,41 @@ export function getSuggestionsForExercise(
   exerciseName: string,
   userTier: EquipmentTier,
 ): EquipmentSuggestion[] {
-  const allSuggestions = EQUIPMENT_MAPPING[exerciseName] ?? [];
-  const availableEquipment = TIER_INCLUDES[userTier];
-  return allSuggestions.filter((s) => availableEquipment.includes(s.equipment));
+  return getSuggestionsForOwned(exerciseName, TIER_INCLUDES[userTier]);
+}
+
+const LOWER_KEYS = new Map(
+  Object.keys(EQUIPMENT_MAPPING).map((k) => [k.toLowerCase(), k]),
+);
+
+/** Same, for an explicit list of owned equipment. Names match
+ * case-insensitively ("L-Sit Hold" / "L-sit Hold", "V-Up" / "V-up"). */
+export function getSuggestionsForOwned(
+  exerciseName: string,
+  owned: readonly EquipmentType[],
+): EquipmentSuggestion[] {
+  const key =
+    EQUIPMENT_MAPPING[exerciseName] !== undefined
+      ? exerciseName
+      : LOWER_KEYS.get(exerciseName.toLowerCase());
+  const all = key ? (EQUIPMENT_MAPPING[key] ?? []) : [];
+  return all.filter((s) => owned.includes(s.equipment));
+}
+
+/** Equipment the user said they have: account tier plus the onboarding
+ * answer (Basic = elastics + parallettes, Advanced = vest + rings). */
+export function ownedEquipment(
+  tier: EquipmentTier,
+  onboardingAccess: readonly string[] = [],
+): EquipmentType[] {
+  const owned = new Set<EquipmentType>(TIER_INCLUDES[tier]);
+  if (onboardingAccess.includes("Basic equipment")) {
+    owned.add("elastic");
+    owned.add("parallel_bars");
+  }
+  if (onboardingAccess.includes("Advanced equipment")) {
+    owned.add("vest");
+    owned.add("rings");
+  }
+  return [...owned];
 }

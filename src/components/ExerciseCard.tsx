@@ -7,7 +7,7 @@ import {
   resolveExerciseIllustration,
 } from "../data/exerciseAssets";
 import { useOnboarding } from "../hooks/use-onboarding";
-import type { WorkoutGender } from "../hooks/use-workout";
+import { jokerStepAmount, type WorkoutGender } from "../hooks/use-workout";
 
 interface CardData {
   suit: string;
@@ -342,7 +342,8 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
 
   const reps = getDisplayReps(sessionCard, previousCard);
   const exercise = getDisplayExercise(sessionCard, previousCard, gender);
-  const displayValue = isAce ? "A" : isKing ? "K" : isJoker ? "\u2605" : rank;
+  // Only the modifiers keep a corner label; number ranks and Queens show just the suit.
+  const displayValue = isAce ? "A" : isKing ? "K" : isJoker ? "\u2605" : "";
 
   // Build animation classes based on flip phase and card type
   const getFlipAnimationClass = () => {
@@ -584,7 +585,7 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
                     lineHeight: 1.5,
                   }}
                 >
-                  {i + 1}. {step.reps}× {step.exerciseName}
+                  {i + 1}. {jokerStepAmount(step)} {step.exerciseName}
                   {step.eachLeg ? " (each leg)" : ""}
                 </div>
               ))}

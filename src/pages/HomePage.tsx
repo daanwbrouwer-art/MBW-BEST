@@ -9,7 +9,10 @@ import { WeeklyChallengeCard } from "@/components/WeeklyChallengeCard";
 import { WeeklyChallengeCelebration } from "@/components/WeeklyChallengeCelebration";
 import { useAchievementUnlockQueue } from "@/hooks/use-achievement-unlock-queue";
 import { useAchievements } from "@/hooks/use-achievements";
-import { useNotifications } from "@/hooks/use-notifications";
+import {
+  msUntilNotificationPrompt,
+  useNotifications,
+} from "@/hooks/use-notifications";
 import { useOnboarding } from "@/hooks/use-onboarding";
 import { useProfile } from "@/hooks/use-profile";
 import { useStreak } from "@/hooks/use-streak";
@@ -47,8 +50,8 @@ import { useNavigate } from "@tanstack/react-router";
 import {
   ChevronRight,
   CircleHelp,
-  Flame,
   Crown,
+  Flame,
   Play,
   Sparkles,
   Star,
@@ -68,6 +71,17 @@ const ALL_CATEGORIES: DeckCategory[] = [
 
 export default function HomePage() {
   const navigate = useNavigate();
+
+  // Ask about notifications only after 5 minutes in the app or on a later day.
+  useEffect(() => {
+    const wait = msUntilNotificationPrompt();
+    if (wait === null) return;
+    const t = setTimeout(
+      () => navigate({ href: "/onboarding/notifications?next=home" }),
+      wait,
+    );
+    return () => clearTimeout(t);
+  }, [navigate]);
   const hasWorkoutInProgress = useWorkoutStore(
     (s) => s.shuffledDeck.length > 0 && !s.isSummary && s.deckIndex >= 0,
   );

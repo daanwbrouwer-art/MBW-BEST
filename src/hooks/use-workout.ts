@@ -7935,6 +7935,7 @@ const DECK_EXERCISES: Record<
               exerciseName: "Pistol Complex",
               imagePath: "/assets/exercises/decks/female_fb_pro_complex_pistol_squat_the_effort_is_impor.webp",
               eachSide: true,
+              reps: 3,
               specialInstruction:
                 "3 pistol squats + 3 jump squats each side without rest",
             },
@@ -8256,10 +8257,51 @@ const REP_CAPS: Record<string, number> = {
   "Handstand Push-up": 5,
 };
 
+/** Caps by exercise family, so a high card can't ask for elite volume. */
+const REP_CAP_RULES: [RegExp, number][] = [
+  [/one-arm push-up/i, 5],
+  [/muscle-up/i, 5],
+  [/shrimp squat/i, 6],
+  [/pistol/i, 8],
+];
+
+/** Easy moves: a low card still asks for enough reps to count. */
+const REP_MIN_RULES: [RegExp, number][] = [
+  [/calf raise/i, 10],
+  [/jumping jack/i, 10],
+  [/high knees/i, 10],
+];
+
+export function repCapFor(name: string): number | undefined {
+  return REP_CAPS[name] ?? REP_CAP_RULES.find(([re]) => re.test(name))?.[1];
+}
+
 function cardReps(name: string, reps: number, max = 10): number {
   const r = clampReps(reps, max);
-  const cap = REP_CAPS[name];
-  return cap ? Math.min(r, cap) : r;
+  if (r === 0) return 0;
+  const min = REP_MIN_RULES.find(([re]) => re.test(name))?.[1];
+  const cap = repCapFor(name);
+  return Math.min(Math.max(r, min ?? 0), cap ?? Number.POSITIVE_INFINITY);
+}
+
+/** One-sided exercises: always "each side", in every deck. */
+const ONE_SIDED =
+  /one-arm|lunge|side plank|single-leg|pistol|shrimp|curtsy|step-?up|bulgarian|\bbss\b|mountain climber|plank with shoulder tap|windshield|knee drive/i;
+
+export function isOneSided(name: string): boolean {
+  return ONE_SIDED.test(name) && !/ to /i.test(name);
+}
+
+/** Holds are timed, never counted ("Plank Hold: 3" meant 3 × 5 s). */
+const HOLD_NAME =
+  /\bhold\b|^plank$|side plank$|dead hang|wall sit|l-sit|planche lean/i;
+
+/** Joker step amount for display: seconds for holds, a count otherwise. */
+export function jokerStepAmount(step: {
+  reps: number;
+  exerciseName: string;
+}): string {
+  return HOLD_NAME.test(step.exerciseName) ? `${step.reps} s` : `${step.reps}×`;
 }
 
 /** A hold on a number card with no time of its own (Wall Handstand Hold) is
@@ -8271,10 +8313,22 @@ function cardHoldSeconds(
   isQueen: boolean,
 ): number | undefined {
   if (entry.holdSeconds) return entry.holdSeconds;
-  if (isQueen || !entry.isIsometric) return undefined;
+  // "Each rep is a 5 sec hold": one timed hold instead of counted holds.
+  const perRepHold = /each rep is a (\d+) sec hold/i.exec(
+    entry.specialInstruction ?? "",
+  );
+  if (perRepHold)
+    return (isQueen ? (entry.reps ?? 1) : rankNum) * Number(perRepHold[1]);
+  if (isQueen) return undefined;
+  if (!entry.isIsometric && !HOLD_NAME.test(entry.exerciseName)) return undefined;
   if (/freestanding/i.test(entry.exerciseName)) return undefined;
-  // "2 sec hold per rep" style cards are reps with a pause, not a timed hold.
-  if (/per rep/i.test(entry.specialInstruction ?? "")) return undefined;
+  // "2 sec hold per rep" cards are reps with a pause, unless the name says
+  // Hold (Superman Hold): those are timed so one exercise has one unit.
+  if (
+    /per rep/i.test(entry.specialInstruction ?? "") &&
+    !HOLD_NAME.test(entry.exerciseName)
+  )
+    return undefined;
   return rankNum * 5;
 }
 
@@ -8345,13 +8399,19 @@ function buildFullDeck(
           isAce: false,
           isKing: false,
           eachLeg: entry.eachLeg,
-          eachSide: entry.eachSide,
+          eachSide:
+            entry.eachSide ||
+            (!entry.eachLeg && isOneSided(entry.exerciseName)),
           holdSeconds: cardHoldSeconds(entry, rankNum, isQueen),
-          specialInstruction: REP_CAPS[entry.exerciseName]
+          specialInstruction: repCapFor(entry.exerciseName)
             ? [entry.specialInstruction, "More if you can"]
                 .filter(Boolean)
                 .join(" · ")
-            : entry.specialInstruction,
+            : /each rep is a \d+ sec hold|sec hold per rep/i.test(
+                  entry.specialInstruction ?? "",
+                ) && HOLD_NAME.test(entry.exerciseName)
+              ? undefined
+              : entry.specialInstruction,
           imagePath: entry.imagePath,
           illustrationComingSoon: entry.illustrationComingSoon,
           deckCategory,
@@ -8385,7 +8445,17 @@ function buildFullDeck(
     const challenge = randChallenge();
     const jokerName = richConfig?.joker?.exerciseName ?? "Dead Hang";
     const jokerImg = richConfig?.joker?.imagePath;
-    const jokerCombo = richConfig?.joker?.comboList;
+    // Same rules as the number cards; Beginner Jokers stay small (≤5 reps a move).
+    const jokerCombo = richConfig?.joker?.comboList.map((s) => ({
+      ...s,
+      reps: HOLD_NAME.test(s.exerciseName)
+        ? s.reps
+        : Math.min(
+            cardReps(s.exerciseName, s.reps, 99),
+            maxReps === 10 ? 5 : 99,
+          ),
+      eachLeg: s.eachLeg || isOneSided(s.exerciseName),
+    }));
     cards.push({
       id: `Joker-${j}`,
       rank: "Joker",

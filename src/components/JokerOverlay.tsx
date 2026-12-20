@@ -2,7 +2,7 @@ import { JokerChallenge } from "@/backend";
 import { Button } from "@/components/ui/button";
 import { resolveExerciseIllustration } from "@/data/exerciseAssets";
 import { useOnboarding } from "@/hooks/use-onboarding";
-import type { WorkoutGender } from "@/hooks/use-workout";
+import { type WorkoutGender, jokerStepAmount } from "@/hooks/use-workout";
 import { JOKER_CHALLENGE_EMOJI, JOKER_CHALLENGE_LABEL } from "@/types/workout";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
@@ -251,7 +251,7 @@ export function JokerOverlay({
                         {i + 1}.
                       </span>
                       <span className="font-display font-bold text-sm text-foreground flex-1">
-                        {step.reps}× {step.exerciseName}
+                        {jokerStepAmount(step)} {step.exerciseName}
                         {step.eachLeg && (
                           <span
                             className="text-xs font-body font-normal ml-1"

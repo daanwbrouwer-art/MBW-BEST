@@ -45,6 +45,28 @@ export function hasSeenNotificationPrompt(): boolean {
   return localStorage.getItem(NOTIFICATIONS_KEY) !== null;
 }
 
+const FIRST_OPEN_KEY = "mbw_first_open_at";
+const NOTIFICATION_DELAY_MS = 5 * 60 * 1000;
+
+/** Remembers when the app was first opened on this device. */
+export function markFirstOpen(now = Date.now()): void {
+  if (localStorage.getItem(FIRST_OPEN_KEY) === null) {
+    localStorage.setItem(FIRST_OPEN_KEY, String(now));
+  }
+}
+
+/**
+ * Milliseconds until the notification prompt may show: 0 once 5 minutes have
+ * passed since the first open or it's a later day; null if already answered.
+ */
+export function msUntilNotificationPrompt(now = Date.now()): number | null {
+  if (hasSeenNotificationPrompt()) return null;
+  markFirstOpen(now);
+  const first = Number(localStorage.getItem(FIRST_OPEN_KEY));
+  if (new Date(first).toDateString() !== new Date(now).toDateString()) return 0;
+  return Math.max(0, first + NOTIFICATION_DELAY_MS - now);
+}
+
 export function useNotifications() {
   const [settings, setSettings] = useState<NotificationSettings>(
     () => readSettings() ?? DEFAULT_SETTINGS,

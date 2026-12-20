@@ -16,7 +16,10 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { resolveExerciseIllustration } from "@/data/exerciseAssets";
-import { getSuggestionsForExercise } from "@/data/equipmentMapping";
+import {
+  getSuggestionsForOwned,
+  ownedEquipment,
+} from "@/data/equipmentMapping";
 import { notify } from "@/lib/inAppNotifications";
 import { useEquipmentTier } from "@/hooks/use-equipment-tier";
 import { useExerciseInfo } from "@/hooks/use-exercise-info";
@@ -41,10 +44,7 @@ import {
 import { AnimatePresence, motion } from "motion/react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import {
-  isRestTimerOn,
   needsWarmUp,
-  RestOverlay,
-  restSecondsFor,
   WarmUpOverlay,
 } from "@/components/CoachOverlays";
 import { ModifierOverlay } from "../components/ModifierOverlay";
@@ -187,12 +187,12 @@ export default function WorkoutSessionPage() {
     getWorkoutStats,
   } = useWorkout();
 
-  const onboardingGender = useOnboarding().gender;
+  const onboarding = useOnboarding();
+  const onboardingGender = onboarding.gender;
   const gender: WorkoutGender = onboardingGender ?? "male";
   const { tier: equipmentTier } = useEquipmentTier();
 
   const [isPaused, setIsPaused] = useState(false);
-  const [resting, setResting] = useState(false);
   // Warm-up before hard decks, only on a fresh start (not a resumed workout).
   const [warmingUp, setWarmingUp] = useState(
     () =>
@@ -480,15 +480,6 @@ export default function WorkoutSessionPage() {
       markSummary();
       return;
     }
-    if (isRestTimerOn()) {
-      setResting(true);
-      return;
-    }
-    drawAfterRest();
-  };
-
-  const drawAfterRest = () => {
-    setResting(false);
     setIsAnimating(true);
     setTimeout(() => setIsAnimating(false), 600);
     drawNextCard();
@@ -531,9 +522,11 @@ export default function WorkoutSessionPage() {
   const equipmentTipsShown = useRef(new Set<string>());
   useEffect(() => {
     if (!currentCard || isJoker || isFlipping || isAnimating) return;
-    if (!exerciseName || equipmentTier === "bodyweight") return;
+    if (!exerciseName) return;
     if (equipmentTipsShown.current.has(exerciseName)) return;
-    const tips = getSuggestionsForExercise(exerciseName, equipmentTier);
+    // Account tier or the onboarding answer, so guests get tips too.
+    const owned = ownedEquipment(equipmentTier, onboarding.equipmentAccess);
+    const tips = getSuggestionsForOwned(exerciseName, owned);
     if (tips.length === 0) return;
     equipmentTipsShown.current.add(exerciseName);
     notify({
@@ -542,7 +535,15 @@ export default function WorkoutSessionPage() {
       title: `Equipment tip: ${exerciseName}`,
       body: tips.map((t) => t.label).join(" · "),
     });
-  }, [currentCard, isJoker, isFlipping, isAnimating, exerciseName, equipmentTier]);
+  }, [
+    currentCard,
+    isJoker,
+    isFlipping,
+    isAnimating,
+    exerciseName,
+    equipmentTier,
+    onboarding.equipmentAccess,
+  ]);
 
   // Fetch exercise info from backend
   const infoQuery = useExerciseInfo(infoPanelOpen ? exerciseName : null);
@@ -925,12 +926,6 @@ export default function WorkoutSessionPage() {
         onDismiss={() => setModifierOverlay({ visible: false, type: null })}
       />
 
-      {resting && (
-        <RestOverlay
-          seconds={restSecondsFor(selectedDifficulty)}
-          onDone={drawAfterRest}
-        />
-      )}
       {warmingUp && <WarmUpOverlay onDone={() => setWarmingUp(false)} />}
 
       {/* ── Pause Modal ── */}

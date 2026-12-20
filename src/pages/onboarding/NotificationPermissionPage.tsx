@@ -93,9 +93,12 @@ export default function NotificationPermissionPage() {
   const previewBody = getDailyNotificationBody();
 
   const proceed = () => {
+    // Shown from Home now; a direct visit falls back to the old flow.
+    const fromHome =
+      new URLSearchParams(window.location.search).get("next") === "home";
     const isEmailAuth = localStorage.getItem("mbw_user") !== null;
     navigate({
-      to: isEmailAuth ? "/home" : "/onboarding/welcome",
+      to: fromHome || isEmailAuth ? "/home" : "/onboarding/welcome",
       replace: true,
     });
   };

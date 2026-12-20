@@ -16,7 +16,7 @@ const STEPS: { icon: ReactNode; title: string; description: string }[] = [
     icon: <Dices className="w-10 h-10" />,
     title: "Draw a Card",
     description:
-      "Each card is a bodyweight exercise. The card value is your reps: a 7 means 7. No planning, just draw and move.",
+      "Each card is a bodyweight exercise, and the big number under it is your reps. No planning, just draw and move.",
   },
   {
     icon: <Layers className="w-10 h-10" />,

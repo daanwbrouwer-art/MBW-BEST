@@ -1,4 +1,4 @@
-import { hasSeenNotificationPrompt } from "@/hooks/use-notifications";
+import { markFirstOpen } from "@/hooks/use-notifications";
 import { useNavigate } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import { useCallback } from "react";
@@ -7,10 +7,8 @@ export default function SplashPage() {
   const navigate = useNavigate();
 
   const handleTap = useCallback(() => {
-    if (!hasSeenNotificationPrompt()) {
-      navigate({ to: "/onboarding/notifications" });
-      return;
-    }
+    // The notification prompt waits until Home, after 5 minutes or the next day.
+    markFirstOpen();
     const isEmailAuth = localStorage.getItem("mbw_user") !== null;
     if (isEmailAuth) {
       navigate({ to: "/home" });

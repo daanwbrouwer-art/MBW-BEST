@@ -231,7 +231,11 @@ export const useWorkoutStore = create<WorkoutState & WorkoutActions>()(
         if ((nextRaw.isAce || nextRaw.isKing) && currentCard) {
           const prevHold = currentCard.card.holdSeconds;
           if (nextRaw.isAce) {
-            resolvedReps = currentCard.reps * 2;
+            // Beginner: an Ace never asks for more than 15 reps.
+            resolvedReps =
+              get().selectedDifficulty === "Beginner"
+                ? Math.min(15, currentCard.reps * 2)
+                : currentCard.reps * 2;
             resolvedHoldSeconds = prevHold ? prevHold * 2 : undefined;
           } else {
             // Never below 3: a King asking for 2 reps isn't worth a card.
