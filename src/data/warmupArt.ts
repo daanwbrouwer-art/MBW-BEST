@@ -23,6 +23,7 @@ const ART_FIX: Record<"male" | "female", Record<string, string | null>> = {
     "Leg Swings": "/assets/exercises/male_leg_swings.webp",
     "Hip Hinge": "/assets/exercises/male_hip_hinge.webp",
     "Cat-Cow": "/assets/exercises/male_cat_cow.webp",
+    "Hip Circles": "/assets/exercises/male_hip_circles.webp",
   },
   female: {
     "Push-up to Downward Dog": "/assets/exercises/push up down dog.webp",
@@ -35,6 +36,7 @@ const ART_FIX: Record<"male" | "female", Record<string, string | null>> = {
     "Hip Circles": "/assets/exercises/female_hip_circles.webp",
     "Hip Hinge": "/assets/exercises/female_hip_hinge.webp",
     "Cat-Cow": "/assets/exercises/female_cat_cow.webp",
+    "Knee Push-up": "/assets/exercises/female_knee_push_up.webp",
     "Bird Dog": "/assets/exercises/female_bird_dog.webp",
     "Prone Y-T-W": "/assets/exercises/female_prone_ytw.webp",
     "Scapular Push-up": "/assets/exercises/female_scapular_push_up.webp",
