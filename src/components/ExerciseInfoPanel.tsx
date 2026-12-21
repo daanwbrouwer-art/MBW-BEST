@@ -3551,6 +3551,162 @@ const LOCAL_EXERCISE_INFO: Record<string, LocalExerciseInfo> = {
     muscleGroups: ["Quads", "Glutes", "Balance"],
     difficulty: "Pro",
   },
+  "wall pushup": {
+    exerciseName: "Wall Push-up",
+    description:
+      "Stand facing a wall and put your hands on it at shoulder height, a little wider than your shoulders. Step back so your body leans in a straight line from head to heels. Bend the elbows to bring your chest towards the wall, then push back. Step further back to make it harder.",
+    keyPoints: [
+      "Hands at shoulder height, slightly wider than the shoulders",
+      "Body straight from head to heels, hips don't push back",
+      "Elbows about 45 degrees from the body, not flared out",
+      "Further from the wall = harder",
+    ],
+    muscleGroups: ["Chest", "Shoulders", "Triceps"],
+    difficulty: "Beginner",
+  },
+  "closegrip incline pushup": {
+    exerciseName: "Close-grip Incline Push-up",
+    description:
+      "Put your hands shoulder-width apart on a sturdy table, bench or chair against the wall. Walk your feet back until your body is straight. Lower your chest to the edge with the elbows tight along your ribs, then push back up. This works the triceps more than a normal push-up.",
+    keyPoints: [
+      "Hands shoulder-width on a stable raised surface",
+      "Elbows stay close to the ribs",
+      "Brace the abs and glutes, no sagging lower back",
+      "Don't put the hands in a diamond: hard on the wrists",
+    ],
+    muscleGroups: ["Triceps", "Chest", "Shoulders"],
+    difficulty: "Beginner",
+  },
+  "wall shoulder tap": {
+    exerciseName: "Wall Shoulder Tap",
+    description:
+      "Get into a wall push-up position with straight arms. Lift one hand and tap the opposite shoulder, put it back and switch. Keep your hips still the whole time. The number on the card is for each side.",
+    keyPoints: [
+      "Start in a wall push-up position, arms straight",
+      "Tap the opposite shoulder, then switch",
+      "Hips stay still, no twisting",
+      "Feet wider apart makes it easier",
+    ],
+    muscleGroups: ["Shoulders", "Core"],
+    difficulty: "Beginner",
+  },
+  "downward dog hold": {
+    exerciseName: "Downward Dog Hold",
+    description:
+      "Start on hands and knees. Tuck your toes and push your hips up and back into an upside-down V. Push the floor away with straight arms and let your head sit between them. Your knees can bend and your heels don't need to touch the floor. Hold for the time on the card.",
+    keyPoints: [
+      "Hands shoulder-width, fingers spread",
+      "Push the floor away, hips high",
+      "Knees may bend, heels may stay up",
+      "Breathe slowly through the hold",
+    ],
+    muscleGroups: ["Shoulders", "Hamstrings", "Calves"],
+    difficulty: "Beginner",
+  },
+  "incline shoulder tap": {
+    exerciseName: "Incline Shoulder Tap",
+    description:
+      "Put your hands on a sturdy table or bench and walk your feet back into a straight-arm plank. Tap one shoulder with the opposite hand, then switch. If your hips sway, put your feet wider or use a higher surface. The number on the card is for each side.",
+    keyPoints: [
+      "Hands under the shoulders on a stable surface",
+      "Body straight, abs and glutes tight",
+      "Tap the opposite shoulder, hips stay level",
+      "Wider feet = easier",
+    ],
+    muscleGroups: ["Shoulders", "Core", "Chest"],
+    difficulty: "Beginner",
+  },
+  "elevated pike hold": {
+    exerciseName: "Elevated Pike Hold",
+    description:
+      "Put your hands on a stair step, bench or chair against the wall, with your feet on the floor. Walk your feet in and lift your hips high so your body makes an upside-down V. Shift your weight towards your hands and hold. This builds the shoulder strength for pike push-ups later.",
+    keyPoints: [
+      "Hands on a stable raised surface",
+      "Hips high, arms straight",
+      "Lean the shoulders over the hands",
+      "Hold for the time on the card",
+    ],
+    muscleGroups: ["Shoulders", "Triceps", "Upper Back"],
+    difficulty: "Beginner",
+  },
+  "wall slides": {
+    exerciseName: "Wall Slides",
+    description:
+      "Stand with your back, head and arms against a wall. Start with the elbows bent at shoulder height in a W shape, then slide the arms up the wall into a V and back down. Keep your lower back against the wall. Go slowly.",
+    keyPoints: [
+      "Back, head and arms touch the wall",
+      "Start in a W, slide up into a V",
+      "Lower back stays against the wall",
+      "Slow and controlled",
+    ],
+    muscleGroups: ["Shoulders", "Upper Back"],
+    difficulty: "Beginner",
+  },
+  "doorframe row": {
+    exerciseName: "Doorframe Row",
+    description:
+      "Stand in a doorway and grab the frame with one hand at chest height. Put your feet close to the frame and lean back until your arm is straight. Pull yourself towards the frame by driving the elbow back and squeezing the shoulder blade. The number on the card is for each arm.",
+    keyPoints: [
+      "Feet close to the frame, lean back with a straight body",
+      "Pull the elbow back past the ribs",
+      "Squeeze the shoulder blade at the end",
+      "Feet closer to the frame = harder",
+    ],
+    muscleGroups: ["Back", "Biceps", "Rear Shoulders"],
+    difficulty: "Beginner",
+  },
+  "superman row": {
+    exerciseName: "Superman Row",
+    description:
+      "Lie face down with your arms straight out in front and lift your chest slightly off the floor. Pull your elbows back towards your hips as if pulling a bar down, squeeze the shoulder blades, then reach forward again. Keep your neck long and look at the floor.",
+    keyPoints: [
+      "Chest stays slightly off the floor",
+      "Pull the elbows towards the hips",
+      "Squeeze the shoulder blades together",
+      "Look at the floor, neck long",
+    ],
+    muscleGroups: ["Upper Back", "Lower Back", "Rear Shoulders"],
+    difficulty: "Beginner",
+  },
+  "prone ytw raise": {
+    exerciseName: "Prone Y-T-W Raise",
+    description:
+      "Lie face down with your forehead on a rolled-up towel. Lift your arms a few centimetres off the floor in a Y shape overhead, hold for 2 counts and lower. Repeat with the arms out to the sides (T), then with the elbows bent next to the ribs (W). Each letter counts as one rep.",
+    keyPoints: [
+      "Forehead on a towel, neck relaxed",
+      "Lift only a few centimetres, thumbs up",
+      "Hold each letter for 2 counts",
+      "Y, then T, then W",
+    ],
+    muscleGroups: ["Upper Back", "Rear Shoulders"],
+    difficulty: "Beginner",
+  },
+  "reverse snow angel": {
+    exerciseName: "Reverse Snow Angel",
+    description:
+      "Lie face down with your arms by your sides and your hands just off the floor. Sweep the arms out in a wide arc until they're above your head, then bring them back, without letting them touch the floor. Move slowly.",
+    keyPoints: [
+      "Hands stay just off the floor",
+      "Wide arc from the hips to overhead",
+      "Shoulder blades pulled back and down",
+      "Slow and controlled",
+    ],
+    muscleGroups: ["Upper Back", "Rear Shoulders"],
+    difficulty: "Beginner",
+  },
+  "towel pullapart": {
+    exerciseName: "Towel Pull-apart",
+    description:
+      "Hold a towel in front of you at shoulder height with straight arms. Pull it apart as hard as you can, as if trying to tear it, and squeeze your shoulder blades together. Hold the pull for the time on the card. The towel doesn't move; the work is in the pull.",
+    keyPoints: [
+      "Straight arms at shoulder height",
+      "Pull the towel apart as hard as you can",
+      "Squeeze the shoulder blades, chest up",
+      "Hold for the time on the card",
+    ],
+    muscleGroups: ["Upper Back", "Rear Shoulders"],
+    difficulty: "Beginner",
+  },
 };
 
 function normalizeKey(name: string): string {

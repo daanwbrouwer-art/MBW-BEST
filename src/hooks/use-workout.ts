@@ -139,309 +139,337 @@ const DECK_EXERCISES: Record<
   UpperBody: {
     Beginner: {
       male: {
+        // Rebuilt 2026-12-22 from beginner-deck-exercises.pdf: easier versions first,
+        // 2 push suits and 2 pull/upper-back suits (at least one pull per push).
         suits: {
-          // Spades — Push-up family (Standard / Wide / Incline / Queen=Negative)
+          // Spades — Push, easiest first (Wall / Incline / Close-grip Incline / Floor; Queen=Negative)
           Spades: {
             cardMap: {
               2: {
-                exerciseName: "Standard Push-up",
-                imagePath: "/assets/exercises/decks/male_ub_beg_normal_push_up.webp",
+                exerciseName: "Wall Push-up",
+                imagePath: "/assets/exercises/decks/male_ub_beg_wall_push_up.webp",
                 eachLeg: false,
+                specialInstruction: "Hands on the wall at shoulder height. Step further back to make it harder."
               },
               3: {
-                exerciseName: "Standard Push-up",
-                imagePath: "/assets/exercises/decks/male_ub_beg_normal_push_up.webp",
+                exerciseName: "Wall Push-up",
+                imagePath: "/assets/exercises/decks/male_ub_beg_wall_push_up.webp",
                 eachLeg: false,
+                specialInstruction: "Hands on the wall at shoulder height. Step further back to make it harder."
               },
               4: {
-                exerciseName: "Wide Push-up",
-                imagePath: "/assets/exercises/decks/male_ub_beg_wide_push_up.webp",
+                exerciseName: "Wall Push-up",
+                imagePath: "/assets/exercises/decks/male_ub_beg_wall_push_up.webp",
                 eachLeg: false,
+                specialInstruction: "Hands on the wall at shoulder height. Step further back to make it harder."
               },
               5: {
-                exerciseName: "Standard Push-up",
-                imagePath: "/assets/exercises/decks/male_ub_beg_normal_push_up.webp",
+                exerciseName: "Incline Push-up",
+                imagePath: "/assets/exercises/decks/male_ub_adv_inclined_push_up.webp",
                 eachLeg: false,
+                specialInstruction: "Hands on a sturdy table, bench or chair against the wall."
               },
               6: {
-                exerciseName: "Wide Push-up",
-                imagePath: "/assets/exercises/decks/male_ub_beg_wide_push_up.webp",
+                exerciseName: "Incline Push-up",
+                imagePath: "/assets/exercises/decks/male_ub_adv_inclined_push_up.webp",
                 eachLeg: false,
+                specialInstruction: "Hands on a sturdy table, bench or chair against the wall."
               },
               7: {
                 exerciseName: "Incline Push-up",
                 imagePath: "/assets/exercises/decks/male_ub_adv_inclined_push_up.webp",
                 eachLeg: false,
-                specialInstruction: "Hands on elevated surface",
+                specialInstruction: "Hands on a sturdy table, bench or chair against the wall."
               },
               8: {
-                exerciseName: "Standard Push-up",
-                imagePath: "/assets/exercises/decks/male_ub_beg_normal_push_up.webp",
-                eachLeg: false,
-              },
-              9: {
-                exerciseName: "Wide Push-up",
-                imagePath: "/assets/exercises/decks/male_ub_beg_wide_push_up.webp",
-                eachLeg: false,
-              },
-              10: {
                 exerciseName: "Incline Push-up",
                 imagePath: "/assets/exercises/decks/male_ub_adv_inclined_push_up.webp",
                 eachLeg: false,
-                specialInstruction: "Hands on elevated surface",
+                specialInstruction: "Hands on a sturdy table, bench or chair against the wall."
+              },
+              9: {
+                exerciseName: "Close-grip Incline Push-up",
+                imagePath: "/assets/exercises/decks/male_ub_beg_close_grip_incline_push_up.webp",
+                eachLeg: false,
+                specialInstruction: "Hands shoulder-width on a raised surface, elbows close to the ribs."
+              },
+              10: {
+                exerciseName: "Close-grip Incline Push-up",
+                imagePath: "/assets/exercises/decks/male_ub_beg_close_grip_incline_push_up.webp",
+                eachLeg: false,
+                specialInstruction: "Hands shoulder-width on a raised surface, elbows close to the ribs."
               },
               11: {
                 exerciseName: "Standard Push-up",
                 imagePath: "/assets/exercises/decks/male_ub_beg_normal_push_up.webp",
-                eachLeg: false,
+                eachLeg: false
               },
               12: {
-                exerciseName: "Wide Push-up",
-                imagePath: "/assets/exercises/decks/male_ub_beg_wide_push_up.webp",
-                eachLeg: false,
-              },
+                exerciseName: "Standard Push-up",
+                imagePath: "/assets/exercises/decks/male_ub_beg_normal_push_up.webp",
+                eachLeg: false
+              }
             },
             queen: {
               exerciseName: "Push-up Negative",
               imagePath: "/assets/exercises/decks/male_ub_beg_negative_push_up.webp",
-              reps: 6,
-              specialInstruction:
-                "Push-up Negative - 6 reps, 5-second descent each",
+              reps: 5,
+              specialInstruction: "Push-up Negative - 5 reps, lower slowly over 3-5 seconds, come back up on the knees"
             },
-            defaultImagePath: UPPER_BODY_BEGINNER_ASSETS.normalPushUp,
+            defaultImagePath: UPPER_BODY_BEGINNER_ASSETS.normalPushUp
           },
-          // Hearts — Shoulder push family (Shoulder Tap / Pike Hold / Queen=Pike Hold)
+          // Hearts — Shoulders (Wall Tap / Downward Dog / Incline Tap / Elevated Pike; Queen=Wall Slides)
           Hearts: {
             cardMap: {
               2: {
-                exerciseName: "Shoulder Tap Push-up",
-                imagePath: "/assets/exercises/decks/male_ub_beg_shoulder_tap_puch_up.webp",
+                exerciseName: "Wall Shoulder Tap",
+                imagePath: "/assets/exercises/decks/male_ub_beg_wall_shoulder_tap.webp",
                 eachLeg: false,
+                specialInstruction: "In a wall push-up position, tap the opposite shoulder. Keep the hips still."
               },
               3: {
-                exerciseName: "Shoulder Tap Push-up",
-                imagePath: "/assets/exercises/decks/male_ub_beg_shoulder_tap_puch_up.webp",
+                exerciseName: "Wall Shoulder Tap",
+                imagePath: "/assets/exercises/decks/male_ub_beg_wall_shoulder_tap.webp",
                 eachLeg: false,
+                specialInstruction: "In a wall push-up position, tap the opposite shoulder. Keep the hips still."
               },
               4: {
-                exerciseName: "Shoulder Tap Push-up",
-                imagePath: "/assets/exercises/decks/male_ub_beg_shoulder_tap_puch_up.webp",
+                exerciseName: "Wall Shoulder Tap",
+                imagePath: "/assets/exercises/decks/male_ub_beg_wall_shoulder_tap.webp",
                 eachLeg: false,
+                specialInstruction: "In a wall push-up position, tap the opposite shoulder. Keep the hips still."
               },
               5: {
-                exerciseName: "Pike Hold",
-                imagePath: "/assets/exercises/decks/male_ub_beg_pike_hold.webp",
-                isIsometric: true,
+                exerciseName: "Downward Dog Hold",
+                imagePath: "/assets/exercises/decks/male_ub_beg_downward_dog_hold.webp",
                 eachLeg: false,
-                holdSeconds: 20,
-                specialInstruction:
-                  "Pike Hold - hold top pike position for 20 seconds",
+                isIsometric: true,
+                holdSeconds: 15,
+                specialInstruction: "Hips high, push the floor away. Knees may bend."
               },
               6: {
-                exerciseName: "Shoulder Tap Push-up",
-                imagePath: "/assets/exercises/decks/male_ub_beg_shoulder_tap_puch_up.webp",
+                exerciseName: "Downward Dog Hold",
+                imagePath: "/assets/exercises/decks/male_ub_beg_downward_dog_hold.webp",
                 eachLeg: false,
+                isIsometric: true,
+                holdSeconds: 15,
+                specialInstruction: "Hips high, push the floor away. Knees may bend."
               },
               7: {
-                exerciseName: "Shoulder Tap Push-up",
-                imagePath: "/assets/exercises/decks/male_ub_beg_shoulder_tap_puch_up.webp",
+                exerciseName: "Downward Dog Hold",
+                imagePath: "/assets/exercises/decks/male_ub_beg_downward_dog_hold.webp",
                 eachLeg: false,
+                isIsometric: true,
+                holdSeconds: 20,
+                specialInstruction: "Hips high, push the floor away. Knees may bend."
               },
               8: {
-                exerciseName: "Pike Hold",
-                imagePath: "/assets/exercises/decks/male_ub_beg_pike_hold.webp",
-                isIsometric: true,
+                exerciseName: "Incline Shoulder Tap",
+                imagePath: "/assets/exercises/decks/male_ub_beg_incline_shoulder_tap.webp",
                 eachLeg: false,
-                holdSeconds: 20,
-                specialInstruction:
-                  "Pike Hold - hold top pike position for 20 seconds",
+                specialInstruction: "Hands on a table or bench. Wider feet make it easier."
               },
               9: {
-                exerciseName: "Shoulder Tap Push-up",
-                imagePath: "/assets/exercises/decks/male_ub_beg_shoulder_tap_puch_up.webp",
+                exerciseName: "Incline Shoulder Tap",
+                imagePath: "/assets/exercises/decks/male_ub_beg_incline_shoulder_tap.webp",
                 eachLeg: false,
+                specialInstruction: "Hands on a table or bench. Wider feet make it easier."
               },
               10: {
-                exerciseName: "Shoulder Tap Push-up",
-                imagePath: "/assets/exercises/decks/male_ub_beg_shoulder_tap_puch_up.webp",
+                exerciseName: "Incline Shoulder Tap",
+                imagePath: "/assets/exercises/decks/male_ub_beg_incline_shoulder_tap.webp",
                 eachLeg: false,
+                specialInstruction: "Hands on a table or bench. Wider feet make it easier."
               },
               11: {
-                exerciseName: "Pike Hold",
-                imagePath: "/assets/exercises/decks/male_ub_beg_pike_hold.webp",
-                isIsometric: true,
+                exerciseName: "Elevated Pike Hold",
+                imagePath: "/assets/exercises/decks/male_ub_beg_elevated_pike_hold.webp",
                 eachLeg: false,
+                isIsometric: true,
                 holdSeconds: 20,
-                specialInstruction:
-                  "Pike Hold - hold top pike position for 20 seconds",
+                specialInstruction: "Hands on a step or bench, hips high, weight over the hands."
               },
               12: {
-                exerciseName: "Shoulder Tap Push-up",
-                imagePath: "/assets/exercises/decks/male_ub_beg_shoulder_tap_puch_up.webp",
+                exerciseName: "Elevated Pike Hold",
+                imagePath: "/assets/exercises/decks/male_ub_beg_elevated_pike_hold.webp",
                 eachLeg: false,
-              },
+                isIsometric: true,
+                holdSeconds: 20,
+                specialInstruction: "Hands on a step or bench, hips high, weight over the hands."
+              }
             },
             queen: {
-              exerciseName: "Pike Hold",
-              imagePath: "/assets/exercises/decks/male_ub_beg_pike_hold.webp",
-              isIsometric: true,
-              holdSeconds: 20,
-              specialInstruction:
-                "Pike Hold - hold top pike position for 20 seconds",
+              exerciseName: "Wall Slides",
+              imagePath: "/assets/exercises/decks/male_ub_beg_wall_slides.webp",
+              reps: 8,
+              specialInstruction: "Wall Slides - 8 reps, back and arms against the wall, W to V"
             },
-            defaultImagePath: UPPER_BODY_BEGINNER_ASSETS.shoulderTapPushUp,
+            defaultImagePath: UPPER_BODY_BEGINNER_ASSETS.pikeHold
           },
-          // Diamonds — Pull/hold family (Superman Hold / Incline Row / Horizontal Row / Queen=Row Hold)
-          // Trainer report: easiest row on the low cards, hardest on the high ones.
+          // Diamonds — Pull (Doorframe / Incline / Superman / Table Row; Queen=Row Hold)
           Diamonds: {
             cardMap: {
               2: {
-                exerciseName: "Incline Row",
-                imagePath: "/assets/exercises/decks/male_ub_beg_inverted_row.webp",
+                exerciseName: "Doorframe Row",
+                imagePath: "/assets/exercises/decks/male_ub_beg_doorframe_row.webp",
                 eachLeg: false,
-                specialInstruction: "Body at 45 degrees",
+                specialInstruction: "One hand on the door frame at chest height. Feet closer to the frame makes it harder."
               },
               3: {
-                exerciseName: "Incline Row",
-                imagePath: "/assets/exercises/decks/male_ub_beg_inverted_row.webp",
+                exerciseName: "Doorframe Row",
+                imagePath: "/assets/exercises/decks/male_ub_beg_doorframe_row.webp",
                 eachLeg: false,
-                specialInstruction: "Body at 45 degrees",
+                specialInstruction: "One hand on the door frame at chest height. Feet closer to the frame makes it harder."
               },
               4: {
-                exerciseName: "Incline Row",
-                imagePath: "/assets/exercises/decks/male_ub_beg_inverted_row.webp",
+                exerciseName: "Doorframe Row",
+                imagePath: "/assets/exercises/decks/male_ub_beg_doorframe_row.webp",
                 eachLeg: false,
-                specialInstruction: "Body at 45 degrees",
+                specialInstruction: "One hand on the door frame at chest height. Feet closer to the frame makes it harder."
               },
               5: {
                 exerciseName: "Incline Row",
                 imagePath: "/assets/exercises/decks/male_ub_beg_inverted_row.webp",
                 eachLeg: false,
-                specialInstruction: "Body at 45 degrees",
+                specialInstruction: "Towel around door handles, band or rings. Stand more upright to make it easier."
               },
               6: {
-                exerciseName: "Superman Hold",
-                imagePath: "/assets/exercises/decks/male_ub_beg_superman_hold.webp",
+                exerciseName: "Incline Row",
+                imagePath: "/assets/exercises/decks/male_ub_beg_inverted_row.webp",
                 eachLeg: false,
-                specialInstruction: "2 sec hold per rep",
+                specialInstruction: "Towel around door handles, band or rings. Stand more upright to make it easier."
               },
               7: {
-                exerciseName: "Superman Hold",
-                imagePath: "/assets/exercises/decks/male_ub_beg_superman_hold.webp",
+                exerciseName: "Incline Row",
+                imagePath: "/assets/exercises/decks/male_ub_beg_inverted_row.webp",
                 eachLeg: false,
-                specialInstruction: "2 sec hold per rep",
+                specialInstruction: "Towel around door handles, band or rings. Stand more upright to make it easier."
               },
               8: {
-                exerciseName: "Superman Hold",
-                imagePath: "/assets/exercises/decks/male_ub_beg_superman_hold.webp",
+                exerciseName: "Superman Row",
+                imagePath: "/assets/exercises/decks/male_ub_beg_superman_row.webp",
                 eachLeg: false,
-                specialInstruction: "2 sec hold per rep",
+                specialInstruction: "Face down, pull the elbows to the hips as if pulling a bar."
               },
               9: {
-                exerciseName: "Horizontal Row",
-                imagePath: "/assets/exercises/decks/male_ub_beg_inverted_row.webp",
+                exerciseName: "Superman Row",
+                imagePath: "/assets/exercises/decks/male_ub_beg_superman_row.webp",
                 eachLeg: false,
-                specialInstruction: "Body parallel, low bar",
+                specialInstruction: "Face down, pull the elbows to the hips as if pulling a bar."
               },
               10: {
-                exerciseName: "Horizontal Row",
-                imagePath: "/assets/exercises/decks/male_ub_beg_inverted_row.webp",
+                exerciseName: "Superman Row",
+                imagePath: "/assets/exercises/decks/male_ub_beg_superman_row.webp",
                 eachLeg: false,
-                specialInstruction: "Body parallel, low bar",
+                specialInstruction: "Face down, pull the elbows to the hips as if pulling a bar."
               },
               11: {
                 exerciseName: "Horizontal Row",
                 imagePath: "/assets/exercises/decks/male_ub_beg_inverted_row.webp",
                 eachLeg: false,
-                specialInstruction: "Body parallel, low bar",
+                specialInstruction: "Under a sturdy table, knees bent. Test the table first."
               },
               12: {
                 exerciseName: "Horizontal Row",
                 imagePath: "/assets/exercises/decks/male_ub_beg_inverted_row.webp",
                 eachLeg: false,
-                specialInstruction: "Body parallel, low bar",
-              },
+                specialInstruction: "Under a sturdy table, knees bent. Test the table first."
+              }
             },
             queen: {
               exerciseName: "Row Hold",
               imagePath: "/assets/exercises/decks/male_ub_beg_inverted_row.webp",
               isIsometric: true,
               reps: 5,
-              specialInstruction:
-                "Row Hold - 5 reps with 2-second pause at top each rep",
+              specialInstruction: "Row Hold - 5 reps with 2-second pause at top each rep"
             },
-            defaultImagePath: UPPER_BODY_BEGINNER_ASSETS.invertedRow,
+            defaultImagePath: UPPER_BODY_BEGINNER_ASSETS.invertedRow
           },
-          // Clubs — Dip family (Bench Dip / Elevated Bench Dip / Tricep Push-up / Queen=Bench Dip Slow Negative)
+          // Clubs — Upper back (Y-T-W / Snow Angel / Towel Pull-apart / Superman Hold; Queen=Bench Dip)
           Clubs: {
             cardMap: {
               2: {
-                exerciseName: "Bench Dip",
-                imagePath: "/assets/exercises/decks/male_ub_beg_negative_bench_dip.webp",
+                exerciseName: "Prone Y-T-W Raise",
+                imagePath: "/assets/exercises/decks/male_ub_beg_prone_ytw.webp",
                 eachLeg: false,
+                specialInstruction: "Face down, lift the arms a few centimetres into a Y, then a T, then a W. One letter = one rep."
               },
               3: {
-                exerciseName: "Tricep Push-up",
-                imagePath: "/assets/exercises/decks/male_ub_beg_tricep_push_up.webp",
+                exerciseName: "Prone Y-T-W Raise",
+                imagePath: "/assets/exercises/decks/male_ub_beg_prone_ytw.webp",
                 eachLeg: false,
+                specialInstruction: "Face down, lift the arms a few centimetres into a Y, then a T, then a W. One letter = one rep."
               },
               4: {
-                exerciseName: "Bench Dip",
-                imagePath: "/assets/exercises/decks/male_ub_beg_negative_bench_dip.webp",
+                exerciseName: "Prone Y-T-W Raise",
+                imagePath: "/assets/exercises/decks/male_ub_beg_prone_ytw.webp",
                 eachLeg: false,
+                specialInstruction: "Face down, lift the arms a few centimetres into a Y, then a T, then a W. One letter = one rep."
               },
               5: {
-                exerciseName: "Elevated Bench Dip",
-                imagePath: "/assets/exercises/decks/male_ub_beg_negative_bench_dip.webp",
+                exerciseName: "Reverse Snow Angel",
+                imagePath: "/assets/exercises/decks/male_ub_beg_reverse_snow_angel.webp",
                 eachLeg: false,
-                specialInstruction: "Feet also elevated",
+                specialInstruction: "Face down, sweep the arms from the hips to overhead without touching the floor."
               },
               6: {
-                exerciseName: "Tricep Push-up",
-                imagePath: "/assets/exercises/decks/male_ub_beg_tricep_push_up.webp",
+                exerciseName: "Reverse Snow Angel",
+                imagePath: "/assets/exercises/decks/male_ub_beg_reverse_snow_angel.webp",
                 eachLeg: false,
+                specialInstruction: "Face down, sweep the arms from the hips to overhead without touching the floor."
               },
               7: {
-                exerciseName: "Bench Dip",
-                imagePath: "/assets/exercises/decks/male_ub_beg_negative_bench_dip.webp",
+                exerciseName: "Reverse Snow Angel",
+                imagePath: "/assets/exercises/decks/male_ub_beg_reverse_snow_angel.webp",
                 eachLeg: false,
+                specialInstruction: "Face down, sweep the arms from the hips to overhead without touching the floor."
               },
               8: {
-                exerciseName: "Elevated Bench Dip",
-                imagePath: "/assets/exercises/decks/male_ub_beg_negative_bench_dip.webp",
+                exerciseName: "Towel Pull-apart",
+                imagePath: "/assets/exercises/decks/male_ub_beg_towel_pull_apart.webp",
                 eachLeg: false,
-                specialInstruction: "Feet also elevated",
+                isIsometric: true,
+                holdSeconds: 10,
+                specialInstruction: "Straight arms, pull the towel apart as hard as you can and squeeze the shoulder blades."
               },
               9: {
-                exerciseName: "Tricep Push-up",
-                imagePath: "/assets/exercises/decks/male_ub_beg_tricep_push_up.webp",
+                exerciseName: "Towel Pull-apart",
+                imagePath: "/assets/exercises/decks/male_ub_beg_towel_pull_apart.webp",
                 eachLeg: false,
+                isIsometric: true,
+                holdSeconds: 15,
+                specialInstruction: "Straight arms, pull the towel apart as hard as you can and squeeze the shoulder blades."
               },
               10: {
-                exerciseName: "Bench Dip",
-                imagePath: "/assets/exercises/decks/male_ub_beg_negative_bench_dip.webp",
+                exerciseName: "Towel Pull-apart",
+                imagePath: "/assets/exercises/decks/male_ub_beg_towel_pull_apart.webp",
                 eachLeg: false,
+                isIsometric: true,
+                holdSeconds: 20,
+                specialInstruction: "Straight arms, pull the towel apart as hard as you can and squeeze the shoulder blades."
               },
               11: {
-                exerciseName: "Elevated Bench Dip",
-                imagePath: "/assets/exercises/decks/male_ub_beg_negative_bench_dip.webp",
+                exerciseName: "Superman Hold",
+                imagePath: "/assets/exercises/decks/male_ub_beg_superman_hold.webp",
                 eachLeg: false,
-                specialInstruction: "Feet also elevated",
+                isIsometric: true,
+                holdSeconds: 20
               },
               12: {
-                exerciseName: "Tricep Push-up",
-                imagePath: "/assets/exercises/decks/male_ub_beg_tricep_push_up.webp",
+                exerciseName: "Superman Hold",
+                imagePath: "/assets/exercises/decks/male_ub_beg_superman_hold.webp",
                 eachLeg: false,
-              },
+                isIsometric: true,
+                holdSeconds: 20
+              }
             },
             queen: {
-              exerciseName: "Bench Dip Slow Negative",
+              exerciseName: "Bench Dip",
               imagePath: "/assets/exercises/decks/male_ub_beg_negative_bench_dip.webp",
-              reps: 5,
-              specialInstruction:
-                "Bench Dip Slow Negative - 5 reps, 5-second descent each",
+              reps: 6,
+              specialInstruction: "Bench Dip - 6 slow reps, hands on a sturdy chair or bench"
             },
-            defaultImagePath: UPPER_BODY_BEGINNER_ASSETS.negativeBenchDip,
+            defaultImagePath: UPPER_BODY_BEGINNER_ASSETS.negativeBenchDip
           },
         },
         joker: {
@@ -449,30 +477,30 @@ const DECK_EXERCISES: Record<
           imagePath: "/assets/exercises/decks/male_ub_beg_combo_finisher_beginner.webp",
           comboList: [
             {
-              reps: 10,
-              exerciseName: "Standard Push-up",
+              reps: 5,
+              exerciseName: "Wall Push-up",
               eachLeg: false,
-              imagePath: "/assets/exercises/decks/male_ub_beg_normal_push_up.webp",
+              imagePath: "/assets/exercises/decks/male_ub_beg_wall_push_up.webp"
             },
             {
-              reps: 10,
-              exerciseName: "Shoulder Tap Push-up",
+              reps: 5,
+              exerciseName: "Doorframe Row",
               eachLeg: false,
-              imagePath: "/assets/exercises/decks/male_ub_beg_shoulder_tap_puch_up.webp",
+              imagePath: "/assets/exercises/decks/male_ub_beg_doorframe_row.webp"
             },
             {
-              reps: 10,
-              exerciseName: "Incline Row",
+              reps: 5,
+              exerciseName: "Prone Y-T-W Raise",
               eachLeg: false,
-              imagePath: "/assets/exercises/decks/male_ub_beg_inverted_row.webp",
+              imagePath: "/assets/exercises/decks/male_ub_beg_prone_ytw.webp"
             },
             {
-              reps: 10,
-              exerciseName: "Bench Dip",
+              reps: 5,
+              exerciseName: "Incline Shoulder Tap",
               eachLeg: false,
-              imagePath: "/assets/exercises/decks/male_ub_beg_negative_bench_dip.webp",
-            },
-          ],
+              imagePath: "/assets/exercises/decks/male_ub_beg_incline_shoulder_tap.webp"
+            }
+          ]
         },
         jokerCount: 1,
         aceImagePath: UPPER_BODY_BEGINNER_ASSETS.aceDouble,
@@ -8286,7 +8314,7 @@ function cardReps(name: string, reps: number, max = 10): number {
 
 /** One-sided exercises: always "each side", in every deck. */
 const ONE_SIDED =
-  /one-arm|lunge|side plank|single-leg|pistol|shrimp|curtsy|step-?up|bulgarian|\bbss\b|mountain climber|plank with shoulder tap|windshield|knee drive/i;
+  /one-arm|lunge|side plank|single-leg|pistol|shrimp|curtsy|step-?up|bulgarian|\bbss\b|mountain climber|plank with shoulder tap|windshield|knee drive|doorframe row|wall shoulder tap|incline shoulder tap/i;
 
 export function isOneSided(name: string): boolean {
   return ONE_SIDED.test(name) && !/ to /i.test(name);
