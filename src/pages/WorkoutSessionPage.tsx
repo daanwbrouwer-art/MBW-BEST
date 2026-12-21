@@ -524,6 +524,8 @@ export default function WorkoutSessionPage() {
     if (!currentCard || isJoker || isFlipping || isAnimating) return;
     if (!exerciseName) return;
     if (equipmentTipsShown.current.has(exerciseName)) return;
+    // Tips are for Advanced and Pro decks only.
+    if (!needsWarmUp(selectedDifficulty)) return;
     // Account tier or the onboarding answer, so guests get tips too.
     const owned = ownedEquipment(equipmentTier, onboarding.equipmentAccess);
     const tips = getSuggestionsForOwned(exerciseName, owned);
@@ -533,7 +535,9 @@ export default function WorkoutSessionPage() {
       kind: "equipment",
       id: "equipment-tip",
       title: `Equipment tip: ${exerciseName}`,
-      body: tips.map((t) => t.label).join(" · "),
+      body: tips
+        .map((t) => `${t.direction === "easier" ? "Easier" : "Harder"}: ${t.label}`)
+        .join(" · "),
     });
   }, [
     currentCard,
@@ -543,6 +547,7 @@ export default function WorkoutSessionPage() {
     exerciseName,
     equipmentTier,
     onboarding.equipmentAccess,
+    selectedDifficulty,
   ]);
 
   // Fetch exercise info from backend

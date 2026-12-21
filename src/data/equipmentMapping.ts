@@ -691,11 +691,19 @@ export const EQUIPMENT_MAPPING: Record<string, EquipmentSuggestion[]> = {
 
   // ─── Strength cards that had no tip (deck review 2026-12-20) ─────────────
   "Chin-up Negative": [
-    { equipment: "elastic", direction: "easier", label: "Elastic under foot for assist" },
+    {
+      equipment: "elastic",
+      direction: "easier",
+      label: "Elastic under foot for assist",
+    },
     { equipment: "vest", direction: "harder", label: "Add weighted vest" },
   ],
   "Burpee Chin-up": [
-    { equipment: "elastic", direction: "easier", label: "Elastic under foot for assist" },
+    {
+      equipment: "elastic",
+      direction: "easier",
+      label: "Elastic under foot for assist",
+    },
   ],
   "Dead Hang": [
     { equipment: "rings", direction: "harder", label: "Hang from rings" },
@@ -705,24 +713,48 @@ export const EQUIPMENT_MAPPING: Record<string, EquipmentSuggestion[]> = {
     { equipment: "rings", direction: "harder", label: "Try on rings" },
   ],
   "Toes to Bar": [
-    { equipment: "elastic", direction: "easier", label: "Band under feet for assist" },
+    {
+      equipment: "elastic",
+      direction: "easier",
+      label: "Band under feet for assist",
+    },
   ],
   "Deep Dip": [
-    { equipment: "elastic", direction: "easier", label: "Elastic across bars for assist" },
+    {
+      equipment: "elastic",
+      direction: "easier",
+      label: "Elastic across bars for assist",
+    },
     { equipment: "vest", direction: "harder", label: "Add weighted vest" },
   ],
   "Slow Dip": [
-    { equipment: "elastic", direction: "easier", label: "Elastic across bars for assist" },
+    {
+      equipment: "elastic",
+      direction: "easier",
+      label: "Elastic across bars for assist",
+    },
     { equipment: "vest", direction: "harder", label: "Add weighted vest" },
   ],
   "Explosive Dip": [
-    { equipment: "elastic", direction: "easier", label: "Elastic across bars for assist" },
+    {
+      equipment: "elastic",
+      direction: "easier",
+      label: "Elastic across bars for assist",
+    },
   ],
   "One-arm Push-up": [
-    { equipment: "elastic", direction: "easier", label: "Band from above for assist" },
+    {
+      equipment: "elastic",
+      direction: "easier",
+      label: "Band from above for assist",
+    },
   ],
   "One-arm Push-up Deep": [
-    { equipment: "elastic", direction: "easier", label: "Band from above for assist" },
+    {
+      equipment: "elastic",
+      direction: "easier",
+      label: "Band from above for assist",
+    },
   ],
   "Plank Hold": [
     { equipment: "vest", direction: "harder", label: "Weighted vest on back" },
@@ -737,7 +769,11 @@ export const EQUIPMENT_MAPPING: Record<string, EquipmentSuggestion[]> = {
     { equipment: "vest", direction: "harder", label: "Add weighted vest" },
   ],
   "Planche Lean": [
-    { equipment: "parallel_bars", direction: "easier", label: "Parallettes ease the wrists" },
+    {
+      equipment: "parallel_bars",
+      direction: "easier",
+      label: "Parallettes ease the wrists",
+    },
     { equipment: "vest", direction: "harder", label: "Add weighted vest" },
   ],
 
@@ -764,6 +800,270 @@ export const EQUIPMENT_MAPPING: Record<string, EquipmentSuggestion[]> = {
   // Lateral Bound, Lateral Bound Hold, Lateral Shuffle, Man Maker,
   // Modified Burpee, Plyometric Burpee, Single-Leg Burpee, Standard Burpee,
   // Tuck Jump, Joker, Joker Combo, Joker Combo (Lower Body).
+  // ─── Advanced/Pro additions (2026-12-22) ─────────────────────────────
+  "Jump Squat": [
+    {
+      equipment: "elastic",
+      direction: "harder",
+      label: "Band above knees, push knees out",
+    },
+    {
+      equipment: "vest",
+      direction: "harder",
+      label:
+        "Light weighted vest (5-10% of body weight), only if you land softly",
+    },
+  ],
+  "Sumo Jump Squat": [
+    {
+      equipment: "elastic",
+      direction: "harder",
+      label: "Band above knees, push knees out",
+    },
+    {
+      equipment: "vest",
+      direction: "harder",
+      label:
+        "Light weighted vest (5-10% of body weight), only if you land softly",
+    },
+  ],
+  "30-second Max Jump Squats": [
+    {
+      equipment: "vest",
+      direction: "harder",
+      label:
+        "Light weighted vest (5-10% of body weight), only if you land softly",
+    },
+  ],
+  "Jump Lunge": [
+    {
+      equipment: "vest",
+      direction: "harder",
+      label:
+        "Light weighted vest (5-10% of body weight), only if you land softly",
+    },
+  ],
+  "Jumping Lunge": [
+    {
+      equipment: "vest",
+      direction: "harder",
+      label:
+        "Light weighted vest (5-10% of body weight), only if you land softly",
+    },
+  ],
+  "Jumping Lunges": [
+    {
+      equipment: "vest",
+      direction: "harder",
+      label:
+        "Light weighted vest (5-10% of body weight), only if you land softly",
+    },
+  ],
+  "Continuous Jump Lunge": [
+    {
+      equipment: "vest",
+      direction: "harder",
+      label:
+        "Light weighted vest (5-10% of body weight), only if you land softly",
+    },
+  ],
+  "Non-stop Jump Lunge": [
+    {
+      equipment: "vest",
+      direction: "harder",
+      label:
+        "Light weighted vest (5-10% of body weight), only if you land softly",
+    },
+  ],
+  "Lateral Jump Lunge": [
+    {
+      equipment: "vest",
+      direction: "harder",
+      label:
+        "Light weighted vest (5-10% of body weight), only if you land softly",
+    },
+  ],
+  "Jump Squat to Jump Lunge": [
+    {
+      equipment: "vest",
+      direction: "harder",
+      label:
+        "Light weighted vest (5-10% of body weight), only if you land softly",
+    },
+  ],
+  "Tuck Jump": [
+    {
+      equipment: "vest",
+      direction: "harder",
+      label:
+        "Light weighted vest (5-10% of body weight), only if you land softly",
+    },
+  ],
+  "Broad Jump": [
+    {
+      equipment: "vest",
+      direction: "harder",
+      label:
+        "Light weighted vest (5-10% of body weight), only if you land softly",
+    },
+  ],
+  "Lateral Bound": [
+    {
+      equipment: "vest",
+      direction: "harder",
+      label:
+        "Light weighted vest (5-10% of body weight), only if you land softly",
+    },
+  ],
+  Burpee: [
+    { equipment: "vest", direction: "harder", label: "Add weighted vest" },
+  ],
+  "Plyometric Burpee": [
+    {
+      equipment: "vest",
+      direction: "harder",
+      label:
+        "Light weighted vest (5-10% of body weight), only if you land softly",
+    },
+  ],
+  "Single-Leg Burpee": [
+    { equipment: "vest", direction: "harder", label: "Add weighted vest" },
+  ],
+  Inchworm: [
+    { equipment: "vest", direction: "harder", label: "Add weighted vest" },
+  ],
+  "Bear Crawl": [
+    {
+      equipment: "elastic",
+      direction: "harder",
+      label: "Mini band around wrists",
+    },
+    { equipment: "vest", direction: "harder", label: "Add weighted vest" },
+  ],
+  "Mountain Climber": [
+    {
+      equipment: "elastic",
+      direction: "harder",
+      label: "Mini band around feet",
+    },
+    { equipment: "vest", direction: "harder", label: "Add weighted vest" },
+    { equipment: "rings", direction: "harder", label: "Feet in rings" },
+  ],
+  "Decline Mountain Climber": [
+    {
+      equipment: "elastic",
+      direction: "harder",
+      label: "Mini band around feet",
+    },
+    { equipment: "vest", direction: "harder", label: "Add weighted vest" },
+  ],
+  "Decline Push-up to Mountain Climber": [
+    { equipment: "vest", direction: "harder", label: "Add weighted vest" },
+    { equipment: "rings", direction: "harder", label: "Feet in rings" },
+  ],
+  "Plank to Downward Dog": [
+    { equipment: "vest", direction: "harder", label: "Add weighted vest" },
+    { equipment: "rings", direction: "harder", label: "Feet in rings" },
+  ],
+  "Bicycle Crunch": [
+    {
+      equipment: "elastic",
+      direction: "harder",
+      label: "Band around feet for resistance",
+    },
+  ],
+  "Bicycle with Pause": [
+    {
+      equipment: "elastic",
+      direction: "harder",
+      label: "Band around feet for resistance",
+    },
+  ],
+  "Cross-Body Crunch": [
+    {
+      equipment: "elastic",
+      direction: "harder",
+      label: "Hold a band anchored behind you",
+    },
+  ],
+  "Hollow Body Rock": [
+    {
+      equipment: "elastic",
+      direction: "harder",
+      label: "Hold a band anchored behind your head",
+    },
+  ],
+  "Hollow Hold": [
+    {
+      equipment: "elastic",
+      direction: "harder",
+      label: "Hold a band anchored behind your head",
+    },
+    { equipment: "vest", direction: "harder", label: "Add weighted vest" },
+  ],
+  "V-Up": [
+    {
+      equipment: "elastic",
+      direction: "harder",
+      label: "Hold a band anchored behind your head",
+    },
+  ],
+  "Russian Twist": [
+    {
+      equipment: "elastic",
+      direction: "harder",
+      label: "Band anchored to one side",
+    },
+    { equipment: "vest", direction: "harder", label: "Add weighted vest" },
+  ],
+  "Windshield Wipers": [
+    {
+      equipment: "rings",
+      direction: "harder",
+      label: "Hang from rings for hanging wipers",
+    },
+  ],
+  "Side Plank Hip Dip": [
+    { equipment: "elastic", direction: "harder", label: "Band above knees" },
+    { equipment: "vest", direction: "harder", label: "Add weighted vest" },
+    { equipment: "rings", direction: "harder", label: "Feet in rings" },
+  ],
+  "Side Plank Hold": [
+    {
+      equipment: "elastic",
+      direction: "harder",
+      label: "Band above knees, lift the top leg",
+    },
+    { equipment: "vest", direction: "harder", label: "Add weighted vest" },
+    { equipment: "rings", direction: "harder", label: "Feet in rings" },
+  ],
+  "Star Side Plank": [
+    { equipment: "vest", direction: "harder", label: "Add weighted vest" },
+    { equipment: "rings", direction: "harder", label: "Feet in rings" },
+  ],
+  "Freestanding Handstand Attempt": [
+    {
+      equipment: "parallel_bars",
+      direction: "harder",
+      label: "Hold it on parallel bars",
+    },
+  ],
+  "Assisted Shrimp Squat": [
+    {
+      equipment: "elastic",
+      direction: "easier",
+      label: "Hold a band anchored in front for balance",
+    },
+    { equipment: "vest", direction: "harder", label: "Add weighted vest" },
+  ],
+  "Pistol Complex": [
+    {
+      equipment: "elastic",
+      direction: "easier",
+      label: "Hold a band anchored in front for balance",
+    },
+    { equipment: "vest", direction: "harder", label: "Add weighted vest" },
+  ],
 };
 
 /**
