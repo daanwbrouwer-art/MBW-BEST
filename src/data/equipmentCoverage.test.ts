@@ -20,5 +20,5 @@ describe("equipment tips", () => {
             }
         }
     expect([...missing]).toEqual([]);
-  });
+  }, 30_000); // deals 5 full decks x 16 decks
 });

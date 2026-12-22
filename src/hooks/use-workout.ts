@@ -9454,17 +9454,45 @@ function trySwap(d: LocalCard[], i: number, k: number): boolean {
   return false;
 }
 
-/** Beginner sessions open on an easy card (rank 2-6), not 10 push-ups, a Queen or a Joker. */
-export function easyFirstCard(win: LocalCard[]): LocalCard[] {
+const easy = (c: LocalCard | undefined) => !isMod(c) && Number(c!.rank) <= 6;
+
+/**
+ * Beginner sessions open on an easy card (rank 2-6), not 10 push-ups, a Queen or a Joker.
+ * A short session can be dealt no easy card at all; then one is swapped with `spare`
+ * (changed in place), the same exercise if possible, so the mix of exercises stays as composed.
+ */
+export function easyFirstCard(win: LocalCard[], spare: LocalCard[] = []): LocalCard[] {
   const out = [...win];
-  const easy = (c: LocalCard | undefined) => !isMod(c) && Number(c!.rank) <= 6;
   if (!out.length || easy(out[0])) return out;
   const wasOk = orderOk(out);
+  if (!out.some(easy)) {
+    const pool = spare.filter(easy);
+    const trade = (same: (a: LocalCard, b: LocalCard) => boolean, force = false) =>
+      out.some((c, i) => {
+        const swap = isMod(c) ? undefined : pool.find((p) => same(p, c));
+        if (!swap) return false;
+        out[i] = swap;
+        if (force || !wasOk || orderOk(out)) {
+          spare[spare.indexOf(swap)] = c;
+          return true;
+        }
+        out[i] = c;
+        return false;
+      });
+    trade((a, b) => a.exerciseName === b.exerciseName) ||
+      trade((a, b) => a.suit === b.suit) ||
+      trade(() => true) ||
+      trade(() => true, true);
+    if (easy(out[0])) return out;
+  }
   for (let k = 1; k < out.length; k++) {
     if (!easy(out[k])) continue;
     if (!wasOk) { [out[0], out[k]] = [out[k]!, out[0]!]; return out; }
     if (trySwap(out, 0, k)) return out;
   }
+  // Every swap repeats an exercise too soon: an easy opening matters more.
+  const k = out.findIndex(easy);
+  if (k > 0) out.unshift(...out.splice(k, 1));
   return out;
 }
 
@@ -9564,7 +9592,7 @@ export function buildLocalDeck(
     );
     if (k > 0) [rest[0], rest[k]] = [rest[k]!, rest[0]!];
   }
-  full = [...placeKingsUsefully(difficulty === "Beginner" ? easyFirstCard(win) : win), ...rest];
+  full = [...placeKingsUsefully(difficulty === "Beginner" ? easyFirstCard(win, rest) : win), ...rest];
 
   const deck = full.slice(0, cardCount);
 
@@ -9790,9 +9818,11 @@ export function useWorkout() {
         : `${category}-${difficulty}`;
       const equipment = readEquipmentProfile(guestMode);
       const historyKey = `${category}:${difficulty}:${gender}`;
+      const excluded = store.excludedExercises;
       let deck = buildLocalDeck(
         deckId,
-        cardCount * 2,
+        // With exclusions, the whole deck: a short session's 2x can run dry
+        Math.max(cardCount * 2, excluded.length ? 52 : 0),
         category,
         difficulty,
         gender,
@@ -9802,7 +9832,6 @@ export function useWorkout() {
       ); // build larger then filter, but keep modifier placement scoped to the real session length
 
       // Filter excluded exercises (keep Joker/Ace/King always)
-      const excluded = store.excludedExercises;
       if (excluded.length > 0) {
         deck = deck.filter(
           (c) =>
@@ -9814,7 +9843,10 @@ export function useWorkout() {
       }
 
       // Slice to requested card count after filtering
+      const spare = deck.slice(cardCount);
       deck = deck.slice(0, cardCount);
+      // The easy opening card may have been one of the excluded exercises
+      if (difficulty === "Beginner") deck = easyFirstCard(deck, spare);
 
       // FILM MODE (?filmMode=1): rig the Advanced deck's opening two cards to
       // Pull-Up x10 then an Ace (which auto-doubles to Pull-Up x20 via the
