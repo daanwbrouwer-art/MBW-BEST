@@ -1,5 +1,5 @@
 import { Logo } from "@/components/Logo";
-import { resolveExerciseIllustration } from "@/data/exerciseAssets";
+import { customExerciseImage } from "@/data/genderCatalog";
 import { useOnboarding } from "@/hooks/use-onboarding";
 import { readStreak } from "@/lib/streak";
 import { useWorkoutStore } from "@/store/workout";
@@ -144,7 +144,7 @@ export default function ExerciseProgressPage() {
                   style={{ background: "oklch(var(--background))" }}
                 >
                   <img
-                    src={resolveExerciseIllustration(row.name, gender)}
+                    src={customExerciseImage(row.name, gender)}
                     alt=""
                     className="w-full h-full object-cover"
                   />

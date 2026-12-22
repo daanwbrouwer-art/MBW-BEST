@@ -61,13 +61,10 @@ export function PlayingCard({
   const suit = (card?.suit as SuitKey | undefined) ?? "Hearts";
   const suitCfg = SUIT_CONFIG[suit] ?? SUIT_CONFIG.Hearts;
   const exerciseName = card?.exercise ?? "";
-  // Resolver is the primary path so gender-correct illustrations are always
-  // used. Only fall back to card.imageUrl if the resolver returns nothing.
-  const resolvedIllustration = resolveExerciseIllustration(
-    exerciseName,
-    gender,
-  );
-  const illustration = resolvedIllustration || card?.imageUrl || "";
+  // The deck card's own picture first, as in ExerciseCard: the name lookup
+  // doesn't know every exercise and can return a similar move's picture.
+  const illustration =
+    card?.imageUrl || resolveExerciseIllustration(exerciseName, gender);
 
   // Card value label (2-10, J, Q, K, A, JOKER).
   const rankKey = card?.rank ?? "";

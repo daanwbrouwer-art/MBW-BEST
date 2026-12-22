@@ -1412,9 +1412,7 @@ function IdleShufflePreview({
           suit: suitEnum,
           exercise: entry.exerciseName,
           deckId: 0n,
-          // imageUrl intentionally left empty — PlayingCard resolves the
-          // gender-correct illustration via resolveExerciseIllustration.
-          imageUrl: "",
+          imageUrl: entry.imagePath ?? "",
           // Same rule as the real deal: the card value is the rep count.
           repSpec: {
             __kind__: "Fixed",
@@ -1434,7 +1432,7 @@ function IdleShufflePreview({
           suit: suitEnum,
           exercise: suitCfg.queen.exerciseName,
           deckId: 0n,
-          imageUrl: "",
+          imageUrl: suitCfg.queen.imagePath ?? "",
           repSpec: {
             __kind__: "Fixed",
             Fixed: BigInt(suitCfg.queen.reps || 10),

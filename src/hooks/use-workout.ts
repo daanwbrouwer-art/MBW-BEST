@@ -9572,7 +9572,8 @@ export function buildLocalDeck(
   setTimeout(() => {
     const seen = new Set<string>();
     for (const card of deck) {
-      const src = resolveExerciseIllustration(card.exerciseName, gender);
+      const src =
+        card.imagePath ?? resolveExerciseIllustration(card.exerciseName, gender);
       if (!seen.has(src)) {
         seen.add(src);
         const img = new Image();

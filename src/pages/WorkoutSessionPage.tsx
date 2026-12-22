@@ -318,7 +318,9 @@ export default function WorkoutSessionPage() {
         (raw.isAce || raw.isKing) && currentCard
           ? currentCard.card.exercise
           : raw.exerciseName;
-      const src = resolveExerciseIllustration(exerciseName, gender);
+      const src =
+        (raw.isAce || raw.isKing ? undefined : raw.imagePath) ??
+        resolveExerciseIllustration(exerciseName, gender);
       const img = new Image();
       img.src = src;
     }
