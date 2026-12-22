@@ -949,6 +949,16 @@ export const EQUIPMENT_MAPPING: Record<string, EquipmentSuggestion[]> = {
     { equipment: "vest", direction: "harder", label: "Add weighted vest" },
     { equipment: "rings", direction: "harder", label: "Feet in rings" },
   ],
+  "Plank to Push-up": [{ equipment: "vest", direction: "harder", label: "Add weighted vest" }, { equipment: "rings", direction: "harder", label: "Feet in rings" }],
+  "Burpee Broad Jump": [{ equipment: "vest", direction: "harder", label: "Light weighted vest (5-10% of body weight), only if you land softly" }],
+  "Man Maker": [{ equipment: "vest", direction: "harder", label: "Add weighted vest" }],
+  "Hanging Oblique Raise": [{ equipment: "rings", direction: "harder", label: "Hang from rings" }],
+  "Spider-Man Plank": [{ equipment: "vest", direction: "harder", label: "Add weighted vest" }],
+  "Diamond Push-up to Jump Squat": [{ equipment: "vest", direction: "harder", label: "Light weighted vest (5-10% of body weight), only if you land softly" }],
+  "Burpee Box Jump": [{ equipment: "vest", direction: "harder", label: "Light weighted vest (5-10% of body weight), only if you land softly" }],
+  "Box Jump to Squat Hold": [{ equipment: "vest", direction: "harder", label: "Light weighted vest (5-10% of body weight), only if you land softly" }],
+  "Box Jump": [{ equipment: "vest", direction: "harder", label: "Light weighted vest (5-10% of body weight), only if you land softly" }],
+  "Pull-up to Dip Complex": [{ equipment: "vest", direction: "harder", label: "Add weighted vest" }, { equipment: "rings", direction: "harder", label: "Try on rings" }],
   "Cross-body Mountain Climber": [
     {
       equipment: "elastic",

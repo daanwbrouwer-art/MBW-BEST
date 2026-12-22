@@ -1112,7 +1112,7 @@ const DECK_EXERCISES: Record<
             },
             queen: {
               exerciseName: "Commando Pull-up",
-              illustrationComingSoon: true,
+              imagePath: "/assets/exercises/decks/male_ub_adv_commando_pull_up.webp",
               eachSide: true,
               reps: 5,
               specialInstruction:
@@ -1307,7 +1307,7 @@ const DECK_EXERCISES: Record<
             },
             queen: {
               exerciseName: "Archer Push-up",
-              imagePath: "/assets/exercises/push up alt.webp",
+              imagePath: "/assets/exercises/decks/female_ub_adv_archer_push_up.webp",
               eachSide: true,
               reps: 5,
               specialInstruction:
@@ -1488,7 +1488,7 @@ const DECK_EXERCISES: Record<
             },
             queen: {
               exerciseName: "Commando Pull-up",
-              imagePath: "/assets/exercises/normal_pullup.webp",
+              imagePath: "/assets/exercises/decks/female_ub_adv_commando_pull_up.webp",
               eachSide: true,
               reps: 5,
               specialInstruction:
@@ -2278,6 +2278,7 @@ const DECK_EXERCISES: Record<
             {
               reps: 5,
               exerciseName: "Archer Push-up",
+              imagePath: "/assets/exercises/decks/female_ub_adv_archer_push_up.webp",
               eachSide: true,
             },
             {
@@ -3319,7 +3320,7 @@ const DECK_EXERCISES: Record<
             },
             queen: {
               exerciseName: "Hip Thrust Pulse",
-              imagePath: "/assets/exercises/hip thrust.webp",
+              imagePath: "/assets/exercises/decks/female_lb_adv_hip_thrust_pulse.webp",
               eachLeg: false,
               reps: 20,
               specialInstruction: "20 pulses, no full lowering",
@@ -3420,22 +3421,22 @@ const DECK_EXERCISES: Record<
               },
               6: {
                 exerciseName: "Fire Hydrant",
-                imagePath: "/assets/exercises/fire hydrant.webp",
+                imagePath: "/assets/exercises/decks/female_lb_adv_fire_hydrant.webp",
                 eachSide: true,
               },
               7: {
                 exerciseName: "Fire Hydrant",
-                imagePath: "/assets/exercises/fire hydrant.webp",
+                imagePath: "/assets/exercises/decks/female_lb_adv_fire_hydrant.webp",
                 eachSide: true,
               },
               8: {
                 exerciseName: "Fire Hydrant",
-                imagePath: "/assets/exercises/fire hydrant.webp",
+                imagePath: "/assets/exercises/decks/female_lb_adv_fire_hydrant.webp",
                 eachSide: true,
               },
               9: {
                 exerciseName: "Fire Hydrant",
-                imagePath: "/assets/exercises/fire hydrant.webp",
+                imagePath: "/assets/exercises/decks/female_lb_adv_fire_hydrant.webp",
                 eachSide: true,
               },
               10: {
@@ -4015,7 +4016,7 @@ const DECK_EXERCISES: Record<
             },
             queen: {
               exerciseName: "Single-Leg Good Morning",
-              imagePath: "/assets/exercises/good morning.webp",
+              imagePath: "/assets/exercises/decks/female_lb_pro_single_leg_good_morning.webp",
               eachSide: true,
               reps: 8,
               specialInstruction: "8 reps each side",
@@ -5393,28 +5394,28 @@ const DECK_EXERCISES: Record<
               },
               6: {
                 exerciseName: "Spider-Man Plank",
-                imagePath: "/assets/exercises/spiderman plank.webp",
+                imagePath: "/assets/exercises/decks/female_core_adv_spider_man_plank.webp",
                 reps: 10,
                 eachSide: true,
                 specialInstruction: "knee to elbow, each side",
               },
               7: {
                 exerciseName: "Spider-Man Plank",
-                imagePath: "/assets/exercises/spiderman plank.webp",
+                imagePath: "/assets/exercises/decks/female_core_adv_spider_man_plank.webp",
                 reps: 12,
                 eachSide: true,
                 specialInstruction: "knee to elbow, each side",
               },
               8: {
                 exerciseName: "Spider-Man Plank",
-                imagePath: "/assets/exercises/spiderman plank.webp",
+                imagePath: "/assets/exercises/decks/female_core_adv_spider_man_plank.webp",
                 reps: 14,
                 eachSide: true,
                 specialInstruction: "knee to elbow, each side",
               },
               9: {
                 exerciseName: "Spider-Man Plank",
-                imagePath: "/assets/exercises/spiderman plank.webp",
+                imagePath: "/assets/exercises/decks/female_core_adv_spider_man_plank.webp",
                 reps: 16,
                 eachSide: true,
                 specialInstruction: "knee to elbow, each side",
@@ -5477,28 +5478,28 @@ const DECK_EXERCISES: Record<
               },
               6: {
                 exerciseName: "Hanging Oblique Raise",
-                imagePath: "/assets/exercises/hanging oblique raise.webp",
+                imagePath: "/assets/exercises/decks/female_core_adv_hanging_oblique_raise.webp",
                 reps: 8,
                 eachSide: true,
                 specialInstruction: "knees to side, each side",
               },
               7: {
                 exerciseName: "Hanging Oblique Raise",
-                imagePath: "/assets/exercises/hanging oblique raise.webp",
+                imagePath: "/assets/exercises/decks/female_core_adv_hanging_oblique_raise.webp",
                 reps: 10,
                 eachSide: true,
                 specialInstruction: "knees to side, each side",
               },
               8: {
                 exerciseName: "Hanging Oblique Raise",
-                imagePath: "/assets/exercises/hanging oblique raise.webp",
+                imagePath: "/assets/exercises/decks/female_core_adv_hanging_oblique_raise.webp",
                 reps: 12,
                 eachSide: true,
                 specialInstruction: "knees to side, each side",
               },
               9: {
                 exerciseName: "Hanging Oblique Raise",
-                imagePath: "/assets/exercises/hanging oblique raise.webp",
+                imagePath: "/assets/exercises/decks/female_core_adv_hanging_oblique_raise.webp",
                 reps: 14,
                 eachSide: true,
                 specialInstruction: "knees to side, each side",
@@ -5620,7 +5621,7 @@ const DECK_EXERCISES: Record<
             },
             queen: {
               exerciseName: "Plank to Push-up",
-              imagePath: "/assets/exercises/plank.webp",
+              imagePath: "/assets/exercises/decks/male_core_pro_plank_to_push_up.webp",
               reps: 25,
               specialInstruction:
                 "Plank to Push-up - 25 reps, lower under control each rep",
@@ -5882,7 +5883,7 @@ const DECK_EXERCISES: Record<
           exerciseName: "Joker Combo",
           imagePath: "/assets/exercises/mbw_logo.webp",
           comboList: [
-            { reps: 25, exerciseName: "Plank to Push-up", eachLeg: false },
+            { reps: 25, exerciseName: "Plank to Push-up", imagePath: "/assets/exercises/decks/male_core_pro_plank_to_push_up.webp", eachLeg: false },
             { reps: 20, exerciseName: "V-up", imagePath: "/assets/exercises/decks/male_core_adv_v_up.webp", eachLeg: false },
             { reps: 50, exerciseName: "Mountain Climber", imagePath: "/assets/exercises/decks/male_mountain_climber.webp", eachLeg: true },
             { reps: 40, exerciseName: "Russian Twist", imagePath: "/assets/exercises/decks/male_core_adv_russian_twist.webp", eachLeg: false },
@@ -6957,7 +6958,7 @@ const DECK_EXERCISES: Record<
             },
             queen: {
               exerciseName: "Burpee Broad Jump",
-              imagePath: "/assets/exercises/broad_jump.webp",
+              imagePath: "/assets/exercises/decks/male_fb_burpee_broad_jump.webp",
               reps: 6,
               specialInstruction:
                 "Burpee Broad Jump - 6 reps, explode forward on each jump",
@@ -7177,7 +7178,7 @@ const DECK_EXERCISES: Record<
             },
             queen: {
               exerciseName: "Cross-body Mountain Climber",
-              imagePath: "/assets/exercises/decks/male_mountain_climber.webp",
+              imagePath: "/assets/exercises/decks/male_cross_body_mountain_climber.webp",
               reps: 12,
               specialInstruction:
                 "Cross-body Mountain Climber - 12 reps, drive knee to opposite elbow",
@@ -7246,17 +7247,17 @@ const DECK_EXERCISES: Record<
               },
               10: {
                 exerciseName: "Burpee Box Jump",
-                imagePath: "/assets/exercises/burpee box jump.webp",
+                imagePath: "/assets/exercises/decks/female_fb_adv_burpee_box_jump.webp",
                 eachLeg: false,
               },
               11: {
                 exerciseName: "Burpee Box Jump",
-                imagePath: "/assets/exercises/burpee box jump.webp",
+                imagePath: "/assets/exercises/decks/female_fb_adv_burpee_box_jump.webp",
                 eachLeg: false,
               },
               12: {
                 exerciseName: "Burpee Box Jump",
-                imagePath: "/assets/exercises/burpee box jump.webp",
+                imagePath: "/assets/exercises/decks/female_fb_adv_burpee_box_jump.webp",
                 eachLeg: false,
               },
             },
@@ -7273,22 +7274,22 @@ const DECK_EXERCISES: Record<
             cardMap: {
               2: {
                 exerciseName: "Box Jump",
-                imagePath: "/assets/exercises/box jump.webp",
+                imagePath: "/assets/exercises/decks/female_fb_adv_box_jump.webp",
                 eachLeg: false,
               },
               3: {
                 exerciseName: "Box Jump",
-                imagePath: "/assets/exercises/box jump.webp",
+                imagePath: "/assets/exercises/decks/female_fb_adv_box_jump.webp",
                 eachLeg: false,
               },
               4: {
                 exerciseName: "Box Jump",
-                imagePath: "/assets/exercises/box jump.webp",
+                imagePath: "/assets/exercises/decks/female_fb_adv_box_jump.webp",
                 eachLeg: false,
               },
               5: {
                 exerciseName: "Box Jump",
-                imagePath: "/assets/exercises/box jump.webp",
+                imagePath: "/assets/exercises/decks/female_fb_adv_box_jump.webp",
                 eachLeg: false,
               },
               6: {
@@ -7329,7 +7330,7 @@ const DECK_EXERCISES: Record<
             },
             queen: {
               exerciseName: "Box Jump to Squat Hold",
-              imagePath: "/assets/exercises/box jump.webp",
+              imagePath: "/assets/exercises/decks/female_fb_adv_box_jump_to_squat_hold.webp",
               reps: 5,
               specialInstruction: "3 sec hold on landing · 5 reps",
             },
@@ -7404,7 +7405,7 @@ const DECK_EXERCISES: Record<
             },
             queen: {
               exerciseName: "Diamond Push-up to Jump Squat",
-              imagePath: "/assets/exercises/spiderman push up.webp",
+              imagePath: "/assets/exercises/decks/female_fb_adv_diamond_push_up_to_jump_squat.webp",
               reps: 6,
               specialInstruction: "1 diamond push-up + 1 jump squat = 1 rep",
             },
@@ -7486,8 +7487,8 @@ const DECK_EXERCISES: Record<
           imagePath: "/assets/exercises/plyo burpee.webp",
           comboList: [
             { reps: 5, exerciseName: "Plyometric Burpee", imagePath: "/assets/exercises/decks/female_fb_adv_plyo_burpee_where_when_you_are_on_ground.webp" },
-            { reps: 5, exerciseName: "Box Jump" },
-            { reps: 5, exerciseName: "Archer Push-up", eachLeg: true },
+            { reps: 5, exerciseName: "Box Jump", imagePath: "/assets/exercises/decks/female_fb_adv_box_jump.webp" },
+            { reps: 5, exerciseName: "Archer Push-up", imagePath: "/assets/exercises/decks/female_ub_adv_archer_push_up.webp", eachLeg: true },
             { reps: 10, exerciseName: "Jump Lunge", imagePath: "/assets/exercises/decks/female_lb_adv_jumping_lunge_5_per_leg.webp" },
           ],
         },
@@ -7509,7 +7510,7 @@ const DECK_EXERCISES: Record<
               },
               3: {
                 exerciseName: "Burpee Broad Jump",
-                imagePath: "/assets/exercises/broad_jump.webp",
+                imagePath: "/assets/exercises/decks/male_fb_burpee_broad_jump.webp",
                 eachLeg: false,
               },
               4: {
@@ -7524,7 +7525,7 @@ const DECK_EXERCISES: Record<
               },
               6: {
                 exerciseName: "Burpee Broad Jump",
-                imagePath: "/assets/exercises/broad_jump.webp",
+                imagePath: "/assets/exercises/decks/male_fb_burpee_broad_jump.webp",
                 eachLeg: false,
               },
               7: {
@@ -7539,7 +7540,7 @@ const DECK_EXERCISES: Record<
               },
               9: {
                 exerciseName: "Burpee Broad Jump",
-                imagePath: "/assets/exercises/broad_jump.webp",
+                imagePath: "/assets/exercises/decks/male_fb_burpee_broad_jump.webp",
                 eachLeg: false,
               },
               10: {
@@ -7554,13 +7555,13 @@ const DECK_EXERCISES: Record<
               },
               12: {
                 exerciseName: "Burpee Broad Jump",
-                imagePath: "/assets/exercises/broad_jump.webp",
+                imagePath: "/assets/exercises/decks/male_fb_burpee_broad_jump.webp",
                 eachLeg: false,
               },
             },
             queen: {
               exerciseName: "Man Maker",
-              imagePath: "/assets/exercises/jump_squat.webp",
+              imagePath: "/assets/exercises/decks/male_fb_pro_man_maker.webp",
               reps: 5,
               specialInstruction:
                 "Man Maker - 5 reps, burpee with a push-up and jump at top",
@@ -7771,7 +7772,7 @@ const DECK_EXERCISES: Record<
             },
             queen: {
               exerciseName: "Cross-body Mountain Climber",
-              imagePath: "/assets/exercises/decks/male_mountain_climber.webp",
+              imagePath: "/assets/exercises/decks/male_cross_body_mountain_climber.webp",
               reps: 15,
               specialInstruction:
                 "Cross-body Mountain Climber - 15 reps, drive knee to opposite elbow",
@@ -7783,7 +7784,7 @@ const DECK_EXERCISES: Record<
           exerciseName: "Joker Combo",
           imagePath: "/assets/exercises/mbw_logo.webp",
           comboList: [
-            { reps: 6, exerciseName: "Burpee Broad Jump", eachLeg: false },
+            { reps: 6, exerciseName: "Burpee Broad Jump", imagePath: "/assets/exercises/decks/male_fb_burpee_broad_jump.webp", eachLeg: false },
             { reps: 6, exerciseName: "Jumping Lunges", imagePath: "/assets/exercises/decks/male_lb_all_jumping_lunges.webp", eachLeg: false },
             { reps: 8, exerciseName: "Tuck Jump", imagePath: "/assets/exercises/decks/male_lb_all_tuck_jump.webp", eachLeg: false },
             { reps: 6, exerciseName: "Single-Leg Step-up", imagePath: "/assets/exercises/decks/male_lb_all_one_leg_step_up.webp", eachLeg: true },
@@ -7861,7 +7862,7 @@ const DECK_EXERCISES: Record<
             },
             queen: {
               exerciseName: "Pull-up to Dip Complex",
-              imagePath: "/assets/exercises/muscle up.webp",
+              imagePath: "/assets/exercises/decks/female_fb_pro_pull_up_to_dip.webp",
               reps: 4,
               specialInstruction: "3 pull-ups + 3 dips = 1 round x 4 rounds",
             },
