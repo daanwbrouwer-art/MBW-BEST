@@ -8,7 +8,12 @@
 // hold seconds, body region) where it knows an exercise by the same name.
 import { type BodyRegion, type CatalogExercise, EXERCISE_CATALOG } from "@/data/exerciseCatalog";
 import { resolveExerciseIllustration } from "@/data/exerciseAssets";
-import { type WorkoutGender, getDeckExerciseConfig, getMovementCategory } from "@/hooks/use-workout";
+import {
+  type WorkoutGender,
+  getDeckExerciseConfig,
+  getMovementCategory,
+  isOneSided,
+} from "@/hooks/use-workout";
 import type { DeckCategory, DeckDifficulty } from "@/types/workout";
 
 export interface GenderCatalogExercise extends CatalogExercise {
@@ -72,7 +77,8 @@ export function getGenderCatalog(gender: WorkoutGender): GenderCatalogExercise[]
             isIsometric: known?.isIsometric ?? hold,
             defaultHoldSeconds: known?.defaultHoldSeconds ?? (hold ? entry.holdSeconds : undefined),
             defaultReps: known?.defaultReps ?? (hold ? undefined : 10),
-            eachSide: known?.eachSide ?? !!(entry.eachSide || entry.eachLeg),
+            eachSide:
+              known?.eachSide ?? !!(entry.eachSide || entry.eachLeg || isOneSided(name)),
             imagePath: image,
           });
         }

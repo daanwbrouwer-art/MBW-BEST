@@ -9428,6 +9428,61 @@ export function readEquipmentProfile(guestMode: boolean): EquipmentProfile {
 }
 
 /** Exported only for deckBuild.simulation.test.ts, which builds real decks across every category/difficulty/gender combo to catch exercise-repetition regressions the synthetic-fixture unit tests above can't — every other caller goes through useWorkout()'s start(). */
+const isMod = (c: LocalCard | undefined) => !c || c.isAce || c.isKing || c.isJoker;
+
+/** Same rule as ensureNoConsecutiveExercises: no exercise again within 2 cards (Ace/King repeat the one before). */
+function orderOk(d: LocalCard[]): boolean {
+  const names = d.map((c, i) => {
+    if (!c.isAce && !c.isKing) return c.exerciseName;
+    for (let j = i - 1; j >= 0; j--) if (!d[j]!.isAce && !d[j]!.isKing) return d[j]!.exerciseName;
+    return "";
+  });
+  for (let j = 1; j < d.length; j++) {
+    const anchor = (d[j]!.isAce || d[j]!.isKing) && !(d[j - 1]!.isAce || d[j - 1]!.isKing);
+    if (!anchor && names[j] && names[j] === names[j - 1]) return false;
+    if (j >= 2 && names[j] && names[j] === names[j - 2]) return false;
+  }
+  return true;
+}
+
+/** Swaps two cards only if the order still passes orderOk. */
+function trySwap(d: LocalCard[], i: number, k: number): boolean {
+  [d[i], d[k]] = [d[k]!, d[i]!];
+  if (orderOk(d)) return true;
+  [d[i], d[k]] = [d[k]!, d[i]!];
+  return false;
+}
+
+/** Beginner sessions open on an easy card (rank 2-6), not 10 push-ups, a Queen or a Joker. */
+export function easyFirstCard(win: LocalCard[]): LocalCard[] {
+  const out = [...win];
+  const easy = (c: LocalCard | undefined) => !isMod(c) && Number(c!.rank) <= 6;
+  if (!out.length || easy(out[0])) return out;
+  const wasOk = orderOk(out);
+  for (let k = 1; k < out.length; k++) {
+    if (!easy(out[k])) continue;
+    if (!wasOk) { [out[0], out[k]] = [out[k]!, out[0]!]; return out; }
+    if (trySwap(out, 0, k)) return out;
+  }
+  return out;
+}
+
+/**
+ * A King halves the card before it, but never below 3 reps, so after a 3-rep card it changes
+ * nothing. Move such a King one card later, where it halves a bigger card.
+ */
+export function placeKingsUsefully(win: LocalCard[]): LocalCard[] {
+  const out = [...win];
+  for (let i = 1; i < out.length - 1; i++) {
+    const prev = out[i - 1]!;
+    const next = out[i + 1]!;
+    if (!out[i]!.isKing || isMod(prev) || prev.holdSeconds || prev.reps > 3) continue;
+    if (isMod(next) || next.reps < 4) continue;
+    if (trySwap(out, i, i + 1)) i++;
+  }
+  return out;
+}
+
 export function buildLocalDeck(
   _deckId: string,
   cardCount: number,
@@ -9508,7 +9563,7 @@ export function buildLocalDeck(
     );
     if (k > 0) [rest[0], rest[k]] = [rest[k]!, rest[0]!];
   }
-  full = [...win, ...rest];
+  full = [...placeKingsUsefully(difficulty === "Beginner" ? easyFirstCard(win) : win), ...rest];
 
   const deck = full.slice(0, cardCount);
 

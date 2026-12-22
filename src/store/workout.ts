@@ -236,7 +236,12 @@ export const useWorkoutStore = create<WorkoutState & WorkoutActions>()(
               get().selectedDifficulty === "Beginner"
                 ? Math.min(15, currentCard.reps * 2)
                 : currentCard.reps * 2;
-            resolvedHoldSeconds = prevHold ? prevHold * 2 : undefined;
+            // Beginner: an Ace never asks for a hold longer than 30 seconds.
+            resolvedHoldSeconds = prevHold
+              ? get().selectedDifficulty === "Beginner"
+                ? Math.min(30, Math.max(prevHold, prevHold * 2))
+                : prevHold * 2
+              : undefined;
           } else {
             // Never below 3: a King asking for 2 reps isn't worth a card.
             resolvedReps = Math.max(3, Math.ceil(currentCard.reps / 2));
