@@ -10,7 +10,12 @@ const RULES: { label: string; test: (name: string) => boolean }[] = [
     test: (n) =>
       /pull-up|chin-up|hanging|toes to bar|muscle-up|knee raise|knee tuck|\brow\b/i.test(
         n,
-      ) && !/doorframe|superman/i.test(n),
+      ) && !/doorframe|superman|seated|incline row|horizontal row|row hold/i.test(n),
+  },
+  // Low rows work under a sturdy table at home as well as on a low bar.
+  {
+    label: "low bar or table",
+    test: (n) => /incline row|horizontal row|row hold/i.test(n),
   },
   {
     label: "dip bars",

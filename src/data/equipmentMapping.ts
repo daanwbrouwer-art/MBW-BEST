@@ -949,6 +949,14 @@ export const EQUIPMENT_MAPPING: Record<string, EquipmentSuggestion[]> = {
     { equipment: "vest", direction: "harder", label: "Add weighted vest" },
     { equipment: "rings", direction: "harder", label: "Feet in rings" },
   ],
+  "Cross-body Mountain Climber": [
+    {
+      equipment: "elastic",
+      direction: "harder",
+      label: "Mini band around feet",
+    },
+    { equipment: "vest", direction: "harder", label: "Add weighted vest" },
+  ],
   "Decline Mountain Climber": [
     {
       equipment: "elastic",

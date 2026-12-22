@@ -13,20 +13,16 @@ type Gender = "male" | "female";
 export const HIDDEN_EXERCISES: Record<Gender, ReadonlySet<string>> = {
   // No men's picture of this exact exercise yet.
   male: new Set<string>([
-    "Archer Push-up",
     "Burpee Broad Jump",
     "Commando Pull-up",
     // Only an underhand chin-up picture exists; the card showed "coming soon".
     "Close Grip Pull-up",
     // The only men's picture shows the hands on a bench (incline), not a
     // floor mountain climber.
-    "Mountain Climber",
-    "Cross-body Mountain Climber",
     "Man Maker",
     "Plank to Push-up",
     "Ring Dip",
     "Ring Push-up",
-    "Sit-up",
   ]),
   female: new Set([
     // No women's picture of this exact exercise yet (the app only had a
@@ -36,9 +32,6 @@ export const HIDDEN_EXERCISES: Record<Gender, ReadonlySet<string>> = {
     "Archer Push-up Standard",
     "Commando Pull-up",
     "Diamond Push-up",
-    "Horizontal Row",
-    "Incline Row",
-    "Row Hold",
     "Normal Squat",
     "One-arm Push-up Negative",
     "Pull-up to Dip Complex",
@@ -48,16 +41,13 @@ export const HIDDEN_EXERCISES: Record<Gender, ReadonlySet<string>> = {
     "Standing Hip Abduction",
     "Single-Leg Good Morning",
     "Single-Leg Nordic Curl",
-    "Squat Thrust",
     // Lower Body
-    "Elevated Hip Thrust",
     "Hip Thrust Pulse",
     "Nordic Curl",
     "Fire Hydrant",
     "Lateral Bound",
     "Lateral Bound Hold",
     // Core
-    "Bird Dog",
     "Spider-Man Plank",
     "Hanging Oblique Raise",
     "Dragon Flag Negative",
@@ -79,7 +69,6 @@ export const HIDDEN_EXERCISES: Record<Gender, ReadonlySet<string>> = {
     "Modified Burpee",
     "Crab Walk",
     "Lateral Shuffle",
-    "Squat to Stand",
     "Burpee Box Jump",
     "Box Jump",
     "Box Jump to Squat Hold",

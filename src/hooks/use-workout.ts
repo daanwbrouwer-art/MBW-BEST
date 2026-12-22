@@ -506,333 +506,371 @@ const DECK_EXERCISES: Record<
         aceImagePath: UPPER_BODY_BEGINNER_ASSETS.aceDouble,
         kingImagePath: UPPER_BODY_BEGINNER_ASSETS.kingHalf,
       } as DeckExerciseConfig,
-      // Female Upper Body Beginner deck — mirrors the male config's shape.
-      // Identity: name 'Upper Body — Beginner (Women)', subtitle 'Build your
-      // foundation — push, hold and pull with perfect form', equipment 'None —
-      // floor only'. Equipment: None — floor only.
+      // Female Upper Body Beginner deck: rebuilt 2026-12-22 to match the men's
+      // PDF rework. Easier versions first, 2 push suits and 2 pull/upper-back suits.
       female: {
         suits: {
-          // Spades — Push-up Progression
+          // Spades — Push, easiest first (Wall / Incline / Close-grip Incline / Floor; Queen=Negative)
           Spades: {
             cardMap: {
               2: {
-                exerciseName: "Knee Push-up",
-                imagePath: "/assets/exercises/decks/female_ub_beg_img_95juqy95juqy95ju.webp",
+                exerciseName: "Wall Push-up",
+                imagePath: "/assets/exercises/decks/female_ub_beg_wall_push_up.webp",
                 eachLeg: false,
+                specialInstruction: "Hands on the wall at shoulder height. Step further back to make it harder."
               },
               3: {
-                exerciseName: "Knee Push-up",
-                imagePath: "/assets/exercises/decks/female_ub_beg_img_95juqy95juqy95ju.webp",
+                exerciseName: "Wall Push-up",
+                imagePath: "/assets/exercises/decks/female_ub_beg_wall_push_up.webp",
                 eachLeg: false,
+                specialInstruction: "Hands on the wall at shoulder height. Step further back to make it harder."
               },
               4: {
-                exerciseName: "Knee Push-up",
-                imagePath: "/assets/exercises/decks/female_ub_beg_img_95juqy95juqy95ju.webp",
+                exerciseName: "Wall Push-up",
+                imagePath: "/assets/exercises/decks/female_ub_beg_wall_push_up.webp",
                 eachLeg: false,
+                specialInstruction: "Hands on the wall at shoulder height. Step further back to make it harder."
               },
               5: {
-                exerciseName: "Knee Push-up",
-                imagePath: "/assets/exercises/decks/female_ub_beg_img_95juqy95juqy95ju.webp",
+                exerciseName: "Incline Push-up",
+                imagePath: "/assets/exercises/decks/female_ub_beg_incline_push_up.webp",
                 eachLeg: false,
+                specialInstruction: "Hands on a sturdy table, bench or chair against the wall."
               },
               6: {
-                exerciseName: "Normal Push-up",
-                imagePath: "/assets/exercises/decks/female_ub_beg_img_3pfyp53pfyp53pfy.webp",
+                exerciseName: "Incline Push-up",
+                imagePath: "/assets/exercises/decks/female_ub_beg_incline_push_up.webp",
                 eachLeg: false,
+                specialInstruction: "Hands on a sturdy table, bench or chair against the wall."
               },
               7: {
-                exerciseName: "Normal Push-up",
-                imagePath: "/assets/exercises/decks/female_ub_beg_img_3pfyp53pfyp53pfy.webp",
+                exerciseName: "Incline Push-up",
+                imagePath: "/assets/exercises/decks/female_ub_beg_incline_push_up.webp",
                 eachLeg: false,
+                specialInstruction: "Hands on a sturdy table, bench or chair against the wall."
               },
               8: {
-                exerciseName: "Normal Push-up",
-                imagePath: "/assets/exercises/decks/female_ub_beg_img_3pfyp53pfyp53pfy.webp",
+                exerciseName: "Incline Push-up",
+                imagePath: "/assets/exercises/decks/female_ub_beg_incline_push_up.webp",
                 eachLeg: false,
+                specialInstruction: "Hands on a sturdy table, bench or chair against the wall."
               },
               9: {
-                exerciseName: "Normal Push-up",
-                imagePath: "/assets/exercises/decks/female_ub_beg_img_3pfyp53pfyp53pfy.webp",
+                exerciseName: "Close-grip Incline Push-up",
+                imagePath: "/assets/exercises/decks/female_ub_beg_close_grip_incline_push_up.webp",
                 eachLeg: false,
+                specialInstruction: "Hands shoulder-width on a raised surface, elbows close to the ribs."
               },
               10: {
-                exerciseName: "Wide Push-up",
-                imagePath: "/assets/exercises/decks/female_ub_beg_img_1s7vdi1s7vdi1s7v.webp",
+                exerciseName: "Close-grip Incline Push-up",
+                imagePath: "/assets/exercises/decks/female_ub_beg_close_grip_incline_push_up.webp",
                 eachLeg: false,
+                specialInstruction: "Hands shoulder-width on a raised surface, elbows close to the ribs."
               },
               11: {
-                exerciseName: "Wide Push-up",
-                imagePath: "/assets/exercises/decks/female_ub_beg_img_1s7vdi1s7vdi1s7v.webp",
+                exerciseName: "Standard Push-up",
+                imagePath: "/assets/exercises/decks/female_ub_beg_img_3pfyp53pfyp53pfy.webp",
                 eachLeg: false,
+                specialInstruction: "On the knees is fine. Body straight from head to knees."
               },
               12: {
-                exerciseName: "Wide Push-up",
-                imagePath: "/assets/exercises/decks/female_ub_beg_img_1s7vdi1s7vdi1s7v.webp",
+                exerciseName: "Standard Push-up",
+                imagePath: "/assets/exercises/decks/female_ub_beg_img_3pfyp53pfyp53pfy.webp",
                 eachLeg: false,
-              },
+                specialInstruction: "On the knees is fine. Body straight from head to knees."
+              }
             },
             queen: {
               exerciseName: "Push-up Negative",
               imagePath: "/assets/exercises/decks/female_ub_beg_img_3pfyp53pfyp53pfy.webp",
               reps: 5,
-              specialInstruction:
-                "Lower for 5 seconds each rep, complete control. Use knees to reset.",
+              specialInstruction: "Push-up Negative - 5 reps, lower slowly over 3-5 seconds, come back up on the knees"
             },
-            defaultImagePath: "/assets/exercises/normal push up.webp",
+            defaultImagePath: "/assets/exercises/decks/female_ub_beg_wall_push_up.webp"
           },
-          // Hearts — Shoulder & Vertical Push
-          // Trainer report: Pike Push-up Slow was too hard for beginners.
+          // Hearts — Shoulders (Wall Tap / Downward Dog / Incline Tap / Elevated Pike; Queen=Wall Slides)
           Hearts: {
             cardMap: {
               2: {
-                exerciseName: "Shoulder Tap Push-up",
-                imagePath: "/assets/exercises/decks/female_core_beg_shoulder_tap.webp",
+                exerciseName: "Wall Shoulder Tap",
+                imagePath: "/assets/exercises/decks/female_ub_beg_wall_shoulder_tap.webp",
                 eachLeg: false,
-                eachSide: true,
+                specialInstruction: "In a wall push-up position, tap the opposite shoulder. Keep the hips still."
               },
               3: {
-                exerciseName: "Shoulder Tap Push-up",
-                imagePath: "/assets/exercises/decks/female_core_beg_shoulder_tap.webp",
+                exerciseName: "Wall Shoulder Tap",
+                imagePath: "/assets/exercises/decks/female_ub_beg_wall_shoulder_tap.webp",
                 eachLeg: false,
-                eachSide: true,
+                specialInstruction: "In a wall push-up position, tap the opposite shoulder. Keep the hips still."
               },
               4: {
-                exerciseName: "Shoulder Tap Push-up",
-                imagePath: "/assets/exercises/decks/female_core_beg_shoulder_tap.webp",
+                exerciseName: "Wall Shoulder Tap",
+                imagePath: "/assets/exercises/decks/female_ub_beg_wall_shoulder_tap.webp",
                 eachLeg: false,
-                eachSide: true,
+                specialInstruction: "In a wall push-up position, tap the opposite shoulder. Keep the hips still."
               },
               5: {
-                exerciseName: "Shoulder Tap Push-up",
-                imagePath: "/assets/exercises/decks/female_core_beg_shoulder_tap.webp",
+                exerciseName: "Downward Dog Hold",
+                imagePath: "/assets/exercises/decks/female_ub_beg_downward_dog_hold.webp",
                 eachLeg: false,
-                eachSide: true,
+                isIsometric: true,
+                holdSeconds: 15,
+                specialInstruction: "Hips high, push the floor away. Knees may bend."
               },
               6: {
-                exerciseName: "Pike Hold",
-                imagePath: "/assets/exercises/decks/female_ub_beg_img_5c70go5c70go5c70.webp",
+                exerciseName: "Downward Dog Hold",
+                imagePath: "/assets/exercises/decks/female_ub_beg_downward_dog_hold.webp",
                 eachLeg: false,
                 isIsometric: true,
-                holdSeconds: 18,
+                holdSeconds: 15,
+                specialInstruction: "Hips high, push the floor away. Knees may bend."
               },
               7: {
-                exerciseName: "Pike Hold",
-                imagePath: "/assets/exercises/decks/female_ub_beg_img_5c70go5c70go5c70.webp",
+                exerciseName: "Downward Dog Hold",
+                imagePath: "/assets/exercises/decks/female_ub_beg_downward_dog_hold.webp",
                 eachLeg: false,
                 isIsometric: true,
-                holdSeconds: 21,
+                holdSeconds: 20,
+                specialInstruction: "Hips high, push the floor away. Knees may bend."
               },
               8: {
-                exerciseName: "Pike Hold",
-                imagePath: "/assets/exercises/decks/female_ub_beg_img_5c70go5c70go5c70.webp",
+                exerciseName: "Incline Shoulder Tap",
+                imagePath: "/assets/exercises/decks/female_ub_beg_incline_shoulder_tap.webp",
                 eachLeg: false,
-                isIsometric: true,
-                holdSeconds: 24,
+                specialInstruction: "Hands on a table or bench. Wider feet make it easier."
               },
               9: {
-                exerciseName: "Pike Hold",
-                imagePath: "/assets/exercises/decks/female_ub_beg_img_5c70go5c70go5c70.webp",
+                exerciseName: "Incline Shoulder Tap",
+                imagePath: "/assets/exercises/decks/female_ub_beg_incline_shoulder_tap.webp",
                 eachLeg: false,
-                isIsometric: true,
-                holdSeconds: 27,
+                specialInstruction: "Hands on a table or bench. Wider feet make it easier."
               },
               10: {
-                exerciseName: "Pike Push-up",
-                imagePath: "/assets/exercises/decks/female_ub_beg_img_5c70go5c70go5c70.webp",
+                exerciseName: "Incline Shoulder Tap",
+                imagePath: "/assets/exercises/decks/female_ub_beg_incline_shoulder_tap.webp",
                 eachLeg: false,
+                specialInstruction: "Hands on a table or bench. Wider feet make it easier."
               },
               11: {
-                exerciseName: "Pike Push-up",
-                imagePath: "/assets/exercises/decks/female_ub_beg_img_5c70go5c70go5c70.webp",
+                exerciseName: "Elevated Pike Hold",
+                imagePath: "/assets/exercises/decks/female_ub_beg_elevated_pike_hold.webp",
                 eachLeg: false,
+                isIsometric: true,
+                holdSeconds: 20,
+                specialInstruction: "Hands on a step or bench, hips high, weight over the hands."
               },
               12: {
-                exerciseName: "Pike Push-up",
-                imagePath: "/assets/exercises/decks/female_ub_beg_img_5c70go5c70go5c70.webp",
+                exerciseName: "Elevated Pike Hold",
+                imagePath: "/assets/exercises/decks/female_ub_beg_elevated_pike_hold.webp",
                 eachLeg: false,
-              },
+                isIsometric: true,
+                holdSeconds: 20,
+                specialInstruction: "Hands on a step or bench, hips high, weight over the hands."
+              }
             },
             queen: {
-              exerciseName: "Pike Hold",
-              imagePath: "/assets/exercises/decks/female_ub_beg_img_5c70go5c70go5c70.webp",
-              isIsometric: true,
-              holdSeconds: 20,
-              specialInstruction:
-                "Arms locked, hips max elevated. Breathe steadily.",
+              exerciseName: "Wall Slides",
+              imagePath: "/assets/exercises/decks/female_ub_beg_wall_slides.webp",
+              reps: 8,
+              specialInstruction: "Wall Slides - 8 reps, back and arms against the wall, W to V"
             },
-            defaultImagePath: "/assets/exercises/shoulder tap push up.webp",
+            defaultImagePath: "/assets/exercises/decks/female_ub_beg_elevated_pike_hold.webp"
           },
-          // Diamonds — Posterior Chain & Row
-          // Trainer report: no pulling at all (rows have no women's pictures yet).
+          // Diamonds — Pull (Doorframe / Incline / Superman / Table Row; Queen=Row Hold)
           Diamonds: {
             cardMap: {
               2: {
-                exerciseName: "Superman Hold",
-                imagePath: "/assets/exercises/decks/female_ub_beg_img_zdh16zdh16zdh16z.webp",
+                exerciseName: "Doorframe Row",
+                imagePath: "/assets/exercises/decks/female_ub_beg_doorframe_row.webp",
                 eachLeg: false,
-                specialInstruction: "2 sec hold per rep",
+                specialInstruction: "One hand on the door frame at chest height. Feet closer to the frame makes it harder."
               },
               3: {
-                exerciseName: "Superman Hold",
-                imagePath: "/assets/exercises/decks/female_ub_beg_img_zdh16zdh16zdh16z.webp",
+                exerciseName: "Doorframe Row",
+                imagePath: "/assets/exercises/decks/female_ub_beg_doorframe_row.webp",
                 eachLeg: false,
-                specialInstruction: "2 sec hold per rep",
+                specialInstruction: "One hand on the door frame at chest height. Feet closer to the frame makes it harder."
               },
               4: {
-                exerciseName: "Superman Hold",
-                imagePath: "/assets/exercises/decks/female_ub_beg_img_zdh16zdh16zdh16z.webp",
+                exerciseName: "Doorframe Row",
+                imagePath: "/assets/exercises/decks/female_ub_beg_doorframe_row.webp",
                 eachLeg: false,
-                specialInstruction: "2 sec hold per rep",
+                specialInstruction: "One hand on the door frame at chest height. Feet closer to the frame makes it harder."
               },
               5: {
-                exerciseName: "Superman Hold",
-                imagePath: "/assets/exercises/decks/female_ub_beg_img_zdh16zdh16zdh16z.webp",
+                exerciseName: "Incline Row",
+                imagePath: "/assets/exercises/decks/female_ub_beg_incline_row.webp",
                 eachLeg: false,
-                specialInstruction: "2 sec hold per rep",
+                specialInstruction: "Towel around door handles, band or rings. Stand more upright to make it easier."
               },
               6: {
-                exerciseName: "Dead Hang",
-                imagePath: "/assets/exercises/decks/female_ub_pro_img_cf5vvacf5vvacf5v.webp",
+                exerciseName: "Incline Row",
+                imagePath: "/assets/exercises/decks/female_ub_beg_incline_row.webp",
                 eachLeg: false,
-                isIsometric: true,
-                holdSeconds: 18,
-                specialInstruction: "Shoulders active, pull them down",
+                specialInstruction: "Towel around door handles, band or rings. Stand more upright to make it easier."
               },
               7: {
-                exerciseName: "Dead Hang",
-                imagePath: "/assets/exercises/decks/female_ub_pro_img_cf5vvacf5vvacf5v.webp",
+                exerciseName: "Incline Row",
+                imagePath: "/assets/exercises/decks/female_ub_beg_incline_row.webp",
                 eachLeg: false,
-                isIsometric: true,
-                holdSeconds: 21,
-                specialInstruction: "Shoulders active, pull them down",
+                specialInstruction: "Towel around door handles, band or rings. Stand more upright to make it easier."
               },
               8: {
-                exerciseName: "Dead Hang",
-                imagePath: "/assets/exercises/decks/female_ub_pro_img_cf5vvacf5vvacf5v.webp",
+                exerciseName: "Superman Row",
+                imagePath: "/assets/exercises/decks/female_ub_beg_superman_row.webp",
                 eachLeg: false,
-                isIsometric: true,
-                holdSeconds: 24,
-                specialInstruction: "Shoulders active, pull them down",
+                specialInstruction: "Face down, pull the elbows to the hips as if pulling a bar."
               },
               9: {
-                exerciseName: "Dead Hang",
-                imagePath: "/assets/exercises/decks/female_ub_pro_img_cf5vvacf5vvacf5v.webp",
+                exerciseName: "Superman Row",
+                imagePath: "/assets/exercises/decks/female_ub_beg_superman_row.webp",
                 eachLeg: false,
-                isIsometric: true,
-                holdSeconds: 27,
-                specialInstruction: "Shoulders active, pull them down",
+                specialInstruction: "Face down, pull the elbows to the hips as if pulling a bar."
               },
               10: {
-                exerciseName: "Chin-up Negative",
-                imagePath: "/assets/exercises/decks/female_ub_adv_chin_up.webp",
+                exerciseName: "Superman Row",
+                imagePath: "/assets/exercises/decks/female_ub_beg_superman_row.webp",
                 eachLeg: false,
-                specialInstruction: "Jump to the top, lower in 3-5 sec",
+                specialInstruction: "Face down, pull the elbows to the hips as if pulling a bar."
               },
               11: {
-                exerciseName: "Chin-up Negative",
-                imagePath: "/assets/exercises/decks/female_ub_adv_chin_up.webp",
+                exerciseName: "Horizontal Row",
+                imagePath: "/assets/exercises/decks/female_ub_beg_incline_row.webp",
                 eachLeg: false,
-                specialInstruction: "Jump to the top, lower in 3-5 sec",
+                specialInstruction: "Under a sturdy table, knees bent. Test the table first."
               },
               12: {
-                exerciseName: "Chin-up Negative",
-                imagePath: "/assets/exercises/decks/female_ub_adv_chin_up.webp",
+                exerciseName: "Horizontal Row",
+                imagePath: "/assets/exercises/decks/female_ub_beg_incline_row.webp",
                 eachLeg: false,
-                specialInstruction: "Jump to the top, lower in 3-5 sec",
-              },
+                specialInstruction: "Under a sturdy table, knees bent. Test the table first."
+              }
             },
             queen: {
-              exerciseName: "Dead Hang",
-              imagePath: "/assets/exercises/decks/female_ub_pro_img_cf5vvacf5vvacf5v.webp",
-              eachLeg: false,
+              exerciseName: "Row Hold",
+              imagePath: "/assets/exercises/decks/female_ub_beg_incline_row.webp",
               isIsometric: true,
-              holdSeconds: 40,
-              specialInstruction: "Max effort",
+              reps: 5,
+              specialInstruction: "Row Hold - 5 reps with 2-second pause at top each rep"
             },
-            defaultImagePath: "/assets/exercises/inverted row.webp",
+            defaultImagePath: "/assets/exercises/decks/female_ub_beg_incline_row.webp"
           },
-          // Clubs — Tricep & Dip
+          // Clubs — Upper back (Y-T-W / Snow Angel / Towel Pull-apart / Superman Hold; Queen=Bench Dip)
           Clubs: {
             cardMap: {
               2: {
-                exerciseName: "Bench Dip",
-                imagePath: "/assets/exercises/decks/female_ub_beg_img_5k0yph5k0yph5k0y.webp",
+                exerciseName: "Prone Y-T-W Raise",
+                imagePath: "/assets/exercises/decks/female_ub_beg_prone_ytw.webp",
                 eachLeg: false,
+                specialInstruction: "Face down, lift the arms a few centimetres into a Y, then a T, then a W. One letter = one rep."
               },
               3: {
-                exerciseName: "Bench Dip",
-                imagePath: "/assets/exercises/decks/female_ub_beg_img_5k0yph5k0yph5k0y.webp",
+                exerciseName: "Prone Y-T-W Raise",
+                imagePath: "/assets/exercises/decks/female_ub_beg_prone_ytw.webp",
                 eachLeg: false,
+                specialInstruction: "Face down, lift the arms a few centimetres into a Y, then a T, then a W. One letter = one rep."
               },
               4: {
-                exerciseName: "Bench Dip",
-                imagePath: "/assets/exercises/decks/female_ub_beg_img_5k0yph5k0yph5k0y.webp",
+                exerciseName: "Prone Y-T-W Raise",
+                imagePath: "/assets/exercises/decks/female_ub_beg_prone_ytw.webp",
                 eachLeg: false,
+                specialInstruction: "Face down, lift the arms a few centimetres into a Y, then a T, then a W. One letter = one rep."
               },
               5: {
-                exerciseName: "Bench Dip",
-                imagePath: "/assets/exercises/decks/female_ub_beg_img_5k0yph5k0yph5k0y.webp",
+                exerciseName: "Reverse Snow Angel",
+                imagePath: "/assets/exercises/decks/female_ub_beg_reverse_snow_angel.webp",
                 eachLeg: false,
+                specialInstruction: "Face down, sweep the arms from the hips to overhead without touching the floor."
               },
               6: {
-                exerciseName: "Elevated Bench Dip",
-                imagePath: "/assets/exercises/decks/female_ub_beg_img_bmef7tbmef7tbmef.webp",
+                exerciseName: "Reverse Snow Angel",
+                imagePath: "/assets/exercises/decks/female_ub_beg_reverse_snow_angel.webp",
                 eachLeg: false,
-                specialInstruction: "feet also elevated",
+                specialInstruction: "Face down, sweep the arms from the hips to overhead without touching the floor."
               },
               7: {
-                exerciseName: "Elevated Bench Dip",
-                imagePath: "/assets/exercises/decks/female_ub_beg_img_bmef7tbmef7tbmef.webp",
+                exerciseName: "Reverse Snow Angel",
+                imagePath: "/assets/exercises/decks/female_ub_beg_reverse_snow_angel.webp",
                 eachLeg: false,
-                specialInstruction: "feet also elevated",
+                specialInstruction: "Face down, sweep the arms from the hips to overhead without touching the floor."
               },
               8: {
-                exerciseName: "Elevated Bench Dip",
-                imagePath: "/assets/exercises/decks/female_ub_beg_img_bmef7tbmef7tbmef.webp",
+                exerciseName: "Towel Pull-apart",
+                imagePath: "/assets/exercises/decks/female_ub_beg_towel_pull_apart.webp",
                 eachLeg: false,
-                specialInstruction: "feet also elevated",
+                isIsometric: true,
+                holdSeconds: 10,
+                specialInstruction: "Straight arms, pull the towel apart as hard as you can and squeeze the shoulder blades."
               },
               9: {
-                exerciseName: "Elevated Bench Dip",
-                imagePath: "/assets/exercises/decks/female_ub_beg_img_bmef7tbmef7tbmef.webp",
+                exerciseName: "Towel Pull-apart",
+                imagePath: "/assets/exercises/decks/female_ub_beg_towel_pull_apart.webp",
                 eachLeg: false,
-                specialInstruction: "feet also elevated",
+                isIsometric: true,
+                holdSeconds: 15,
+                specialInstruction: "Straight arms, pull the towel apart as hard as you can and squeeze the shoulder blades."
               },
               10: {
-                exerciseName: "Tricep Push-up",
-                imagePath: "/assets/exercises/decks/female_ub_beg_img_lg3srflg3srflg3s.webp",
+                exerciseName: "Towel Pull-apart",
+                imagePath: "/assets/exercises/decks/female_ub_beg_towel_pull_apart.webp",
                 eachLeg: false,
+                isIsometric: true,
+                holdSeconds: 20,
+                specialInstruction: "Straight arms, pull the towel apart as hard as you can and squeeze the shoulder blades."
               },
               11: {
-                exerciseName: "Tricep Push-up",
-                imagePath: "/assets/exercises/decks/female_ub_beg_img_lg3srflg3srflg3s.webp",
+                exerciseName: "Superman Hold",
+                imagePath: "/assets/exercises/decks/female_ub_beg_img_zdh16zdh16zdh16z.webp",
                 eachLeg: false,
+                isIsometric: true,
+                holdSeconds: 20
               },
               12: {
-                exerciseName: "Tricep Push-up",
-                imagePath: "/assets/exercises/decks/female_ub_beg_img_lg3srflg3srflg3s.webp",
+                exerciseName: "Superman Hold",
+                imagePath: "/assets/exercises/decks/female_ub_beg_img_zdh16zdh16zdh16z.webp",
                 eachLeg: false,
-              },
+                isIsometric: true,
+                holdSeconds: 20
+              }
             },
             queen: {
-              exerciseName: "Bench Dip Slow Negative",
+              exerciseName: "Bench Dip",
               imagePath: "/assets/exercises/decks/female_ub_beg_img_5k0yph5k0yph5k0y.webp",
-              reps: 5,
-              specialInstruction:
-                "5-second descent each rep. Pause 1 second at bottom.",
+              reps: 6,
+              specialInstruction: "Bench Dip - 6 slow reps, hands on a sturdy chair or bench"
             },
-            defaultImagePath: "/assets/exercises/bench dip.webp",
+            defaultImagePath: "/assets/exercises/decks/female_ub_beg_img_5k0yph5k0yph5k0y.webp"
           },
         },
         joker: {
           exerciseName: "Joker Combo",
           imagePath: "/assets/exercises/mbw_logo.webp",
           comboList: [
-            { reps: 8, exerciseName: "Knee Push-up", imagePath: "/assets/exercises/decks/female_ub_beg_img_95juqy95juqy95ju.webp", eachLeg: false },
-            { reps: 8, exerciseName: "Pike Push-up", imagePath: "/assets/exercises/decks/female_ub_beg_img_5c70go5c70go5c70.webp", eachLeg: false },
-            { reps: 8, exerciseName: "Incline Row", eachLeg: false },
-            { reps: 8, exerciseName: "Bench Dip", imagePath: "/assets/exercises/decks/female_ub_beg_img_5k0yph5k0yph5k0y.webp", eachLeg: false },
-          ],
+            {
+              reps: 5,
+              exerciseName: "Wall Push-up",
+              eachLeg: false,
+              imagePath: "/assets/exercises/decks/female_ub_beg_wall_push_up.webp"
+            },
+            {
+              reps: 5,
+              exerciseName: "Doorframe Row",
+              eachLeg: false,
+              imagePath: "/assets/exercises/decks/female_ub_beg_doorframe_row.webp"
+            },
+            {
+              reps: 5,
+              exerciseName: "Prone Y-T-W Raise",
+              eachLeg: false,
+              imagePath: "/assets/exercises/decks/female_ub_beg_prone_ytw.webp"
+            },
+            {
+              reps: 5,
+              exerciseName: "Incline Shoulder Tap",
+              eachLeg: false,
+              imagePath: "/assets/exercises/decks/female_ub_beg_incline_shoulder_tap.webp"
+            }
+          ]
         },
         jokerCount: 1,
         aceImagePath: "/assets/exercises/Last excersie x2.webp",
@@ -913,7 +951,7 @@ const DECK_EXERCISES: Record<
             },
             queen: {
               exerciseName: "Archer Push-up",
-              illustrationComingSoon: true,
+              imagePath: "/assets/exercises/decks/male_ub_adv_archer_push_up.webp",
               eachSide: true,
               reps: 5,
               specialInstruction:
@@ -1230,39 +1268,39 @@ const DECK_EXERCISES: Record<
               },
               6: {
                 exerciseName: "Decline Push-up",
-                imagePath: "/assets/exercises/decks/male_ub_adv_decline_push_up.webp",
+                imagePath: "/assets/exercises/decks/female_ub_adv_decline_push_up.webp",
                 eachLeg: false,
               },
               7: {
                 exerciseName: "Decline Push-up",
-                imagePath: "/assets/exercises/decks/male_ub_adv_decline_push_up.webp",
+                imagePath: "/assets/exercises/decks/female_ub_adv_decline_push_up.webp",
                 eachLeg: false,
               },
               8: {
                 exerciseName: "Decline Push-up",
-                imagePath: "/assets/exercises/decks/male_ub_adv_decline_push_up.webp",
+                imagePath: "/assets/exercises/decks/female_ub_adv_decline_push_up.webp",
                 eachLeg: false,
               },
               9: {
                 exerciseName: "Decline Push-up",
-                imagePath: "/assets/exercises/decks/male_ub_adv_decline_push_up.webp",
+                imagePath: "/assets/exercises/decks/female_ub_adv_decline_push_up.webp",
                 eachLeg: false,
               },
               10: {
                 exerciseName: "Decline Push-up",
-                imagePath: "/assets/exercises/decks/male_ub_adv_decline_push_up.webp",
+                imagePath: "/assets/exercises/decks/female_ub_adv_decline_push_up.webp",
                 eachLeg: false,
                 specialInstruction: "2 sec pause at the bottom",
               },
               11: {
                 exerciseName: "Decline Push-up",
-                imagePath: "/assets/exercises/decks/male_ub_adv_decline_push_up.webp",
+                imagePath: "/assets/exercises/decks/female_ub_adv_decline_push_up.webp",
                 eachLeg: false,
                 specialInstruction: "2 sec pause at the bottom",
               },
               12: {
                 exerciseName: "Decline Push-up",
-                imagePath: "/assets/exercises/decks/male_ub_adv_decline_push_up.webp",
+                imagePath: "/assets/exercises/decks/female_ub_adv_decline_push_up.webp",
                 eachLeg: false,
                 specialInstruction: "2 sec pause at the bottom",
               },
@@ -1935,22 +1973,22 @@ const DECK_EXERCISES: Record<
             cardMap: {
               2: {
                 exerciseName: "Decline Push-up",
-                imagePath: "/assets/exercises/decks/male_ub_adv_decline_push_up.webp",
+                imagePath: "/assets/exercises/decks/female_ub_adv_decline_push_up.webp",
                 eachLeg: false,
               },
               3: {
                 exerciseName: "Decline Push-up",
-                imagePath: "/assets/exercises/decks/male_ub_adv_decline_push_up.webp",
+                imagePath: "/assets/exercises/decks/female_ub_adv_decline_push_up.webp",
                 eachLeg: false,
               },
               4: {
                 exerciseName: "Decline Push-up",
-                imagePath: "/assets/exercises/decks/male_ub_adv_decline_push_up.webp",
+                imagePath: "/assets/exercises/decks/female_ub_adv_decline_push_up.webp",
                 eachLeg: false,
               },
               5: {
                 exerciseName: "Decline Push-up",
-                imagePath: "/assets/exercises/decks/male_ub_adv_decline_push_up.webp",
+                imagePath: "/assets/exercises/decks/female_ub_adv_decline_push_up.webp",
                 eachLeg: false,
               },
               6: {
@@ -1979,26 +2017,26 @@ const DECK_EXERCISES: Record<
               },
               10: {
                 exerciseName: "Decline Push-up",
-                imagePath: "/assets/exercises/decks/male_ub_adv_decline_push_up.webp",
+                imagePath: "/assets/exercises/decks/female_ub_adv_decline_push_up.webp",
                 eachLeg: false,
                 specialInstruction: "2 sec pause at the bottom",
               },
               11: {
                 exerciseName: "Decline Push-up",
-                imagePath: "/assets/exercises/decks/male_ub_adv_decline_push_up.webp",
+                imagePath: "/assets/exercises/decks/female_ub_adv_decline_push_up.webp",
                 eachLeg: false,
                 specialInstruction: "2 sec pause at the bottom",
               },
               12: {
                 exerciseName: "Decline Push-up",
-                imagePath: "/assets/exercises/decks/male_ub_adv_decline_push_up.webp",
+                imagePath: "/assets/exercises/decks/female_ub_adv_decline_push_up.webp",
                 eachLeg: false,
                 specialInstruction: "2 sec pause at the bottom",
               },
             },
             queen: {
               exerciseName: "Decline Push-up",
-              imagePath: "/assets/exercises/decks/male_ub_adv_decline_push_up.webp",
+              imagePath: "/assets/exercises/decks/female_ub_adv_decline_push_up.webp",
               eachLeg: false,
               reps: 12,
               specialInstruction: "3 sec down, 2 sec pause at the bottom",
@@ -2161,22 +2199,22 @@ const DECK_EXERCISES: Record<
             cardMap: {
               2: {
                 exerciseName: "Parallel Bar Dip",
-                imagePath: "/assets/exercises/decks/male_ub_adv_deep_dip.webp",
+                imagePath: "/assets/exercises/decks/female_ub_pro_tricep_dip_parallel_bar.webp",
                 eachLeg: false,
               },
               3: {
                 exerciseName: "Parallel Bar Dip",
-                imagePath: "/assets/exercises/decks/male_ub_adv_deep_dip.webp",
+                imagePath: "/assets/exercises/decks/female_ub_pro_tricep_dip_parallel_bar.webp",
                 eachLeg: false,
               },
               4: {
                 exerciseName: "Parallel Bar Dip",
-                imagePath: "/assets/exercises/decks/male_ub_adv_deep_dip.webp",
+                imagePath: "/assets/exercises/decks/female_ub_pro_tricep_dip_parallel_bar.webp",
                 eachLeg: false,
               },
               5: {
                 exerciseName: "Parallel Bar Dip",
-                imagePath: "/assets/exercises/decks/male_ub_adv_deep_dip.webp",
+                imagePath: "/assets/exercises/decks/female_ub_pro_tricep_dip_parallel_bar.webp",
                 eachLeg: false,
               },
               6: {
@@ -2557,63 +2595,63 @@ const DECK_EXERCISES: Record<
             cardMap: {
               2: {
                 exerciseName: "Sumo Squat",
-                imagePath: "/assets/exercises/decks/male_lb_all_sumo_squat.webp",
+                imagePath: "/assets/exercises/decks/female_lb_beg_sumo_squat.webp",
                 eachLeg: false,
               },
               3: {
                 exerciseName: "Sumo Squat",
-                imagePath: "/assets/exercises/decks/male_lb_all_sumo_squat.webp",
+                imagePath: "/assets/exercises/decks/female_lb_beg_sumo_squat.webp",
                 eachLeg: false,
               },
               4: {
                 exerciseName: "Sumo Squat",
-                imagePath: "/assets/exercises/decks/male_lb_all_sumo_squat.webp",
+                imagePath: "/assets/exercises/decks/female_lb_beg_sumo_squat.webp",
                 eachLeg: false,
               },
               5: {
                 exerciseName: "Sumo Squat",
-                imagePath: "/assets/exercises/decks/male_lb_all_sumo_squat.webp",
+                imagePath: "/assets/exercises/decks/female_lb_beg_sumo_squat.webp",
                 eachLeg: false,
               },
               6: {
                 exerciseName: "Sumo Squat",
-                imagePath: "/assets/exercises/decks/male_lb_all_sumo_squat.webp",
+                imagePath: "/assets/exercises/decks/female_lb_beg_sumo_squat.webp",
                 eachLeg: false,
                 specialInstruction: "3 sec down",
               },
               7: {
                 exerciseName: "Sumo Squat",
-                imagePath: "/assets/exercises/decks/male_lb_all_sumo_squat.webp",
+                imagePath: "/assets/exercises/decks/female_lb_beg_sumo_squat.webp",
                 eachLeg: false,
                 specialInstruction: "3 sec down",
               },
               8: {
                 exerciseName: "Sumo Squat",
-                imagePath: "/assets/exercises/decks/male_lb_all_sumo_squat.webp",
+                imagePath: "/assets/exercises/decks/female_lb_beg_sumo_squat.webp",
                 eachLeg: false,
                 specialInstruction: "3 sec down",
               },
               9: {
                 exerciseName: "Sumo Squat",
-                imagePath: "/assets/exercises/decks/male_lb_all_sumo_squat.webp",
+                imagePath: "/assets/exercises/decks/female_lb_beg_sumo_squat.webp",
                 eachLeg: false,
                 specialInstruction: "3 sec down",
               },
               10: {
                 exerciseName: "Reverse Lunge",
-                imagePath: "/assets/exercises/decks/male_lb_all_reverse_lunge.webp",
+                imagePath: "/assets/exercises/female lunge.webp",
                 eachLeg: true,
                 specialInstruction: "Slow and deep",
               },
               11: {
                 exerciseName: "Reverse Lunge",
-                imagePath: "/assets/exercises/decks/male_lb_all_reverse_lunge.webp",
+                imagePath: "/assets/exercises/female lunge.webp",
                 eachLeg: true,
                 specialInstruction: "Slow and deep",
               },
               12: {
                 exerciseName: "Reverse Lunge",
-                imagePath: "/assets/exercises/decks/male_lb_all_reverse_lunge.webp",
+                imagePath: "/assets/exercises/female lunge.webp",
                 eachLeg: true,
                 specialInstruction: "Slow and deep",
               },
@@ -2672,19 +2710,19 @@ const DECK_EXERCISES: Record<
               },
               10: {
                 exerciseName: "Elevated Hip Thrust",
-                imagePath: "/assets/exercises/hip thrust.webp",
+                imagePath: "/assets/exercises/decks/female_lb_beg_elevated_hip_thrust.webp",
                 eachLeg: false,
                 specialInstruction: "shoulders on bench",
               },
               11: {
                 exerciseName: "Elevated Hip Thrust",
-                imagePath: "/assets/exercises/hip thrust.webp",
+                imagePath: "/assets/exercises/decks/female_lb_beg_elevated_hip_thrust.webp",
                 eachLeg: false,
                 specialInstruction: "shoulders on bench",
               },
               12: {
                 exerciseName: "Elevated Hip Thrust",
-                imagePath: "/assets/exercises/hip thrust.webp",
+                imagePath: "/assets/exercises/decks/female_lb_beg_elevated_hip_thrust.webp",
                 eachLeg: false,
                 specialInstruction: "shoulders on bench",
               },
@@ -4235,7 +4273,7 @@ const DECK_EXERCISES: Record<
             },
             queen: {
               exerciseName: "Sit-up",
-              imagePath: "/assets/exercises/normal_squat.webp",
+              imagePath: "/assets/exercises/decks/male_core_beg_sit_up.webp",
               reps: 15,
               specialInstruction: "Full range of motion",
             },
@@ -4420,7 +4458,7 @@ const DECK_EXERCISES: Record<
           comboList: [
             { reps: 15, exerciseName: "Crunch", imagePath: "/assets/exercises/male_core_beg_crunch.webp", eachLeg: false },
             { reps: 10, exerciseName: "Leg Raise", imagePath: "/assets/exercises/decks/male_core_beg_lying_leg_raise.webp", eachLeg: false },
-            { reps: 20, exerciseName: "Mountain Climber", imagePath: "/assets/exercises/male_core_adv_mountain_climber.webp", eachLeg: true },
+            { reps: 20, exerciseName: "Mountain Climber", imagePath: "/assets/exercises/decks/male_mountain_climber.webp", eachLeg: true },
             { reps: 20, exerciseName: "Superman Hold", imagePath: "/assets/exercises/decks/male_ub_beg_superman_hold.webp", eachLeg: false },
           ],
         },
@@ -4598,28 +4636,28 @@ const DECK_EXERCISES: Record<
             cardMap: {
               2: {
                 exerciseName: "Bird Dog",
-                imagePath: "/assets/exercises/bird dog.webp",
+                imagePath: "/assets/exercises/female_bird_dog.webp",
                 eachSide: true,
                 reps: 2,
                 specialInstruction: "2 sec hold, each side",
               },
               3: {
                 exerciseName: "Bird Dog",
-                imagePath: "/assets/exercises/bird dog.webp",
+                imagePath: "/assets/exercises/female_bird_dog.webp",
                 eachSide: true,
                 reps: 3,
                 specialInstruction: "2 sec hold, each side",
               },
               4: {
                 exerciseName: "Bird Dog",
-                imagePath: "/assets/exercises/bird dog.webp",
+                imagePath: "/assets/exercises/female_bird_dog.webp",
                 eachSide: true,
                 reps: 4,
                 specialInstruction: "2 sec hold, each side",
               },
               5: {
                 exerciseName: "Bird Dog",
-                imagePath: "/assets/exercises/bird dog.webp",
+                imagePath: "/assets/exercises/female_bird_dog.webp",
                 eachSide: true,
                 reps: 5,
                 specialInstruction: "2 sec hold, each side",
@@ -4682,34 +4720,34 @@ const DECK_EXERCISES: Record<
               specialInstruction:
                 "knees 2 cm off floor, hold 30 seconds",
             },
-            defaultImagePath: "/assets/exercises/bird dog.webp",
+            defaultImagePath: "/assets/exercises/female_bird_dog.webp",
           },
           // Clubs — Lower Core
           Clubs: {
             cardMap: {
               2: {
-                exerciseName: "Knee Tuck",
-                imagePath: "/assets/exercises/decks/female_core_beg_hanging_knee_tuck.webp",
+                exerciseName: "Seated Knee Tuck",
+                imagePath: "/assets/exercises/decks/female_core_beg_seated_knee_tuck.webp",
                 reps: 2,
-                specialInstruction: "bring knees to chest, lower controlled",
+                specialInstruction: "Sit, lean back on your hands, pull the knees to the chest",
               },
               3: {
-                exerciseName: "Knee Tuck",
-                imagePath: "/assets/exercises/decks/female_core_beg_hanging_knee_tuck.webp",
+                exerciseName: "Seated Knee Tuck",
+                imagePath: "/assets/exercises/decks/female_core_beg_seated_knee_tuck.webp",
                 reps: 3,
-                specialInstruction: "bring knees to chest, lower controlled",
+                specialInstruction: "Sit, lean back on your hands, pull the knees to the chest",
               },
               4: {
-                exerciseName: "Knee Tuck",
-                imagePath: "/assets/exercises/decks/female_core_beg_hanging_knee_tuck.webp",
+                exerciseName: "Seated Knee Tuck",
+                imagePath: "/assets/exercises/decks/female_core_beg_seated_knee_tuck.webp",
                 reps: 4,
-                specialInstruction: "bring knees to chest, lower controlled",
+                specialInstruction: "Sit, lean back on your hands, pull the knees to the chest",
               },
               5: {
-                exerciseName: "Knee Tuck",
-                imagePath: "/assets/exercises/decks/female_core_beg_hanging_knee_tuck.webp",
+                exerciseName: "Seated Knee Tuck",
+                imagePath: "/assets/exercises/decks/female_core_beg_seated_knee_tuck.webp",
                 reps: 5,
-                specialInstruction: "bring knees to chest, lower controlled",
+                specialInstruction: "Sit, lean back on your hands, pull the knees to the chest",
               },
               6: {
                 exerciseName: "Flutter Kick",
@@ -5132,7 +5170,7 @@ const DECK_EXERCISES: Record<
           comboList: [
             { reps: 25, exerciseName: "Bicycle Crunch", imagePath: "/assets/exercises/decks/male_core_adv_bicycle_crunch.webp", eachLeg: false },
             { reps: 15, exerciseName: "V-up", imagePath: "/assets/exercises/decks/male_core_adv_v_up.webp", eachLeg: false },
-            { reps: 40, exerciseName: "Mountain Climber", imagePath: "/assets/exercises/male_core_adv_mountain_climber.webp", eachLeg: true },
+            { reps: 40, exerciseName: "Mountain Climber", imagePath: "/assets/exercises/decks/male_mountain_climber.webp", eachLeg: true },
             { reps: 30, exerciseName: "Russian Twist", imagePath: "/assets/exercises/decks/male_core_adv_russian_twist.webp", eachLeg: false },
           ],
         },
@@ -5846,7 +5884,7 @@ const DECK_EXERCISES: Record<
           comboList: [
             { reps: 25, exerciseName: "Plank to Push-up", eachLeg: false },
             { reps: 20, exerciseName: "V-up", imagePath: "/assets/exercises/decks/male_core_adv_v_up.webp", eachLeg: false },
-            { reps: 50, exerciseName: "Mountain Climber", imagePath: "/assets/exercises/male_core_adv_mountain_climber.webp", eachLeg: true },
+            { reps: 50, exerciseName: "Mountain Climber", imagePath: "/assets/exercises/decks/male_mountain_climber.webp", eachLeg: true },
             { reps: 40, exerciseName: "Russian Twist", imagePath: "/assets/exercises/decks/male_core_adv_russian_twist.webp", eachLeg: false },
           ],
         },
@@ -6563,22 +6601,22 @@ const DECK_EXERCISES: Record<
             cardMap: {
               2: {
                 exerciseName: "Inchworm",
-                imagePath: "/assets/exercises/decks/male_fb_beg_inchworm.webp",
+                imagePath: "/assets/exercises/decks/female_fb_beg_inchworm.webp",
                 eachLeg: false,
               },
               3: {
                 exerciseName: "Inchworm",
-                imagePath: "/assets/exercises/decks/male_fb_beg_inchworm.webp",
+                imagePath: "/assets/exercises/decks/female_fb_beg_inchworm.webp",
                 eachLeg: false,
               },
               4: {
                 exerciseName: "Inchworm",
-                imagePath: "/assets/exercises/decks/male_fb_beg_inchworm.webp",
+                imagePath: "/assets/exercises/decks/female_fb_beg_inchworm.webp",
                 eachLeg: false,
               },
               5: {
                 exerciseName: "Inchworm",
-                imagePath: "/assets/exercises/decks/male_fb_beg_inchworm.webp",
+                imagePath: "/assets/exercises/decks/female_fb_beg_inchworm.webp",
                 eachLeg: false,
               },
               6: {
@@ -6722,25 +6760,25 @@ const DECK_EXERCISES: Record<
               },
               6: {
                 exerciseName: "Mountain Climber",
-                imagePath: "/assets/exercises/male_core_adv_mountain_climber.webp",
+                imagePath: "/assets/exercises/decks/female_core_adv_mountain_climber.webp",
                 eachLeg: false,
                 eachSide: true,
               },
               7: {
                 exerciseName: "Mountain Climber",
-                imagePath: "/assets/exercises/male_core_adv_mountain_climber.webp",
+                imagePath: "/assets/exercises/decks/female_core_adv_mountain_climber.webp",
                 eachLeg: false,
                 eachSide: true,
               },
               8: {
                 exerciseName: "Mountain Climber",
-                imagePath: "/assets/exercises/male_core_adv_mountain_climber.webp",
+                imagePath: "/assets/exercises/decks/female_core_adv_mountain_climber.webp",
                 eachLeg: false,
                 eachSide: true,
               },
               9: {
                 exerciseName: "Mountain Climber",
-                imagePath: "/assets/exercises/male_core_adv_mountain_climber.webp",
+                imagePath: "/assets/exercises/decks/female_core_adv_mountain_climber.webp",
                 eachLeg: false,
                 eachSide: true,
               },
@@ -6776,22 +6814,22 @@ const DECK_EXERCISES: Record<
             cardMap: {
               2: {
                 exerciseName: "Squat to Stand",
-                imagePath: "/assets/exercises/squat to stand.webp",
+                imagePath: "/assets/exercises/decks/female_fb_beg_squat_to_stand.webp",
                 eachLeg: false,
               },
               3: {
                 exerciseName: "Squat to Stand",
-                imagePath: "/assets/exercises/squat to stand.webp",
+                imagePath: "/assets/exercises/decks/female_fb_beg_squat_to_stand.webp",
                 eachLeg: false,
               },
               4: {
                 exerciseName: "Squat to Stand",
-                imagePath: "/assets/exercises/squat to stand.webp",
+                imagePath: "/assets/exercises/decks/female_fb_beg_squat_to_stand.webp",
                 eachLeg: false,
               },
               5: {
                 exerciseName: "Squat to Stand",
-                imagePath: "/assets/exercises/squat to stand.webp",
+                imagePath: "/assets/exercises/decks/female_fb_beg_squat_to_stand.webp",
                 eachLeg: false,
               },
               6: {
@@ -6832,7 +6870,7 @@ const DECK_EXERCISES: Record<
             },
             queen: {
               exerciseName: "Squat Thrust",
-              imagePath: "/assets/exercises/push up down dog.webp",
+              imagePath: "/assets/exercises/decks/female_fb_beg_squat_thrust.webp",
               reps: 8,
               specialInstruction:
                 "Drop to plank, jump back to squat, stand. No push-up.",
@@ -7139,7 +7177,7 @@ const DECK_EXERCISES: Record<
             },
             queen: {
               exerciseName: "Cross-body Mountain Climber",
-              imagePath: "/assets/exercises/male_core_adv_mountain_climber.webp",
+              imagePath: "/assets/exercises/decks/male_mountain_climber.webp",
               reps: 12,
               specialInstruction:
                 "Cross-body Mountain Climber - 12 reps, drive knee to opposite elbow",
@@ -7154,7 +7192,7 @@ const DECK_EXERCISES: Record<
             { reps: 8, exerciseName: "Burpee", imagePath: "/assets/exercises/decks/male_fb_beg_step_out_burpee.webp", eachLeg: false },
             { reps: 6, exerciseName: "Walking Lunge", imagePath: "/assets/exercises/decks/male_lb_all_walking_lunge.webp", eachLeg: true },
             { reps: 10, exerciseName: "Jump Squat", imagePath: "/assets/exercises/decks/male_lb_all_jump_squat.webp", eachLeg: false },
-            { reps: 10, exerciseName: "Mountain Climber", imagePath: "/assets/exercises/male_core_adv_mountain_climber.webp", eachLeg: false },
+            { reps: 10, exerciseName: "Mountain Climber", imagePath: "/assets/exercises/decks/male_mountain_climber.webp", eachLeg: false },
           ],
         },
         jokerCount: 1,
@@ -7303,45 +7341,45 @@ const DECK_EXERCISES: Record<
             cardMap: {
               2: {
                 exerciseName: "Decline Push-up",
-                imagePath: "/assets/exercises/decks/male_ub_adv_decline_push_up.webp",
+                imagePath: "/assets/exercises/decks/female_ub_adv_decline_push_up.webp",
                 eachLeg: false,
               },
               3: {
                 exerciseName: "Decline Push-up",
-                imagePath: "/assets/exercises/decks/male_ub_adv_decline_push_up.webp",
+                imagePath: "/assets/exercises/decks/female_ub_adv_decline_push_up.webp",
                 eachLeg: false,
               },
               4: {
                 exerciseName: "Decline Push-up",
-                imagePath: "/assets/exercises/decks/male_ub_adv_decline_push_up.webp",
+                imagePath: "/assets/exercises/decks/female_ub_adv_decline_push_up.webp",
                 eachLeg: false,
               },
               5: {
                 exerciseName: "Decline Push-up",
-                imagePath: "/assets/exercises/decks/male_ub_adv_decline_push_up.webp",
+                imagePath: "/assets/exercises/decks/female_ub_adv_decline_push_up.webp",
                 eachLeg: false,
               },
               6: {
                 exerciseName: "Mountain Climber",
-                imagePath: "/assets/exercises/male_core_adv_mountain_climber.webp",
+                imagePath: "/assets/exercises/decks/female_core_adv_mountain_climber.webp",
                 eachLeg: false,
                 eachSide: true,
               },
               7: {
                 exerciseName: "Mountain Climber",
-                imagePath: "/assets/exercises/male_core_adv_mountain_climber.webp",
+                imagePath: "/assets/exercises/decks/female_core_adv_mountain_climber.webp",
                 eachLeg: false,
                 eachSide: true,
               },
               8: {
                 exerciseName: "Mountain Climber",
-                imagePath: "/assets/exercises/male_core_adv_mountain_climber.webp",
+                imagePath: "/assets/exercises/decks/female_core_adv_mountain_climber.webp",
                 eachLeg: false,
                 eachSide: true,
               },
               9: {
                 exerciseName: "Mountain Climber",
-                imagePath: "/assets/exercises/male_core_adv_mountain_climber.webp",
+                imagePath: "/assets/exercises/decks/female_core_adv_mountain_climber.webp",
                 eachLeg: false,
                 eachSide: true,
               },
@@ -7733,7 +7771,7 @@ const DECK_EXERCISES: Record<
             },
             queen: {
               exerciseName: "Cross-body Mountain Climber",
-              imagePath: "/assets/exercises/male_core_adv_mountain_climber.webp",
+              imagePath: "/assets/exercises/decks/male_mountain_climber.webp",
               reps: 15,
               specialInstruction:
                 "Cross-body Mountain Climber - 15 reps, drive knee to opposite elbow",
@@ -7854,22 +7892,22 @@ const DECK_EXERCISES: Record<
               },
               6: {
                 exerciseName: "Tuck Jump",
-                imagePath: "/assets/exercises/decks/male_lb_all_tuck_jump.webp",
+                imagePath: "/assets/exercises/decks/female_lb_pro_tuck_jump.webp",
                 eachLeg: false,
               },
               7: {
                 exerciseName: "Tuck Jump",
-                imagePath: "/assets/exercises/decks/male_lb_all_tuck_jump.webp",
+                imagePath: "/assets/exercises/decks/female_lb_pro_tuck_jump.webp",
                 eachLeg: false,
               },
               8: {
                 exerciseName: "Tuck Jump",
-                imagePath: "/assets/exercises/decks/male_lb_all_tuck_jump.webp",
+                imagePath: "/assets/exercises/decks/female_lb_pro_tuck_jump.webp",
                 eachLeg: false,
               },
               9: {
                 exerciseName: "Tuck Jump",
-                imagePath: "/assets/exercises/decks/male_lb_all_tuck_jump.webp",
+                imagePath: "/assets/exercises/decks/female_lb_pro_tuck_jump.webp",
                 eachLeg: false,
               },
               10: {
@@ -7893,7 +7931,7 @@ const DECK_EXERCISES: Record<
             },
             queen: {
               exerciseName: "Tuck Jump",
-              imagePath: "/assets/exercises/decks/male_lb_all_tuck_jump.webp",
+              imagePath: "/assets/exercises/decks/female_lb_pro_tuck_jump.webp",
               eachLeg: false,
               reps: 12,
             },
@@ -7945,17 +7983,17 @@ const DECK_EXERCISES: Record<
               },
               10: {
                 exerciseName: "Pistol Squat",
-                imagePath: "/assets/exercises/decks/male_lb_all_pistol_squat.webp",
+                imagePath: "/assets/exercises/decks/female_fb_pro_pistol_squat.webp",
                 eachLeg: true,
               },
               11: {
                 exerciseName: "Pistol Squat",
-                imagePath: "/assets/exercises/decks/male_lb_all_pistol_squat.webp",
+                imagePath: "/assets/exercises/decks/female_fb_pro_pistol_squat.webp",
                 eachLeg: true,
               },
               12: {
                 exerciseName: "Pistol Squat",
-                imagePath: "/assets/exercises/decks/male_lb_all_pistol_squat.webp",
+                imagePath: "/assets/exercises/decks/female_fb_pro_pistol_squat.webp",
                 eachLeg: true,
               },
             },
@@ -7974,22 +8012,22 @@ const DECK_EXERCISES: Record<
             cardMap: {
               2: {
                 exerciseName: "Decline Push-up",
-                imagePath: "/assets/exercises/decks/male_ub_adv_decline_push_up.webp",
+                imagePath: "/assets/exercises/decks/female_ub_adv_decline_push_up.webp",
                 eachLeg: false,
               },
               3: {
                 exerciseName: "Decline Push-up",
-                imagePath: "/assets/exercises/decks/male_ub_adv_decline_push_up.webp",
+                imagePath: "/assets/exercises/decks/female_ub_adv_decline_push_up.webp",
                 eachLeg: false,
               },
               4: {
                 exerciseName: "Decline Push-up",
-                imagePath: "/assets/exercises/decks/male_ub_adv_decline_push_up.webp",
+                imagePath: "/assets/exercises/decks/female_ub_adv_decline_push_up.webp",
                 eachLeg: false,
               },
               5: {
                 exerciseName: "Decline Push-up",
-                imagePath: "/assets/exercises/decks/male_ub_adv_decline_push_up.webp",
+                imagePath: "/assets/exercises/decks/female_ub_adv_decline_push_up.webp",
                 eachLeg: false,
               },
               6: {
@@ -8018,26 +8056,26 @@ const DECK_EXERCISES: Record<
               },
               10: {
                 exerciseName: "Handstand Push-up Negative",
-                imagePath: "/assets/exercises/decks/male_ub_pro_hspu_add_an_explanation_that_people_can.webp",
+                imagePath: "/assets/exercises/decks/female_ub_pro_handstand_push_up.webp",
                 eachLeg: false,
                 specialInstruction: "5 sec down against a wall",
               },
               11: {
                 exerciseName: "Handstand Push-up Negative",
-                imagePath: "/assets/exercises/decks/male_ub_pro_hspu_add_an_explanation_that_people_can.webp",
+                imagePath: "/assets/exercises/decks/female_ub_pro_handstand_push_up.webp",
                 eachLeg: false,
                 specialInstruction: "5 sec down against a wall",
               },
               12: {
                 exerciseName: "Handstand Push-up Negative",
-                imagePath: "/assets/exercises/decks/male_ub_pro_hspu_add_an_explanation_that_people_can.webp",
+                imagePath: "/assets/exercises/decks/female_ub_pro_handstand_push_up.webp",
                 eachLeg: false,
                 specialInstruction: "5 sec down against a wall",
               },
             },
             queen: {
               exerciseName: "Wall Handstand Hold",
-              imagePath: "/assets/exercises/decks/male_ub_adv_handstand_hold_stena.webp",
+              imagePath: "/assets/exercises/decks/female_ub_pro_wall_handstand_hold.webp",
               eachLeg: false,
               isIsometric: true,
               holdSeconds: 30,

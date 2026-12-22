@@ -3707,6 +3707,45 @@ const LOCAL_EXERCISE_INFO: Record<string, LocalExerciseInfo> = {
     muscleGroups: ["Upper Back", "Rear Shoulders"],
     difficulty: "Beginner",
   },
+  "seated knee tuck": {
+    exerciseName: "Seated Knee Tuck",
+    description:
+      "Sit on the floor and lean back on your hands, legs straight out and lifted a little. Pull your knees in to your chest, then push the legs back out without letting the feet touch the floor. Lean back further to make it harder.",
+    keyPoints: [
+      "Lean back on your hands, chest up",
+      "Feet stay off the floor",
+      "Knees to the chest, then legs long",
+      "Breathe out as the knees come in",
+    ],
+    muscleGroups: ["Abs", "Hip Flexors"],
+    difficulty: "Beginner",
+  },
+  "elevated hip thrust": {
+    exerciseName: "Elevated Hip Thrust",
+    description:
+      "Rest your upper back on the edge of a bench or sofa, knees bent, feet flat. Push through the heels and lift your hips until your body is straight from knees to shoulders. Squeeze the glutes at the top, then lower.",
+    keyPoints: [
+      "Upper back on a stable bench",
+      "Shins vertical at the top",
+      "Push through the heels",
+      "Squeeze the glutes, ribs down",
+    ],
+    muscleGroups: ["Glutes", "Hamstrings"],
+    difficulty: "Beginner",
+  },
+  "crossbody mountain climber": {
+    exerciseName: "Cross-body Mountain Climber",
+    description:
+      "Start in a high plank. Drive one knee across your body towards the opposite elbow, put the foot back and switch. Keep the hips low and the shoulders over the hands.",
+    keyPoints: [
+      "Shoulders over the hands",
+      "Knee towards the opposite elbow",
+      "Hips low, no bouncing",
+      "Steady rhythm",
+    ],
+    muscleGroups: ["Abs", "Obliques", "Shoulders"],
+    difficulty: "Beginner",
+  },
 };
 
 function normalizeKey(name: string): string {
