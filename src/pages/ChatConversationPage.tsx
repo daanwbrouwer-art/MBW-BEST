@@ -5,10 +5,16 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import {
+  isPendingMessage,
+  pendingMessage,
+  receiveMessage,
+} from "@/lib/chatPending";
+import {
   type ChatMessage,
   blockUser,
   getMessages,
   getThreadPeer,
+  getThreads,
   markThreadRead,
   reportUser,
   sendMessage,
@@ -55,6 +61,13 @@ export default function ChatConversationPage() {
     queryFn: () => getThreadPeer(threadId!),
     enabled: !!threadId,
   });
+  const { data: threadsData } = useQuery({
+    queryKey: ["chat-threads"],
+    queryFn: getThreads,
+  });
+  const isMuted =
+    !!threadsData?.ok &&
+    threadsData.threads.some((t) => t.threadId === threadId && t.muted);
   // getThreadPeer() never throws (a Supabase/RLS failure resolves as
   // `{ok:false}`), so `isError` alone would miss most real failures — same
   // reasoning as NearbyPage.tsx/ChatThreadsPage.tsx.
@@ -96,9 +109,7 @@ export default function ChatConversationPage() {
     queryClient.invalidateQueries({ queryKey: ["chat-threads"] });
 
     const unsubscribe = subscribeToThreadMessages(threadId, (message) => {
-      setMessages((prev) =>
-        prev.some((m) => m.id === message.id) ? prev : [...prev, message],
-      );
+      setMessages((prev) => receiveMessage(prev, message));
       markThreadRead(threadId);
     });
     return () => {
@@ -117,11 +128,16 @@ export default function ChatConversationPage() {
     if (!body || !threadId || isSending) return;
     setIsSending(true);
     setDraft("");
+    // On screen at once; the realtime copy replaces it (receiveMessage).
+    const mine = pendingMessage(threadId, myUserId ?? "", body);
+    setMessages((prev) => [...prev, mine]);
     try {
       const result = await sendMessage(threadId, body);
       if (!result.ok) {
         toast("Message not sent", { description: result.error });
-        setDraft(body);
+        setMessages((prev) => prev.filter((m) => m.id !== mine.id));
+        // Keep anything typed while it was sending.
+        setDraft((typed) => (typed ? `${body} ${typed}` : body));
         return;
       }
       // Realtime subscription appends it; refresh the thread list preview too.
@@ -133,7 +149,13 @@ export default function ChatConversationPage() {
 
   const handleMute = async (muted: boolean) => {
     if (!threadId) return;
-    await setThreadMuted(threadId, muted);
+    const result = await setThreadMuted(threadId, muted);
+    if (!result.ok) {
+      toast(muted ? "Couldn't mute" : "Couldn't unmute", {
+        description: result.error,
+      });
+      return;
+    }
     queryClient.invalidateQueries({ queryKey: ["chat-threads"] });
     toast(muted ? "Muted" : "Unmuted", {
       description: muted
@@ -208,16 +230,15 @@ export default function ChatConversationPage() {
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
             <DropdownMenuItem
-              onClick={() => handleMute(true)}
-              data-ocid="chat-conversation.mute"
+              onClick={() => handleMute(!isMuted)}
+              data-ocid={`chat-conversation.${isMuted ? "unmute" : "mute"}`}
             >
-              <VolumeX className="w-4 h-4 mr-2" /> Mute
-            </DropdownMenuItem>
-            <DropdownMenuItem
-              onClick={() => handleMute(false)}
-              data-ocid="chat-conversation.unmute"
-            >
-              <Volume2 className="w-4 h-4 mr-2" /> Unmute
+              {isMuted ? (
+                <Volume2 className="w-4 h-4 mr-2" />
+              ) : (
+                <VolumeX className="w-4 h-4 mr-2" />
+              )}
+              {isMuted ? "Unmute" : "Mute"}
             </DropdownMenuItem>
             <DropdownMenuItem
               onClick={handleReport}
@@ -282,7 +303,8 @@ export default function ChatConversationPage() {
           </p>
         ) : (
           messages.map((message) => {
-            const isMe = message.senderId === myUserId;
+            const isMe =
+              message.senderId === myUserId || isPendingMessage(message);
             return (
               <div
                 key={message.id}

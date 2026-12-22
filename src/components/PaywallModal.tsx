@@ -110,7 +110,7 @@ export function PaywallModal({
           <button
             type="button"
             onClick={onDismiss}
-            className="w-full text-center text-sm text-muted-foreground hover:text-foreground transition-smooth"
+            className="w-full h-11 text-center text-sm text-muted-foreground hover:text-foreground transition-smooth"
             data-ocid="paywall.dismiss_link"
           >
             Not now

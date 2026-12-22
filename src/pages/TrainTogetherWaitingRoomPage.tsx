@@ -1,3 +1,4 @@
+import { ConfirmIcon, useConfirmed } from "@/components/ConfirmIcon";
 import { Logo } from "@/components/Logo";
 import { PartyUnavailable } from "@/components/PartyUnavailable";
 import {
@@ -16,6 +17,7 @@ import { EXERCISE_CATALOG } from "@/data/exerciseCatalog";
 import { supabase } from "@/lib/supabaseClient";
 import {
   type TrainTogetherCustomDeck,
+  type TrainTogetherParticipant,
   type TrainTogetherPartySetup,
   getTrainTogetherSession,
   listSessionParticipants,
@@ -152,7 +154,7 @@ function WorkoutSetupSheet({
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-[70] flex items-end justify-center"
+      className="fixed inset-0 z-[70] backdrop-blur-[3px] flex items-end justify-center"
       style={{ background: "oklch(0.05 0.005 var(--neutral-hue) / 0.85)" }}
       data-ocid="train-together.setup_sheet"
     >
@@ -497,17 +499,35 @@ export default function TrainTogetherWaitingRoomPage() {
     };
   }, [sessionId, navigate]);
 
+  const [copied, confirmCopied] = useConfirmed();
   const readyMutation = useMutation({
     mutationFn: (isReady: boolean) => {
       if (!sessionId) throw new Error("Not ready yet.");
       return setParticipantReady(sessionId, isReady);
     },
-    onSuccess: () =>
+    // Show it at once; the refetch below corrects it if the server said no.
+    onMutate: async (isReady) => {
+      const queryKey = ["train-together-participants", sessionId];
+      await queryClient.cancelQueries({ queryKey });
+      queryClient.setQueryData<TrainTogetherParticipant[]>(queryKey, (list) =>
+        list?.map((p) => (p.userId === myId ? { ...p, isReady } : p)),
+      );
+      return !isReady;
+    },
+    onError: (err: Error, _isReady, before) => {
+      queryClient.setQueryData<TrainTogetherParticipant[]>(
+        ["train-together-participants", sessionId],
+        (list) =>
+          list?.map((p) =>
+            p.userId === myId ? { ...p, isReady: before ?? false } : p,
+          ),
+      );
+      toast("Couldn't update ready state", { description: err.message });
+    },
+    onSettled: () =>
       queryClient.invalidateQueries({
         queryKey: ["train-together-participants", sessionId],
       }),
-    onError: (err: Error) =>
-      toast("Couldn't update ready state", { description: err.message }),
   });
 
   const startMutation = useMutation({
@@ -636,7 +656,7 @@ export default function TrainTogetherWaitingRoomPage() {
               onClick={async () => {
                 try {
                   await navigator.clipboard.writeText(session.inviteCode);
-                  toast("Copied", { description: session.inviteCode });
+                  confirmCopied();
                 } catch {
                   toast("Couldn't copy");
                 }
@@ -647,9 +667,12 @@ export default function TrainTogetherWaitingRoomPage() {
                 color: "oklch(var(--pulse))",
               }}
               data-ocid="train-together.waiting_copy_code"
-              aria-label="Copy invite code"
+              aria-label={copied ? "Invite code copied" : "Copy invite code"}
             >
-              <Copy className="w-4 h-4" />
+              <ConfirmIcon
+                done={copied}
+                icon={<Copy className="w-4 h-4" />}
+              />
             </button>
             <button
               type="button"
@@ -716,7 +739,7 @@ export default function TrainTogetherWaitingRoomPage() {
                     : "oklch(0.6 0.02 var(--neutral-hue))",
                 }}
               >
-                {p.isReady ? <Check className="w-3.5 h-3.5" /> : null}
+                <ConfirmIcon done={p.isReady} />
                 {p.isReady ? "Ready" : "Not ready"}
               </span>
             </motion.div>
@@ -742,8 +765,10 @@ export default function TrainTogetherWaitingRoomPage() {
         <Button
           className="w-full h-14 font-display font-black text-base tracking-[0.1em] rounded-2xl uppercase"
           variant={me?.isReady ? "outline" : "default"}
-          onClick={() => readyMutation.mutate(!me?.isReady)}
-          disabled={readyMutation.isPending || !me}
+          onClick={() => {
+            if (!readyMutation.isPending) readyMutation.mutate(!me?.isReady);
+          }}
+          disabled={!me}
           data-ocid="train-together.waiting_ready_toggle"
         >
           {me?.isReady ? "I'm not ready" : "I'm ready"}
@@ -753,7 +778,9 @@ export default function TrainTogetherWaitingRoomPage() {
           <Button
             className="w-full h-12 rounded-2xl font-display font-bold text-sm tracking-[0.1em] uppercase"
             variant="outline"
-            disabled={!canStart || startMutation.isPending}
+            disabled={
+              !canStart || readyMutation.isPending || startMutation.isPending
+            }
             onClick={() => startMutation.mutate()}
             data-ocid="train-together.waiting_start"
           >

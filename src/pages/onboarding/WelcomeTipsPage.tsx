@@ -120,6 +120,11 @@ export default function WelcomeTipsPage() {
               transition={{ duration: 0.3 }}
               drag="x"
               dragConstraints={{ left: 0, right: 0 }}
+              // Nothing before the first tip or after the last: resist there.
+              dragElastic={{
+                left: isLast ? 0.12 : 0.5,
+                right: step === 0 ? 0.12 : 0.5,
+              }}
               onDragEnd={(_, info) => {
                 if (info.offset.x < -60) next();
                 else if (info.offset.x > 60) back();

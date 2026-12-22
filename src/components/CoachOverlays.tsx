@@ -8,7 +8,7 @@ function Sheet({
 }: { children: React.ReactNode; label: string }) {
   return (
     <div
-      className="fixed inset-0 z-[60] flex items-end justify-center"
+      className="fixed inset-0 z-[60] backdrop-blur-[3px] flex items-end justify-center"
       style={{ background: "oklch(0 0 0 / 0.78)" }}
       role="dialog"
       aria-modal="true"

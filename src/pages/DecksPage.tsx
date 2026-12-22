@@ -467,7 +467,7 @@ function UpgradeModal({
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-50 flex items-end justify-center px-4 pb-6"
+      className="fixed inset-0 z-50 backdrop-blur-[3px] flex items-end justify-center px-4 pb-6"
       style={{ background: "oklch(0 0 0 / 0.75)" }}
       onClick={onClose}
       data-ocid="decks.upgrade.dialog"

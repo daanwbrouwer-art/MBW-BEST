@@ -3817,7 +3817,7 @@ export function ExerciseInfoPanel({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22 }}
-            className="fixed inset-0 z-[60] md:hidden"
+            className="fixed inset-0 z-[60] backdrop-blur-[3px] md:hidden"
             style={{ background: "oklch(0 0 0 / 0.75)" }}
             onClick={onClose}
             aria-hidden="true"

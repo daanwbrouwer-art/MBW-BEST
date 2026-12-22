@@ -21,7 +21,7 @@ import {
   useNavigate,
   useRouterState,
 } from "@tanstack/react-router";
-import { MotionConfig } from "motion/react";
+import { AnimatePresence, MotionConfig } from "motion/react";
 import { Suspense, lazy, useEffect, useRef } from "react";
 import { installAndroidBack } from "@/lib/androidBack";
 import AchievementsPage from "./pages/AchievementsPage";
@@ -92,6 +92,9 @@ const TrainTogetherSessionPage = lazy(
   () => import("@/pages/TrainTogetherSessionPage"),
 );
 
+// Tabs opened since launch: their entrance animations play only the first time.
+const seenTabs = new Set<string>();
+
 function RootLayout() {
   const guestMode = useWorkoutStore((s) => s.guestMode);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
@@ -106,7 +109,8 @@ function RootLayout() {
       : 0;
   useEffect(() => {
     prevTabIndex.current = tabIndex;
-  }, [tabIndex]);
+    if (tabIndex >= 0) seenTabs.add(pathname);
+  }, [tabIndex, pathname]);
 
   // Once per launch while signed in: link RevenueCat to the account and sync
   // onboarding answers + custom decks (lib/accountSession.ts).
@@ -178,7 +182,9 @@ function RootLayout() {
                   : undefined
               }
             >
-              <Outlet />
+              <AnimatePresence initial={!seenTabs.has(pathname)}>
+                <Outlet key="outlet" />
+              </AnimatePresence>
             </div>
           </div>
         </MotionConfig>

@@ -157,7 +157,38 @@
   }
 }
 
+@layer components {
+  /* Small icon buttons keep their look but take taps on a 44px area. */
+  button:is(.w-6, .w-8, .w-9) {
+    position: relative;
+  }
+  button:is(.w-6, .w-8, .w-9)::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+  }
+  button.w-8::after {
+    inset: -6px;
+  }
+  button.w-6::after {
+    inset: -10px;
+  }
+}
+
 @layer utilities {
+  /* Headline wipes in from the left. The negative insets leave room for its glow. */
+  .reveal-wipe {
+    animation: reveal-wipe 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @keyframes reveal-wipe {
+    from {
+      clip-path: inset(-40px 100% -40px -40px);
+    }
+    to {
+      clip-path: inset(-40px);
+    }
+  }
+
   .transition-smooth {
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
@@ -285,7 +316,7 @@
     }
   }
   .tab-slide-in {
-    animation: tab-slide-in 0.32s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    animation: tab-slide-in 0.2s cubic-bezier(0.16, 1, 0.3, 1) backwards;
   }
 
   @keyframes userLocationPulse {

@@ -757,17 +757,17 @@ export default function WorkoutSummaryPage() {
           />
         </motion.div>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.25, duration: 0.5 }}
-          className="font-display font-black text-4xl text-foreground tracking-tight mb-1 text-center"
-          style={{ textShadow: "0 0 24px oklch(var(--primary) / 0.4)" }}
+        <h1
+          className="reveal-wipe font-display font-black text-4xl text-foreground tracking-tight mb-1 text-center"
+          style={{
+            textShadow: "0 0 24px oklch(var(--primary) / 0.4)",
+            animationDelay: "0.25s",
+          }}
         >
           WORKOUT
           <br />
           <span style={{ color: "oklch(var(--primary))" }}>COMPLETE</span>
-        </motion.h1>
+        </h1>
 
         <motion.p
           initial={{ opacity: 0, y: 8 }}

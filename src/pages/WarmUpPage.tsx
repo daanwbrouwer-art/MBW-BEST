@@ -187,11 +187,14 @@ export default function WarmUpPage() {
               data-ocid={`warm-up.card.${i}`}
             >
               <div className="relative bg-white aspect-[3/2]">
-                <img
-                  src={cardImage(m, gender)}
-                  alt=""
-                  className="w-full h-full object-contain"
-                />
+                <div className="absolute inset-0 grid grid-rows-[minmax(0,1fr)] place-items-center">
+                  <motion.img
+                    layoutId={`warm-up-${i}`}
+                    src={cardImage(m, gender)}
+                    alt=""
+                    className="max-w-full max-h-full"
+                  />
+                </div>
                 <span
                   className="absolute top-2 left-2 w-7 h-7 rounded-full flex items-center justify-center font-display font-black text-xs"
                   style={{
@@ -289,19 +292,26 @@ export function CardViewer({
   onGo: (i: number) => void;
 }) {
   const [textOpen, setTextOpen] = useState(false);
+  // The tapped card's picture grows into this one. After moving to another
+  // move there is no card to shrink back into, so it just fades.
+  const [grownFrom, setGrownFrom] = useState<number | null>(index);
+  const isFirst = index === 0;
+  const isLast = index === total - 1;
   const go = (i: number) => {
     setTextOpen(false);
+    setGrownFrom(null);
     onGo(i);
   };
 
   return (
     <motion.dialog
       open
+      layoutRoot
       aria-modal="true"
       aria-label={move.name}
-      initial={{ opacity: 0, y: 24 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
       transition={{ duration: 0.22 }}
       className="fixed inset-0 z-50 m-0 mx-auto p-0 border-0 w-full h-full max-h-none max-w-[430px] bg-background text-foreground flex flex-col"
       data-ocid="warm-up.viewer"
@@ -314,14 +324,14 @@ export function CardViewer({
           <IconBtn
             label="Previous move"
             onClick={() => go(index - 1)}
-            disabled={index === 0}
+            disabled={isFirst}
           >
             <ChevronLeft className="w-5 h-5" />
           </IconBtn>
           <IconBtn
             label="Next move"
             onClick={() => go(index + 1)}
-            disabled={index === total - 1}
+            disabled={isLast}
           >
             <ChevronRight className="w-5 h-5" />
           </IconBtn>
@@ -331,20 +341,31 @@ export function CardViewer({
         </div>
       </div>
 
-      <button
+      <motion.button
         type="button"
         onClick={() => setTextOpen(false)}
-        className="mx-4 min-h-0 rounded-2xl bg-white overflow-hidden transition-all duration-300 ease-out"
+        // Swipe between moves; past the first or last one it only stretches.
+        drag="x"
+        dragConstraints={{ left: 0, right: 0 }}
+        dragElastic={{ left: isLast ? 0.12 : 0.5, right: isFirst ? 0.12 : 0.5 }}
+        onDragEnd={(_, info) => {
+          if (info.offset.x < -60 && !isLast) go(index + 1);
+          else if (info.offset.x > 60 && !isFirst) go(index - 1);
+        }}
+        className="mx-4 min-h-0 rounded-2xl bg-white grid grid-rows-[minmax(0,1fr)] place-items-center touch-pan-y transition-[flex] duration-300 ease-out"
         style={{ flex: textOpen ? "2 1 0%" : "3 1 0%" }}
         aria-label="Show the picture bigger"
         data-ocid="warm-up.viewer.picture"
       >
-        <img
+        <motion.img
+          key={index}
+          layoutId={grownFrom === index ? `warm-up-${index}` : undefined}
           src={cardImage(move, gender)}
           alt={move.name}
-          className="w-full h-full object-contain"
+          draggable={false}
+          className="max-w-full max-h-full rounded-2xl"
         />
-      </button>
+      </motion.button>
 
       <button
         type="button"

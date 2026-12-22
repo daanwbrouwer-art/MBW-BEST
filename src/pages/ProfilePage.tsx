@@ -1,3 +1,4 @@
+import { ConfirmIcon, useConfirmed } from "@/components/ConfirmIcon";
 import { Logo } from "@/components/Logo";
 import { WeeklyGoalPicker } from "@/components/WeeklyGoalPicker";
 import {
@@ -60,6 +61,7 @@ import {
   setMarketingEmailsOptOut,
   setMessagingPreference,
 } from "@/lib/remoteBackend";
+import { useWorkoutStore } from "@/store/workout";
 import { CHALLENGE_TYPE_EMOJI } from "@/types/challenge";
 import type { EquipmentTier } from "@/types/equipment";
 import { getTier as getSubscriptionTier } from "@/types/subscription";
@@ -91,7 +93,7 @@ import {
   Users,
 } from "lucide-react";
 import { motion } from "motion/react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
 /** Anchor id the FAQ page's "reinstalled the app" answer scrolls to — a
@@ -184,25 +186,21 @@ const NOTIFICATION_ITEMS: {
 export default function ProfilePage() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  const guestMode = useWorkoutStore((s) => s.guestMode);
   const { loginStatus, clear } = useInternetIdentity();
   const isLoggedIn = loginStatus === "success";
 
   const { data: profile } = useProfile();
-  const [isTogglingDiscoverable, setIsTogglingDiscoverable] = useState(false);
   const { data: messagingPreference } = useQuery({
     queryKey: ["messaging-preference"],
     queryFn: getMessagingPreference,
     enabled: isLoggedIn,
   });
-  const [isSavingMessagingPreference, setIsSavingMessagingPreference] =
-    useState(false);
   const { data: marketingEmailsOptOut } = useQuery({
     queryKey: ["marketing-emails-opt-out"],
     queryFn: getMarketingEmailsOptOut,
     enabled: isLoggedIn,
   });
-  const [isSavingEmailPreference, setIsSavingEmailPreference] =
-    useState(false);
   const { data: history } = useWorkoutHistory();
   const { equipment, saveOnboarding, weightKg, age, heightCm } =
     useOnboarding();
@@ -242,11 +240,13 @@ export default function ProfilePage() {
   const referralRecord = email ? getReferralRecord(email) : null;
   const referralDiscountPct = computeDiscountPct(referralRecord);
 
+  const [referralCopied, confirmReferralCopied] = useConfirmed();
   const handleCopyReferralCode = async () => {
     if (!referralCode) return;
     const message = `Join me on MyBodyWeight and get 10% off your first payment! Use my code ${referralCode} when you sign up.`;
     try {
       await navigator.clipboard.writeText(message);
+      confirmReferralCopied();
       toast("Copied!", {
         description: "Your referral message is ready to share.",
         duration: 3000,
@@ -348,55 +348,58 @@ export default function ProfilePage() {
     }
   };
 
-  const handleToggleDiscoverable = async (next: boolean) => {
-    setIsTogglingDiscoverable(true);
-    try {
-      const result = await setDiscoverable(next);
-      if (!result.ok) {
-        toast("Couldn't update visibility", { description: result.error });
-        return;
-      }
-      queryClient.invalidateQueries({ queryKey: ["profile"] });
-    } finally {
-      setIsTogglingDiscoverable(false);
-    }
-  };
-
-  const handleSetMessagingPreference = async (
-    preference: MessagingPreference,
+  // Shows the new setting at once, then saves it; puts the old one back if
+  // the server refuses. One save at a time, so quick taps can't land out of order.
+  const isSavingSetting = useRef(false);
+  const saveNow = async (
+    queryKey: unknown[],
+    value: unknown,
+    save: () => Promise<{ ok: true } | { ok: false; error: string }>,
+    failed: string,
   ) => {
-    setIsSavingMessagingPreference(true);
+    if (isSavingSetting.current) return;
+    isSavingSetting.current = true;
     try {
-      const result = await setMessagingPreference(preference);
+      await queryClient.cancelQueries({ queryKey });
+      const before = queryClient.getQueryData(queryKey);
+      queryClient.setQueryData(queryKey, value);
+      const result = await save().catch((err: Error) => ({
+        ok: false as const,
+        error: err.message,
+      }));
       if (!result.ok) {
-        toast("Couldn't update messaging preference", {
-          description: result.error,
-        });
-        return;
+        queryClient.setQueryData(queryKey, before);
+        toast(failed, { description: result.error });
       }
-      queryClient.invalidateQueries({ queryKey: ["messaging-preference"] });
+      queryClient.invalidateQueries({ queryKey });
     } finally {
-      setIsSavingMessagingPreference(false);
+      isSavingSetting.current = false;
     }
   };
 
-  const handleToggleMarketingEmails = async (receiveEmails: boolean) => {
-    setIsSavingEmailPreference(true);
-    try {
-      const result = await setMarketingEmailsOptOut(!receiveEmails);
-      if (!result.ok) {
-        toast("Couldn't update email preference", {
-          description: result.error,
-        });
-        return;
-      }
-      queryClient.invalidateQueries({
-        queryKey: ["marketing-emails-opt-out"],
-      });
-    } finally {
-      setIsSavingEmailPreference(false);
-    }
-  };
+  const handleToggleDiscoverable = (discoverable: boolean) =>
+    saveNow(
+      ["profile", guestMode],
+      profile && { ...profile, discoverable },
+      () => setDiscoverable(discoverable),
+      "Couldn't update visibility",
+    );
+
+  const handleSetMessagingPreference = (preference: MessagingPreference) =>
+    saveNow(
+      ["messaging-preference"],
+      preference,
+      () => setMessagingPreference(preference),
+      "Couldn't update messaging preference",
+    );
+
+  const handleToggleMarketingEmails = (receiveEmails: boolean) =>
+    saveNow(
+      ["marketing-emails-opt-out"],
+      !receiveEmails,
+      () => setMarketingEmailsOptOut(!receiveEmails),
+      "Couldn't update email preference",
+    );
 
   // Same totals as Home (saved history + workouts logged on this phone).
   const {
@@ -875,7 +878,6 @@ export default function ProfilePage() {
                 <Switch
                   checked={profile?.discoverable ?? false}
                   aria-label="Visible to nearby athletes"
-                  disabled={isTogglingDiscoverable}
                   onCheckedChange={handleToggleDiscoverable}
                   data-ocid="profile.discoverable_toggle"
                 />
@@ -941,7 +943,6 @@ export default function ProfilePage() {
                       <button
                         key={option.value}
                         type="button"
-                        disabled={isSavingMessagingPreference}
                         onClick={() =>
                           handleSetMessagingPreference(option.value)
                         }
@@ -1022,7 +1023,6 @@ export default function ProfilePage() {
               <Switch
                 checked={!marketingEmailsOptOut}
                 aria-label="Email updates"
-                disabled={isSavingEmailPreference}
                 onCheckedChange={handleToggleMarketingEmails}
                 data-ocid="profile.marketing_emails_toggle"
               />
@@ -1343,7 +1343,12 @@ export default function ProfilePage() {
                 <span className="font-display font-black text-sm tracking-widest text-white">
                   {referralCode}
                 </span>
-                <Copy className="w-4 h-4 text-primary shrink-0" />
+                <span className="text-primary">
+                  <ConfirmIcon
+                    done={referralCopied}
+                    icon={<Copy className="w-4 h-4" />}
+                  />
+                </span>
               </button>
               <div className="flex items-center justify-between">
                 <span className="text-xs text-muted-foreground font-body">

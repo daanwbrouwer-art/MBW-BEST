@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { useSheetDrag } from "@/hooks/use-sheet-drag";
 import { X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef } from "react";
@@ -42,6 +43,7 @@ interface HowToPlayModalProps {
 
 export function HowToPlayModal({ open, onClose }: HowToPlayModalProps) {
   const sheetRef = useRef<HTMLDivElement>(null);
+  const { sheet, handle } = useSheetDrag(onClose);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
 
@@ -105,7 +107,7 @@ export function HowToPlayModal({ open, onClose }: HowToPlayModalProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22 }}
-            className="fixed inset-0 z-[55]"
+            className="fixed inset-0 z-[55] backdrop-blur-[3px]"
             style={{ background: "oklch(0 0 0 / 0.72)" }}
             onClick={onClose}
             aria-hidden="true"
@@ -114,6 +116,7 @@ export function HowToPlayModal({ open, onClose }: HowToPlayModalProps) {
           {/* Sheet */}
           <motion.div
             key="sheet"
+            {...sheet}
             initial={{ opacity: 0, y: 32 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 32 }}
@@ -132,7 +135,10 @@ export function HowToPlayModal({ open, onClose }: HowToPlayModalProps) {
             data-ocid="how-to-play.dialog"
           >
             {/* Handle bar */}
-            <div className="flex justify-center pt-3 pb-1 shrink-0">
+            <div
+              className="flex justify-center pt-3 pb-3 shrink-0"
+              {...handle}
+            >
               <div
                 className="w-9 h-1 rounded-full"
                 style={{
@@ -142,7 +148,7 @@ export function HowToPlayModal({ open, onClose }: HowToPlayModalProps) {
             </div>
 
             {/* Header */}
-            <div className="flex items-center justify-between px-6 pt-2 pb-4 shrink-0">
+            <div className="flex items-center justify-between px-6 pb-4 shrink-0">
               <div>
                 <p
                   className="text-xs font-display font-bold tracking-[0.22em] uppercase mb-0.5"

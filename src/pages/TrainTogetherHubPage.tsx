@@ -54,7 +54,7 @@ function HowItWorksSheet({ onClose }: { onClose: () => void }) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-[70] flex items-end justify-center"
+      className="fixed inset-0 z-[70] backdrop-blur-[3px] flex items-end justify-center"
       style={{ background: "oklch(0.05 0.005 var(--neutral-hue) / 0.85)" }}
       data-ocid="train-together.how_it_works_sheet"
     >
@@ -131,6 +131,13 @@ function HowItWorksSheet({ onClose }: { onClose: () => void }) {
             </p>
           </div>
         </div>
+        <Button
+          className="w-full h-14 mt-5 rounded-2xl font-display font-black text-base"
+          onClick={onClose}
+          data-ocid="train-together.how_it_works_got_it"
+        >
+          Got it
+        </Button>
       </motion.div>
     </motion.div>
   );
@@ -247,7 +254,7 @@ function PartySetupPanel({
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-[70] flex items-end justify-center"
+      className="fixed inset-0 z-[70] backdrop-blur-[3px] flex items-end justify-center"
       style={{ background: "oklch(0.05 0.005 var(--neutral-hue) / 0.85)" }}
       data-ocid="train-together.party_panel"
     >
@@ -380,7 +387,7 @@ function PartySetupPanel({
                   type="button"
                   onClick={() => setPickerSlot(null)}
                   aria-label="Close"
-                  className="text-muted-foreground"
+                  className="w-9 h-9 -m-2 flex items-center justify-center text-muted-foreground"
                 >
                   <X className="w-4 h-4" />
                 </button>

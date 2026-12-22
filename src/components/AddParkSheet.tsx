@@ -1,3 +1,4 @@
+import { useSheetDrag } from "@/hooks/use-sheet-drag";
 import { openTermsOfUse } from "@/lib/legal";
 import {
   PARK_ICON,
@@ -172,6 +173,8 @@ export function AddParkSheet({
     }
   };
 
+  const { sheet, handle } = useSheetDrag(onClose);
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -183,6 +186,7 @@ export function AddParkSheet({
       onClick={onClose}
     >
       <motion.div
+        {...sheet}
         initial={{ opacity: 0, y: "100%" }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: "100%" }}
@@ -197,10 +201,12 @@ export function AddParkSheet({
         }}
         onClick={(event) => event.stopPropagation()}
       >
-        <div
-          className="w-10 h-1 rounded-full mx-auto mt-3 mb-2 shrink-0"
-          style={{ background: "oklch(0.4 0.01 var(--neutral-hue))" }}
-        />
+        <div className="pt-3 pb-3 shrink-0" {...handle}>
+          <div
+            className="w-10 h-1 rounded-full mx-auto"
+            style={{ background: "oklch(0.4 0.01 var(--neutral-hue))" }}
+          />
+        </div>
 
         <div className="px-5 pb-6 overflow-y-auto">
           <h2 className="font-display font-black text-lg text-white mt-2 mb-1">

@@ -3,6 +3,7 @@ import {
   CarouselContent,
   CarouselItem,
 } from "@/components/ui/carousel";
+import { useSheetDrag } from "@/hooks/use-sheet-drag";
 import {
   UNNAMED_PARK_LABEL,
   isUnnamedPark,
@@ -101,6 +102,8 @@ export function ParkDetailSheet({ parkId, onClose }: ParkDetailSheetProps) {
     };
   }, []);
 
+  const { sheet, handle } = useSheetDrag(onClose);
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -112,6 +115,7 @@ export function ParkDetailSheet({ parkId, onClose }: ParkDetailSheetProps) {
       onClick={onClose}
     >
       <motion.div
+        {...sheet}
         initial={{ opacity: 0, y: "100%" }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: "100%" }}
@@ -129,10 +133,12 @@ export function ParkDetailSheet({ parkId, onClose }: ParkDetailSheetProps) {
         aria-labelledby="park-detail-title"
       >
         <div className="px-5 pt-3 pb-8">
-          <div
-            className="w-10 h-1 rounded-full mx-auto mb-4"
-            style={{ background: "oklch(0.4 0.01 var(--neutral-hue))" }}
-          />
+          <div className="-mt-3 pt-3 pb-4" {...handle}>
+            <div
+              className="w-10 h-1 rounded-full mx-auto"
+              style={{ background: "oklch(0.4 0.01 var(--neutral-hue))" }}
+            />
+          </div>
 
           <div className="relative">
             {photos && photos.length > 0 ? (

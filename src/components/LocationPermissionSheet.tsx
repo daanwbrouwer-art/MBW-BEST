@@ -1,4 +1,5 @@
 import { useLocation } from "@/hooks/use-location";
+import { useSheetDrag } from "@/hooks/use-sheet-drag";
 import { motion } from "motion/react";
 
 interface LocationPermissionSheetProps {
@@ -32,6 +33,8 @@ export function LocationPermissionSheet({
     onClose(false);
   };
 
+  const { sheet, handle } = useSheetDrag(handleNotNow);
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -43,6 +46,7 @@ export function LocationPermissionSheet({
       onClick={handleNotNow}
     >
       <motion.div
+        {...sheet}
         initial={{ opacity: 0, y: "100%" }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: "100%" }}
@@ -57,10 +61,12 @@ export function LocationPermissionSheet({
         onClick={(event) => event.stopPropagation()}
       >
         <div className="px-6 pt-3 pb-8">
-          <div
-            className="w-10 h-1 rounded-full mx-auto mb-6"
-            style={{ background: "oklch(0.4 0.01 var(--neutral-hue))" }}
-          />
+          <div className="-mt-3 pt-3 pb-6" {...handle}>
+            <div
+              className="w-10 h-1 rounded-full mx-auto"
+              style={{ background: "oklch(0.4 0.01 var(--neutral-hue))" }}
+            />
+          </div>
 
           <div
             className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4"
