@@ -12,7 +12,7 @@ import { useWorkoutStore } from "@/store/workout";
 import { useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, Eye, EyeOff } from "lucide-react";
 import { motion } from "motion/react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 /** Minimum age to register — a conservative default covering GDPR Article 8's
  * "digital age of consent" range (13-16 depending on EU member state) and
@@ -50,6 +50,8 @@ export default function EmailSignUpPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
+  const [awaitingEmail, setAwaitingEmail] = useState(false);
+  const [resent, setResent] = useState("");
 
   const validate = () => {
     if (!username || username.length < 3 || username.length > 20) {
@@ -77,6 +79,62 @@ export default function EmailSignUpPage() {
       return "You must agree to the Terms of Use and Privacy Policy to continue";
     }
     return "";
+  };
+
+  const finishSignIn = async (user: unknown) => {
+    // Clears a previous account's leftovers, copies the guest's
+    // progress onto the new account, then links RevenueCat and syncs
+    // (so the copied onboarding answers are uploaded right away).
+    await completeSignIn(user as never, {
+      isNewAccount: true,
+      afterLocalSetup: migrateGuestProgress,
+    });
+    ensureReferralCode(email);
+    if (referralCode.trim()) redeemReferralCode(email, referralCode);
+    setGuestMode(false);
+    navigate({
+      to: hasCompletedOnboarding() ? "/home" : "/onboarding",
+      replace: true,
+    });
+  };
+
+  // Waiting for the confirmation link: try to sign in whenever the user comes
+  // back to the app, and every few seconds while it's open.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: runs per waiting period
+  useEffect(() => {
+    if (!awaitingEmail) return;
+    let busy = false;
+    let done = false;
+    const tryLogin = async () => {
+      if (busy || done || document.visibilityState !== "visible") return;
+      busy = true;
+      try {
+        const r = await (actor as any).loginUser(email, password);
+        if ("ok" in r && !done) {
+          done = true;
+          await finishSignIn(r.ok);
+        }
+      } catch {
+        // offline: the next try will do
+      } finally {
+        busy = false;
+      }
+    };
+    const timer = setInterval(tryLogin, 4000);
+    document.addEventListener("visibilitychange", tryLogin);
+    return () => {
+      done = true;
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", tryLogin);
+    };
+  }, [awaitingEmail]);
+
+  const resendEmail = async () => {
+    const { error: resendError } = await supabase.auth.resend({
+      type: "signup",
+      email,
+    });
+    setResent(resendError ? resendError.message : "Sent again. Check your inbox and spam folder.");
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -107,20 +165,11 @@ export default function EmailSignUpPage() {
       if ("ok" in result) {
         const loginResult = await (actor as any).loginUser(email, password);
         if ("ok" in loginResult) {
-          // Clears a previous account's leftovers, copies the guest's
-          // progress onto the new account, then links RevenueCat and syncs
-          // (so the copied onboarding answers are uploaded right away).
-          await completeSignIn(loginResult.ok, {
-            isNewAccount: true,
-            afterLocalSetup: migrateGuestProgress,
-          });
-          ensureReferralCode(email);
-          if (referralCode.trim()) redeemReferralCode(email, referralCode);
-          setGuestMode(false);
-          navigate({
-            to: hasCompletedOnboarding() ? "/home" : "/onboarding",
-            replace: true,
-          });
+          await finishSignIn(loginResult.ok);
+        } else if (/not confirmed/i.test(loginResult.err ?? "")) {
+          // Email confirmation is on: wait here, signed in as soon as the
+          // link is tapped (see the effect below).
+          setAwaitingEmail(true);
         } else {
           // Account was created, but the immediate sign-in failed (e.g. the
           // project requires email confirmation, or a transient network
@@ -143,6 +192,47 @@ export default function EmailSignUpPage() {
       setIsLoading(false);
     }
   };
+
+  if (awaitingEmail) {
+    return (
+      <div
+        className="min-h-dvh flex flex-col justify-center max-w-[430px] mx-auto px-6 bg-background text-center"
+        data-ocid="email-signup.check_email"
+      >
+        <h1 className="font-display font-black text-3xl uppercase tracking-widest-custom leading-none text-white mb-4">
+          CHECK YOUR EMAIL
+        </h1>
+        <p className="font-body text-sm text-white/70 leading-relaxed mb-2">
+          We sent a link to <span className="text-white font-semibold">{email}</span>.
+          Tap it, then come back here: you'll be signed in automatically.
+        </p>
+        <p className="font-body text-sm text-white/50 leading-relaxed mb-8">
+          No email after a minute? Look in your spam or junk folder.
+        </p>
+        <Button
+          variant="outline"
+          className="h-12 rounded-2xl font-display font-bold uppercase tracking-widest mb-3"
+          onClick={resendEmail}
+          data-ocid="email-signup.resend_button"
+        >
+          Send the email again
+        </Button>
+        {resent && (
+          <output className="block font-body text-xs text-white/60 mb-3">
+            {resent}
+          </output>
+        )}
+        <button
+          type="button"
+          className="font-body text-sm text-white/50 underline min-h-[44px]"
+          onClick={() => navigate({ to: "/onboarding/auth" })}
+          data-ocid="email-signup.go_signin"
+        >
+          I already confirmed: sign in
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div

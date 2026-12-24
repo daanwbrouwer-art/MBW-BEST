@@ -8,6 +8,10 @@ import type {
 import type { Database } from "./database.types";
 import { localBackend } from "./localBackend";
 import { supabase } from "./supabaseClient";
+import { Capacitor } from "@capacitor/core";
+
+/** public/email-confirmed: must be in Supabase's Redirect URLs list. */
+const EMAIL_CONFIRMED_URL = "https://app.my-bodyweight.com/email-confirmed/";
 
 // ─── Supabase-backed data layer ────────────────────────────────────────────
 // Live: src/hooks/use-local-actor.ts wires useActor() to this module (not
@@ -145,7 +149,14 @@ export const remoteBackend: backendInterface = {
     const { error } = await supabase.auth.signUp({
       email,
       password,
-      options: { data: { username } },
+      options: {
+        data: { username },
+        // In the phone app the link must not sign the user in on the web:
+        // it lands on a page that sends them back to the app instead.
+        emailRedirectTo: Capacitor.isNativePlatform()
+          ? EMAIL_CONFIRMED_URL
+          : window.location.origin,
+      },
     });
     if (error)
       return { __kind__: "err", err: friendlyAuthErrorMessage(error.message) };
