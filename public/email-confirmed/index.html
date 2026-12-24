@@ -14,23 +14,28 @@
   a.btn { display: inline-block; padding: 14px 28px; border-radius: 12px; background: #C8F23A; color: #0b0d10;
           font-weight: 800; text-decoration: none; letter-spacing: .04em; }
   .err { color: #ff8a8a; }
+  a.alt { display: block; margin-top: 20px; color: #b8bec8; }
 </style>
 </head>
 <body>
 <main>
   <h1 id="title">Email confirmed</h1>
-  <p id="msg">Go back to the MyBodyWeight app. You'll be signed in there automatically.</p>
-  <a class="btn" id="open" href="intent://auth-callback#Intent;scheme=com.mybodyweight.app;package=com.mybodyweight.app;end">Open the app</a>
+  <p id="msg">You're all set. Continue to MyBodyWeight in your browser.</p>
+  <a class="btn" id="web" href="/onboarding/auth">Continue</a>
+  <!-- Once the app is on Google Play, make this the main button. Without the app installed it opens the browser version. -->
+  <a class="alt" id="open" href="intent://auth-callback#Intent;scheme=com.mybodyweight.app;package=com.mybodyweight.app;S.browser_fallback_url=https%3A%2F%2Fapp.my-bodyweight.com%2Fonboarding%2Fauth;end">Signed up in the Android app? Open it</a>
 </main>
 <script>
-  // The link carries sign-in tokens for the web; this page doesn't need them.
-  var h = new URLSearchParams(location.hash.slice(1));
+  // The link carries the new session: Continue hands it to the browser version.
+  var hash = location.hash;
+  var h = new URLSearchParams(hash.slice(1));
+  if (h.get("access_token")) document.getElementById("web").href = "/onboarding/verify-email-confirmation" + hash;
   var failed = h.get("error_description");
   history.replaceState(null, "", location.pathname);
   if (failed) {
     document.getElementById("title").textContent = "Link didn't work";
     document.getElementById("msg").className = "err";
-    document.getElementById("msg").textContent = failed + ". Open the app and sign in to get a new link.";
+    document.getElementById("msg").textContent = failed + ". If you confirmed before, just sign in.";
   }
   // Android intent links only work in Android browsers.
   if (!/Android/i.test(navigator.userAgent)) document.getElementById("open").style.display = "none";

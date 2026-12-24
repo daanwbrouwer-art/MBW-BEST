@@ -45,6 +45,9 @@ function writeRaw(data: RawAccounts): void {
   localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(data));
 }
 
+/** A code typed at sign-up, kept until the email is confirmed. */
+export const PENDING_REFERRAL_KEY = "mbw_pending_referral";
+
 export function getCurrentEmail(): string | null {
   try {
     const raw = localStorage.getItem("mbw_user");

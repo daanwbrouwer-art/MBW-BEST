@@ -13,6 +13,16 @@ import { Capacitor } from "@capacitor/core";
 /** public/email-confirmed: must be in Supabase's Redirect URLs list. */
 const EMAIL_CONFIRMED_URL = "https://app.my-bodyweight.com/email-confirmed/";
 
+/**
+ * Where the sign-up email link goes. Browser: signed in on the spot. Phone
+ * app: a page that offers the browser version or going back to the app.
+ */
+export function emailConfirmRedirect(): string {
+  return Capacitor.isNativePlatform()
+    ? EMAIL_CONFIRMED_URL
+    : `${window.location.origin}/onboarding/verify-email-confirmation`;
+}
+
 // ─── Supabase-backed data layer ────────────────────────────────────────────
 // Live: src/hooks/use-local-actor.ts wires useActor() to this module (not
 // localBackend) — registerUser/loginUser and everything else the UI calls
@@ -152,11 +162,7 @@ export const remoteBackend: backendInterface = {
       password,
       options: {
         data: { username },
-        // In the phone app the link must not sign the user in on the web:
-        // it lands on a page that sends them back to the app instead.
-        emailRedirectTo: Capacitor.isNativePlatform()
-          ? EMAIL_CONFIRMED_URL
-          : window.location.origin,
+        emailRedirectTo: emailConfirmRedirect(),
       },
     });
     if (error)

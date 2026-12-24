@@ -6,7 +6,12 @@ import {
 } from "@/lib/completeSignup";
 import { completeSignIn } from "@/lib/accountSession";
 import { openPrivacyPolicy, openTermsOfUse } from "@/lib/legal";
-import { ensureReferralCode, redeemReferralCode } from "@/lib/referral";
+import {
+  PENDING_REFERRAL_KEY,
+  ensureReferralCode,
+  redeemReferralCode,
+} from "@/lib/referral";
+import { emailConfirmRedirect } from "@/lib/remoteBackend";
 import { supabase } from "@/lib/supabaseClient";
 import { useWorkoutStore } from "@/store/workout";
 import { useNavigate } from "@tanstack/react-router";
@@ -91,6 +96,7 @@ export default function EmailSignUpPage() {
     });
     ensureReferralCode(email);
     if (referralCode.trim()) redeemReferralCode(email, referralCode);
+    localStorage.removeItem(PENDING_REFERRAL_KEY);
     setGuestMode(false);
     navigate({
       to: hasCompletedOnboarding() ? "/home" : "/onboarding",
@@ -133,6 +139,8 @@ export default function EmailSignUpPage() {
     const { error: resendError } = await supabase.auth.resend({
       type: "signup",
       email,
+      // Without this the resent link goes to the shop website.
+      options: { emailRedirectTo: emailConfirmRedirect() },
     });
     setResent(resendError ? resendError.message : "Sent again. Check your inbox and spam folder.");
   };
@@ -169,6 +177,9 @@ export default function EmailSignUpPage() {
         } else if (/not confirmed/i.test(loginResult.err ?? "")) {
           // Email confirmation is on: wait here, signed in as soon as the
           // link is tapped (see the effect below).
+          // The link may finish the sign-up in another tab: leave the code there.
+          if (referralCode.trim())
+            localStorage.setItem(PENDING_REFERRAL_KEY, referralCode.trim());
           setAwaitingEmail(true);
         } else {
           // Account was created, but the immediate sign-in failed (e.g. the
