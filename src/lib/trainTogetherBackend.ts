@@ -181,6 +181,79 @@ export async function respondToFriendRequest(
   if (error) throw new Error(error.message);
 }
 
+// ─── Friends: online status and profiles ─────────────────────────────────
+
+export interface FriendPresence {
+  userId: string;
+  username: string;
+  lastSeenAt: string | null;
+}
+
+/** Accepted friends with when they were last in the app (newest first). */
+export async function listFriendsPresence(): Promise<FriendPresence[]> {
+  const { data, error } = await supabase.rpc("get_friends_presence");
+  if (error) throw new Error(error.message);
+  return (data ?? []).map((r) => ({
+    userId: r.user_id,
+    username: r.username ?? "Athlete",
+    lastSeenAt: r.last_seen_at,
+  }));
+}
+
+export interface FriendProfile {
+  username: string;
+  memberSince: string | null;
+  lastSeenAt: string | null;
+  /** Weeks in a row the weekly goal was hit. */
+  currentStreak: number;
+  longestStreak: number;
+  achievementIds: string[];
+  workouts: number;
+  totalReps: number;
+  holdSeconds: number;
+  calories: number;
+  /** "YYYY-MM-DD" days trained in the last 5 weeks. */
+  trainingDays: string[];
+  recent: {
+    completedAt: string;
+    deckId: string;
+    totalReps: number;
+    holdSeconds: number;
+    durationSeconds: number;
+  }[];
+}
+
+/** A friend's progress (the server refuses anyone who isn't a friend). */
+export async function getFriendProfile(userId: string): Promise<FriendProfile> {
+  const { data, error } = await supabase.rpc("get_friend_profile", {
+    p_user_id: userId,
+  });
+  if (error) throw new Error(error.message);
+  const p = (data ?? {}) as Record<string, unknown>;
+  const num = (v: unknown) => Number(v ?? 0) || 0;
+  const recent = Array.isArray(p.recent) ? (p.recent as Record<string, unknown>[]) : [];
+  return {
+    username: String(p.username ?? "Athlete"),
+    memberSince: (p.member_since as string) ?? null,
+    lastSeenAt: (p.last_seen_at as string) ?? null,
+    currentStreak: num(p.current_streak),
+    longestStreak: num(p.longest_streak),
+    achievementIds: Array.isArray(p.achievements) ? (p.achievements as string[]) : [],
+    workouts: num(p.workouts),
+    totalReps: num(p.total_reps),
+    holdSeconds: num(p.hold_seconds),
+    calories: num(p.calories),
+    trainingDays: Array.isArray(p.training_days) ? (p.training_days as string[]) : [],
+    recent: recent.map((r) => ({
+      completedAt: String(r.completed_at),
+      deckId: String(r.deck_id ?? ""),
+      totalReps: num(r.total_reps),
+      holdSeconds: num(r.hold_seconds),
+      durationSeconds: num(r.duration_seconds),
+    })),
+  };
+}
+
 // ─── Party / session setup ─────────────────────────────────────────────
 
 /**

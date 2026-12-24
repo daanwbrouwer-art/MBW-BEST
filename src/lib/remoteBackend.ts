@@ -80,6 +80,7 @@ function dbRowToWorkoutHistoryEntry(
     isValid: row.is_valid,
     avgTimePerCard: row.avg_time_per_card,
     repsByExercise,
+    holdSeconds: Number(row.hold_seconds ?? 0),
   };
 }
 
@@ -249,6 +250,7 @@ export const remoteBackend: backendInterface = {
       reps_by_exercise: entry.repsByExercise.map(
         ([name, reps]): [string, number] => [name, Number(reps)],
       ),
+      hold_seconds: Math.round(entry.holdSeconds ?? 0),
     };
     const { error } = await supabase
       .from("workout_history")

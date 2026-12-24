@@ -199,6 +199,8 @@ export interface WorkoutHistoryEntry {
   avgTimePerCard: number;
   /** Reps by exercise name for this single session — see buildBreakdown()'s exerciseRows in WorkoutSummaryPage.tsx. */
   repsByExercise: Array<[string, bigint]>;
+  /** Seconds held on timed cards in this session (0 on rows saved before it existed). */
+  holdSeconds?: number;
 }
 export interface UserProfile {
   principal: Principal;

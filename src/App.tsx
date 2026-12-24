@@ -8,6 +8,7 @@ import { useOnboarding } from "@/hooks/use-onboarding";
 import { resumeSignedInSession, watchOtherTabs } from "@/lib/accountSession";
 import { recordAppOpen } from "@/lib/achievementSessionLog";
 import { GOOGLE_CALLBACK_PATH, installAuthLinks } from "@/lib/googleSignIn";
+import { usePresenceHeartbeat } from "@/lib/presence";
 import { updateActivityPing } from "@/lib/remoteBackend";
 import { useWorkoutStore } from "@/store/workout";
 import { queryClient } from "@/lib/queryClient";
@@ -111,6 +112,9 @@ function RootLayout() {
     prevTabIndex.current = tabIndex;
     if (tabIndex >= 0) seenTabs.add(pathname);
   }, [tabIndex, pathname]);
+
+  // Friends see you online while the app is open (lib/presence.ts).
+  usePresenceHeartbeat(guestMode);
 
   // Once per launch while signed in: link RevenueCat to the account and sync
   // onboarding answers + custom decks (lib/accountSession.ts).

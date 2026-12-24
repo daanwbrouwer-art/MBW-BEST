@@ -375,6 +375,13 @@ function readClaimStore(isGuest: boolean): ClaimStore {
   }
 }
 
+/** Ids of the achievements actually unlocked (shown to friends). */
+export function readUnlockedAchievementIds(isGuest: boolean): string[] {
+  return Object.entries(readClaimStore(isGuest))
+    .filter(([, c]) => c.claimed)
+    .map(([id]) => id);
+}
+
 /** When each unlocked achievement was earned (ms timestamps), for recaps. */
 export function readAchievementUnlockTimes(isGuest: boolean): number[] {
   return Object.values(readClaimStore(isGuest))

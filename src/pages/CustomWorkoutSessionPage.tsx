@@ -14,6 +14,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { customExerciseImage } from "@/data/genderCatalog";
 import { useOnboarding } from "@/hooks/use-onboarding";
+import { useTier } from "@/hooks/use-tier";
 import { buildCustomWorkoutSteps } from "@/lib/customWorkoutBuilder";
 import { useCustomWorkoutStore } from "@/store/customWorkout";
 import { useNavigate, useParams } from "@tanstack/react-router";
@@ -27,6 +28,7 @@ export default function CustomWorkoutSessionPage() {
   const navigate = useNavigate();
   const { deckId } = useParams({ strict: false }) as { deckId?: string };
   const { gender, weightKg, age, heightCm } = useOnboarding();
+  const { isSubscriber } = useTier();
   const { getDeck } = useCustomWorkoutStore();
   const [startedAt] = useState(() => Date.now());
   const recorded = useRef(false);
@@ -103,6 +105,7 @@ export default function CustomWorkoutSessionPage() {
             age: age ?? undefined,
             heightCm: heightCm ?? undefined,
           },
+          isSubscriber,
         });
       }
       setIsDone(true);

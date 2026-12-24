@@ -271,6 +271,7 @@ export type Database = {
           joker_cards_drawn: number
           king_cards_drawn: number
           last_active_at: string | null
+          last_seen_at: string | null
           last_lat: number | null
           last_lng: number | null
           last_workout_date: string | null
@@ -303,6 +304,7 @@ export type Database = {
           joker_cards_drawn?: number
           king_cards_drawn?: number
           last_active_at?: string | null
+          last_seen_at?: string | null
           last_lat?: number | null
           last_lng?: number | null
           last_workout_date?: string | null
@@ -335,6 +337,7 @@ export type Database = {
           joker_cards_drawn?: number
           king_cards_drawn?: number
           last_active_at?: string | null
+          last_seen_at?: string | null
           last_lat?: number | null
           last_lng?: number | null
           last_workout_date?: string | null
@@ -557,6 +560,7 @@ export type Database = {
           duration_seconds: number
           id: string
           is_valid: boolean
+          hold_seconds: number
           joker_cards_drawn: number
           king_cards_drawn: number
           reps_by_exercise: Json
@@ -578,6 +582,7 @@ export type Database = {
           duration_seconds: number
           id?: string
           is_valid?: boolean
+          hold_seconds?: number
           joker_cards_drawn?: number
           king_cards_drawn?: number
           reps_by_exercise?: Json
@@ -599,6 +604,7 @@ export type Database = {
           duration_seconds?: number
           id?: string
           is_valid?: boolean
+          hold_seconds?: number
           joker_cards_drawn?: number
           king_cards_drawn?: number
           reps_by_exercise?: Json
@@ -1669,6 +1675,11 @@ export type Database = {
         Returns: string
       }
       username_available: { Args: { p_username: string }; Returns: boolean }
+      get_friends_presence: {
+        Args: never
+        Returns: { user_id: string; username: string | null; last_seen_at: string | null }[]
+      }
+      get_friend_profile: { Args: { p_user_id: string }; Returns: Json }
     }
     Enums: {
       [_ in never]: never

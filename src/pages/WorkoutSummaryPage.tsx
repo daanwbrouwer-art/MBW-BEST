@@ -1,4 +1,5 @@
 import type { WorkoutHistoryEntry } from "@/backend";
+import { syncPublicStats } from "@/lib/presence";
 import { AchievementUnlockAnimation } from "@/components/AchievementUnlockAnimation";
 import { Logo } from "@/components/Logo";
 import { PaywallModal } from "@/components/PaywallModal";
@@ -472,6 +473,9 @@ export default function WorkoutSummaryPage() {
           row.name,
           BigInt(row.reps),
         ]),
+        holdSeconds: playedForSave
+          .filter(isHoldCard)
+          .reduce((sum, sc) => sum + (sc.card.holdSeconds ?? 0), 0),
       };
       // Marked saved only once the server confirms. On failure the summary
       // can try again (on the next render or reload); the server ignores a
@@ -608,6 +612,7 @@ export default function WorkoutSummaryPage() {
         ctx,
         isSubscriber,
       );
+      syncPublicStats();
 
       if (newlyUnlocked.length > 0) {
         setEarnedThisSession(newlyUnlocked);

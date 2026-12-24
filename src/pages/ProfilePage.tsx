@@ -87,11 +87,16 @@ import {
   RotateCcw,
   Scale,
   Sparkles,
+  Timer,
   Trash2,
   Trophy,
   User,
   Users,
 } from "lucide-react";
+import { formatHeld } from "@/lib/utils";
+import { SessionCalendar } from "@/components/SessionCalendar";
+import { buildPastSessions } from "@/lib/pastSessions";
+import { readSessions } from "@/lib/achievementSessionLog";
 import { motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
@@ -202,6 +207,11 @@ export default function ProfilePage() {
     enabled: isLoggedIn,
   });
   const { data: history } = useWorkoutHistory();
+  const pastSessions = buildPastSessions(
+    history,
+    readSessions(guestMode && localStorage.getItem("mbw_user") === null),
+    guestMode && localStorage.getItem("mbw_user") === null,
+  );
   const { equipment, saveOnboarding, weightKg, age, heightCm } =
     useOnboarding();
   const currentWeightKg = weightKg ?? DEFAULT_WEIGHT_KG;
@@ -406,6 +416,7 @@ export default function ProfilePage() {
     workouts: totalWorkouts,
     calories: totalCalories,
     reps: totalReps,
+    holdSeconds: totalHoldSeconds,
   } = useTrainingTotals();
 
   return (
@@ -497,7 +508,7 @@ export default function ProfilePage() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.12, duration: 0.45 }}
-          className="grid grid-cols-3 gap-3 mb-6"
+          className="grid grid-cols-2 gap-3 mb-6"
         >
           {[
             {
@@ -514,6 +525,11 @@ export default function ProfilePage() {
               icon: <Clock className="w-4 h-4" />,
               label: "Total Reps",
               value: totalReps.toString(),
+            },
+            {
+              icon: <Timer className="w-4 h-4" />,
+              label: "Time Held",
+              value: formatHeld(totalHoldSeconds),
             },
           ].map((stat, i) => (
             <div
@@ -539,7 +555,7 @@ export default function ProfilePage() {
           <button
             type="button"
             onClick={() => navigate({ to: "/recap" })}
-            className="col-span-3 rounded-2xl px-4 py-3 flex items-center justify-between text-sm font-display font-bold text-foreground transition-smooth active:scale-[0.99]"
+            className="col-span-2 rounded-2xl px-4 py-3 flex items-center justify-between text-sm font-display font-bold text-foreground transition-smooth active:scale-[0.99]"
             style={{
               background: "oklch(var(--primary) / 0.1)",
               border: "1px solid oklch(var(--primary) / 0.3)",
@@ -1383,64 +1399,8 @@ export default function ProfilePage() {
           <p className="font-display font-bold text-xs uppercase tracking-widest mb-3 text-muted-foreground">
             Past Sessions
           </p>
-          {history && history.length > 0 ? (
-            <div
-              className="rounded-2xl overflow-hidden"
-              style={{
-                background: "oklch(0.16 0.01 var(--neutral-hue))",
-                border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.5)",
-              }}
-            >
-              {[...history]
-                .sort((a, b) => Number(b.completedAt) - Number(a.completedAt))
-                .slice(0, 10)
-                .map((entry, i) => {
-                  const date = new Date(Number(entry.completedAt));
-                  const dateStr = date.toLocaleDateString("en-US", {
-                    month: "short",
-                    day: "numeric",
-                  });
-                  return (
-                    <div
-                      key={entry.id}
-                      className="flex items-center justify-between px-5 py-3.5"
-                      style={{
-                        borderBottom:
-                          i < Math.min(history.length, 10) - 1
-                            ? "1px solid oklch(0.22 0.01 var(--neutral-hue) / 0.5)"
-                            : "none",
-                      }}
-                      data-ocid={`profile.history.item.${i + 1}`}
-                    >
-                      <div className="flex flex-col gap-0.5 min-w-0">
-                        <p className="font-display font-bold text-sm text-foreground">
-                          {dateStr}
-                        </p>
-                        <p className="text-xs text-muted-foreground font-body">
-                          {Number(entry.cardsCompleted)} cards ·{" "}
-                          {Number(entry.caloriesBurned)} kcal
-                        </p>
-                      </div>
-                      <div className="flex items-center gap-2 shrink-0">
-                        <span
-                          className="font-display font-black text-base"
-                          style={{ color: "oklch(var(--primary))" }}
-                        >
-                          {Number(entry.totalReps)}
-                        </span>
-                        <span
-                          className="text-xs font-body uppercase tracking-wide"
-                          style={{
-                            color: "oklch(0.5 0.008 var(--neutral-hue))",
-                          }}
-                        >
-                          reps
-                        </span>
-                      </div>
-                    </div>
-                  );
-                })}
-            </div>
+          {pastSessions.length > 0 ? (
+            <SessionCalendar sessions={pastSessions} />
           ) : (
             <div
               className="rounded-2xl px-5 py-8 text-center"

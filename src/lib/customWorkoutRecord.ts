@@ -6,6 +6,12 @@ import { getMovementCategory } from "@/hooks/use-workout";
 import { buildSessionRecord, recordSession } from "@/lib/achievementSessionLog";
 import { estimateCardCalories } from "@/lib/calories";
 import type { CustomWorkoutStep } from "@/lib/customWorkoutBuilder";
+import {
+  buildAchievementContext,
+  processSessionAchievements,
+  queuePendingUnlockAnimations,
+} from "@/lib/achievementEngine";
+import { syncPublicStats } from "@/lib/presence";
 import { recordCompletedWorkout } from "@/lib/streak";
 import { useWorkoutStore } from "@/store/workout";
 
@@ -15,9 +21,15 @@ export function recordCustomWorkout(params: {
   startedAt: number;
   gender: "male" | "female";
   body: { weightKg?: number; age?: number; heightCm?: number };
-}): void {
+  /** Deck category in the log; Train Together passes PARTY_DECK_CATEGORY. */
+  deckCategory?: string;
+  /** Achievements unlock for subscribers only (same as solo workouts). */
+  isSubscriber?: boolean;
+  id?: string;
+}): { calories: number; durationSeconds: number } | null {
   const { deckName, steps, startedAt, gender, body } = params;
-  if (steps.length === 0) return;
+  const deckCategory = params.deckCategory ?? CUSTOM_DECK_CATEGORY;
+  if (steps.length === 0) return null;
   // Same rule as the workout summary page.
   const isGuest =
     useWorkoutStore.getState().guestMode &&
@@ -40,7 +52,8 @@ export function recordCustomWorkout(params: {
     }
   }
 
-  recordCompletedWorkout(isGuest, {
+  const durationSeconds = Math.max(0, Math.round((now - startedAt) / 1000));
+  const streak = recordCompletedWorkout(isGuest, {
     cardsDrawn: steps.length,
     deckUsed: deckName,
     exercises: [...repsByExercise].map(([name, reps]) => ({ name, reps })),
@@ -48,12 +61,12 @@ export function recordCustomWorkout(params: {
   recordSession(
     isGuest,
     buildSessionRecord({
-      id: `custom-${now}`,
+      id: params.id ?? `custom-${now}`,
       completedAt: now,
-      durationSeconds: Math.max(0, Math.round((now - startedAt) / 1000)),
+      durationSeconds,
       totalCardsInSession: steps.length,
-      deckCategory: CUSTOM_DECK_CATEGORY,
-      deckDifficulty: CUSTOM_DECK_CATEGORY,
+      deckCategory,
+      deckDifficulty: deckCategory,
       deckGender: gender,
       playedCards: steps.map((s) => ({
         rank: s.modifier ?? "Custom",
@@ -71,4 +84,13 @@ export function recordCustomWorkout(params: {
       caloriesBurned: Math.round(calories),
     }),
   );
+
+  // Same achievement check as the solo summary; Home plays the animations.
+  const { newlyUnlocked } = processSessionAchievements(
+    buildAchievementContext(isGuest, streak.data),
+    params.isSubscriber ?? false,
+  );
+  queuePendingUnlockAnimations(isGuest, newlyUnlocked);
+  syncPublicStats();
+  return { calories: Math.round(calories), durationSeconds };
 }

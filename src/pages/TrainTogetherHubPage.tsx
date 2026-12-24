@@ -1,3 +1,4 @@
+import { FriendsPanel } from "@/components/FriendsPanel";
 import { Logo } from "@/components/Logo";
 import { PaywallModal } from "@/components/PaywallModal";
 import { Button } from "@/components/ui/button";
@@ -802,6 +803,8 @@ export default function TrainTogetherHubPage() {
           </div>
 
           {invitesQuery.data && <PendingInvites invites={invitesQuery.data} />}
+
+          <FriendsPanel />
 
           <div>
             <p className="text-xs font-display font-bold uppercase tracking-widest text-muted-foreground mb-2">

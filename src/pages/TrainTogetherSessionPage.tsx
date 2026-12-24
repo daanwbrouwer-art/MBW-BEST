@@ -1,3 +1,4 @@
+import { FriendProfileSheet } from "@/components/FriendsPanel";
 import { PartyUnavailable } from "@/components/PartyUnavailable";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/Logo";
@@ -33,6 +34,9 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { useSpokenCount } from "@/lib/voiceCount";
+import { useTier } from "@/hooks/use-tier";
+import { noteCardOwner, recordPartyWorkout } from "@/lib/partyWorkoutRecord";
+import { supabase } from "@/lib/supabaseClient";
 
 function formatDuration(totalSeconds: number): string {
   const s = Math.round(totalSeconds);
@@ -154,6 +158,7 @@ function SessionSummary({
   total: number;
 }) {
   const navigate = useNavigate();
+  const [viewing, setViewing] = useState<TrainTogetherParticipant | null>(null);
   const totalSeconds = participants.reduce((sum, p) => sum + p.totalSeconds, 0);
   const ranked = [...participants].sort(
     (a, b) => b.cardsCompleted - a.cardsCompleted,
@@ -182,8 +187,11 @@ function SessionSummary({
 
       <div className="w-full flex flex-col gap-2.5 mb-10">
         {ranked.map((p, i) => (
-          <div
+          <button
+            type="button"
             key={p.userId}
+            onClick={() => setViewing(p)}
+            aria-label={`See ${p.username}'s progress`}
             className="flex items-center gap-3 rounded-2xl px-4 py-3.5 bg-card border border-border/50 text-left"
             data-ocid="train-together.summary_row"
           >
@@ -209,7 +217,7 @@ function SessionSummary({
                 </p>
               )}
             </div>
-          </div>
+          </button>
         ))}
       </div>
 
@@ -221,6 +229,15 @@ function SessionSummary({
       >
         Back to Train Together
       </Button>
+
+      <AnimatePresence>
+        {viewing && (
+          <FriendProfileSheet
+            friend={{ userId: viewing.userId, username: viewing.username, lastSeenAt: null }}
+            onClose={() => setViewing(null)}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }
@@ -236,7 +253,15 @@ function SessionRunner({
 }) {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const { gender } = useOnboarding();
+  const { gender, weightKg, age, heightCm } = useOnboarding();
+  const { isSubscriber } = useTier();
+  const [startedAt] = useState(() => Date.now());
+  const myIdQuery = useQuery({
+    queryKey: ["train-together-my-id"],
+    queryFn: async () => (await supabase.auth.getUser()).data.user?.id ?? null,
+    staleTime: Number.POSITIVE_INFINITY,
+  });
+  const myId = myIdQuery.data;
 
   const [holdCountdown, setHoldCountdown] = useState(0);
   const [holdComplete, setHoldComplete] = useState(false);
@@ -269,6 +294,36 @@ function SessionRunner({
     });
     return unsub;
   }, [sessionId]);
+
+  // Remember which cards were yours, so the finished party counts the
+  // right ones on your account.
+  const ownerId = owner?.userId;
+  useEffect(() => {
+    if (myId && ownerId) noteCardOwner(sessionId, index, ownerId === myId);
+  }, [sessionId, index, ownerId, myId]);
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: once, when the party ends
+  useEffect(() => {
+    if (session.status !== "completed") return;
+    const recorded = recordPartyWorkout({
+      sessionId,
+      steps,
+      startedAt,
+      gender,
+      body: {
+        weightKg: weightKg ?? undefined,
+        age: age ?? undefined,
+        heightCm: heightCm ?? undefined,
+      },
+      isSubscriber,
+    });
+    if (recorded) {
+      queryClient.invalidateQueries({ queryKey: ["workoutHistory"] });
+      toast("Saved to your progress", {
+        description: "Your cards count for your streak and achievements.",
+      });
+    }
+  }, [session.status]);
 
   useSpokenCount(holdCountdown, !!current?.isIsometric, holdComplete);
 
