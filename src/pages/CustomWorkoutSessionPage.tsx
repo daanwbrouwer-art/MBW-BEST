@@ -21,6 +21,7 @@ import { ChevronLeft, ChevronRight, Trophy, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { recordCustomWorkout } from "@/lib/customWorkoutRecord";
+import { useSpokenCount } from "@/lib/voiceCount";
 
 export default function CustomWorkoutSessionPage() {
   const navigate = useNavigate();
@@ -55,6 +56,8 @@ export default function CustomWorkoutSessionPage() {
       navigate({ to: "/custom-workout" });
     }
   }, [total, isDone, navigate]);
+
+  useSpokenCount(holdCountdown, !!current?.isIsometric, holdComplete);
 
   // Live countdown for isometric exercises (and isometric modifier cards,
   // which inherit isIsometric from the exercise they modify) — same

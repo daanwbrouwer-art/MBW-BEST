@@ -229,7 +229,14 @@ export const useWorkoutStore = create<WorkoutState & WorkoutActions>()(
         let resolvedEachSide = nextRaw.eachSide;
         let resolvedImagePath = nextRaw.imagePath;
         if ((nextRaw.isAce || nextRaw.isKing) && currentCard) {
-          const prevHold = currentCard.card.holdSeconds;
+          // The freestanding handstand Queen counts up with no target, so
+          // there is nothing to double: give its Ace/King a fixed hold
+          // (else it fell through to "0 reps").
+          const countUp =
+            !currentCard.card.holdSeconds &&
+            /freestanding handstand/i.test(currentCard.card.exercise);
+          const prevHold =
+            currentCard.card.holdSeconds ?? (countUp ? 10 : undefined);
           if (nextRaw.isAce) {
             // Beginner: an Ace never asks for more than 15 reps.
             resolvedReps =

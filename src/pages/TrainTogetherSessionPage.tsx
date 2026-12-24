@@ -32,6 +32,7 @@ import { ChevronRight, Trophy, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
+import { useSpokenCount } from "@/lib/voiceCount";
 
 function formatDuration(totalSeconds: number): string {
   const s = Math.round(totalSeconds);
@@ -268,6 +269,8 @@ function SessionRunner({
     });
     return unsub;
   }, [sessionId]);
+
+  useSpokenCount(holdCountdown, !!current?.isIsometric, holdComplete);
 
   // Same tick-every-second / vibrate-on-complete pattern used everywhere
   // else in the app for isometric hold exercises. Keyed off the shared

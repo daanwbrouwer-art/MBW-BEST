@@ -61,6 +61,21 @@ describe("Ace / King modifiers", () => {
     expect(king.card.holdSeconds).toBe(5);
   });
 
+  it("Ace after the count-up handstand Queen is a timed hold, not 0 reps", () => {
+    const ace = dealTo(
+      [
+        card("q", {
+          rank: "Queen",
+          exerciseName: "Freestanding Handstand Attempt",
+          reps: 0,
+        }),
+        card("ace", { rank: "Ace", isAce: true }),
+      ],
+      2,
+    );
+    expect(ace.card.holdSeconds).toBe(20);
+  });
+
   it("Ace after a rep exercise still doubles reps and has no timer", () => {
     const ace = dealTo(
       [card("push", { reps: 7 }), card("ace", { rank: "Ace", isAce: true })],

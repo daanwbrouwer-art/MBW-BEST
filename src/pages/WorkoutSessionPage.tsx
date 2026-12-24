@@ -28,6 +28,7 @@ import { useTimer } from "@/hooks/use-timer";
 import { useWorkout } from "@/hooks/use-workout";
 import type { WorkoutGender } from "@/hooks/use-workout";
 import { cn } from "@/lib/utils";
+import { useSpokenCount, useVoiceToggle } from "@/lib/voiceCount";
 import { useWorkoutStore } from "@/store/workout";
 import { useNavigate } from "@tanstack/react-router";
 import {
@@ -39,6 +40,8 @@ import {
   Info,
   Pause,
   Play,
+  Volume2,
+  VolumeX,
   X,
 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
@@ -518,6 +521,24 @@ export default function WorkoutSessionPage() {
     currentCard?.card.rank === "Queen" &&
     exerciseName.toLowerCase().includes("freestanding handstand");
 
+  const [voiceOn, toggleVoice] = useVoiceToggle();
+  const timerRunning = holdStarted && !isPaused && !jokerActive;
+  useSpokenCount(holdCountdown, voiceOn && timerRunning && hasHoldTimer, voiceOn && holdComplete);
+  useSpokenCount(holdUpCount, voiceOn && timerRunning && isFreestandingHandstand, false);
+  const voiceButton = (
+    <button
+      type="button"
+      onClick={toggleVoice}
+      aria-label={voiceOn ? "Stop counting out loud" : "Count seconds out loud"}
+      aria-pressed={voiceOn}
+      className="inline-flex items-center gap-1 text-xs font-body text-white/60 uppercase tracking-widest mt-1 min-h-[24px]"
+      data-ocid="workout-session.voice_toggle"
+    >
+      {voiceOn ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
+      SECONDS
+    </button>
+  );
+
   // Equipment tip as a top banner (in-app notification) once per exercise
   // per workout, when the user's equipment fits it. Replaces the chips that
   // used to sit under the card and push the screen into scrolling.
@@ -776,9 +797,7 @@ export default function WorkoutSessionPage() {
                   <div className="font-display font-black text-5xl text-primary leading-none text-shadow-glow tabular-nums">
                     {holdUpCount}
                   </div>
-                  <div className="text-xs font-body text-white/60 uppercase tracking-widest mt-1">
-                    SECONDS
-                  </div>
+                  {voiceButton}
                 </div>
               ) : hasHoldTimer ? (
                 <div
@@ -794,9 +813,7 @@ export default function WorkoutSessionPage() {
                       <div className="font-display font-black text-5xl text-primary leading-none text-shadow-glow tabular-nums">
                         {holdCountdown}
                       </div>
-                      <div className="text-xs font-body text-white/60 uppercase tracking-widest mt-1">
-                        SECONDS
-                      </div>
+                      {voiceButton}
                     </>
                   )}
                 </div>
