@@ -1680,6 +1680,10 @@ export type Database = {
         Returns: { user_id: string; username: string | null; last_seen_at: string | null }[]
       }
       get_friend_profile: { Args: { p_user_id: string }; Returns: Json }
+      report_my_progress: {
+        Args: { p_current_streak?: number; p_longest_streak?: number; p_achievements?: string[] }
+        Returns: undefined
+      }
     }
     Enums: {
       [_ in never]: never

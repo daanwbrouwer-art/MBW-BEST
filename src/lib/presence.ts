@@ -4,7 +4,6 @@
 import { readUnlockedAchievementIds } from "@/lib/achievementEngine";
 import { readStreak } from "@/lib/streak";
 import { isSupabaseConfigured, supabase } from "@/lib/supabaseClient";
-import type { Database } from "@/lib/database.types";
 import { useEffect } from "react";
 
 /** Seen within this long counts as online (the app pings every minute). */
@@ -31,36 +30,38 @@ function isAccount(): boolean {
   return isSupabaseConfigured && localStorage.getItem("mbw_user") !== null;
 }
 
-async function updateOwnProfile(
-  update: Database["public"]["Tables"]["profiles"]["Update"],
-): Promise<void> {
+/** Marks you online now; the server also saves any progress passed along. */
+async function reportProgress(progress?: {
+  p_current_streak: number;
+  p_longest_streak: number;
+  p_achievements: string[];
+}): Promise<void> {
   const { data } = await supabase.auth.getSession();
-  const id = data.session?.user.id;
-  if (!id) return;
-  await supabase.from("profiles").update(update).eq("id", id);
+  if (!data.session) return;
+  const { error } = await supabase.rpc("report_my_progress", progress ?? {});
+  if (error) console.warn("report_my_progress failed:", error.message);
 }
 
 /** Copies streak + unlocked achievements onto your profile for friends. */
 export function syncPublicStats(): void {
   if (!isAccount()) return;
   const streak = readStreak(false);
-  updateOwnProfile({
-    current_streak: streak.current,
-    longest_streak: streak.longest,
-    unlocked_achievements: readUnlockedAchievementIds(false),
-    last_seen_at: new Date().toISOString(),
+  reportProgress({
+    p_current_streak: streak.current,
+    p_longest_streak: streak.longest,
+    p_achievements: readUnlockedAchievementIds(false),
   }).catch(() => {});
 }
 
-/** While the app is open and visible: marks you online once a minute. */
-/** signedInKey: changes on sign-in/out, so the heartbeat restarts. */
+/** While the app is open and visible: marks you online once a minute.
+ * signedInKey changes on sign-in/out, so the heartbeat restarts. */
 export function usePresenceHeartbeat(signedInKey: unknown): void {
   // biome-ignore lint/correctness/useExhaustiveDependencies: restarts on sign-in/out on purpose
   useEffect(() => {
     if (!isAccount()) return;
     const ping = () => {
       if (document.visibilityState !== "visible") return;
-      updateOwnProfile({ last_seen_at: new Date().toISOString() }).catch(() => {});
+      reportProgress().catch(() => {});
     };
     syncPublicStats();
     const timer = setInterval(ping, 60_000);
