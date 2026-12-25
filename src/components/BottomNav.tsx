@@ -111,9 +111,8 @@ export function BottomNav({ activeIndex }: BottomNavProps) {
       {/* Floating glass pill. The shadow is on the outside box because the
           notch mask would cut it off the glass itself. */}
       <div
-        className="pointer-events-auto relative flex w-full max-w-[398px] h-[60px] rounded-full"
+        className="pointer-events-auto relative w-full max-w-[398px] h-[60px] rounded-full"
         style={{
-          paddingInline: `${INSET}%`,
           boxShadow:
             "0 16px 40px -12px oklch(0 0 0 / calc(0.7 * var(--shade))), 0 2px 8px oklch(0 0 0 / calc(0.35 * var(--shade)))",
         }}
@@ -143,6 +142,11 @@ export function BottomNav({ activeIndex }: BottomNavProps) {
             transition: "box-shadow 0.3s",
           }}
         />
+        {/* Not padding on the pill: padding % would follow the window width. */}
+        <div
+          className="absolute inset-y-0 flex"
+          style={{ left: `${INSET}%`, right: `${INSET}%` }}
+        >
           {ITEMS.map((item, index) => {
             const isActive = index === activeIndex;
             return (
@@ -182,6 +186,7 @@ export function BottomNav({ activeIndex }: BottomNavProps) {
               </motion.button>
             );
           })}
+        </div>
       </div>
     </nav>
   );
