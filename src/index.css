@@ -1127,3 +1127,19 @@
 .light .dark img[src*="logo-white"] {
   filter: none !important;
 }
+
+/* Light moving slowly through the water of the bottom bar. */
+.nav-water-light {
+  background:
+    radial-gradient(18% 60% at 30% 20%, oklch(1 0 0 / 0.16), transparent 70%),
+    radial-gradient(24% 50% at 62% 85%, oklch(1 0 0 / 0.12), transparent 70%),
+    radial-gradient(12% 45% at 80% 30%, oklch(1 0 0 / 0.1), transparent 70%);
+  animation: nav-water 9s ease-in-out infinite alternate;
+}
+@keyframes nav-water {
+  from { transform: translateX(-12%) skewX(-8deg); }
+  to { transform: translateX(12%) skewX(8deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-water-light { animation: none; }
+}

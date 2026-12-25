@@ -78,6 +78,12 @@ const LIFT = 22;
 const INSET = 6;
 const STEP = (100 - 2 * INSET) / ITEMS.length;
 
+/** The bar looks like water: what is behind it bends a little. Only Chromium
+ *  (Chrome, Android app) can bend a backdrop; other browsers get soft glass. */
+const WATER_GLASS = navigator.userAgent.includes("Chrome/")
+  ? "blur(2px) url(#nav-water) saturate(1.5)"
+  : "blur(8px) saturate(1.5)";
+
 interface BottomNavProps {
   /** Index into NAV_TAB_PATHS of the current tab. */
   activeIndex: number;
@@ -117,20 +123,41 @@ export function BottomNav({ activeIndex }: BottomNavProps) {
             "0 16px 40px -12px oklch(0 0 0 / calc(0.7 * var(--shade))), 0 2px 8px oklch(0 0 0 / calc(0.35 * var(--shade)))",
         }}
       >
+        <svg aria-hidden="true" className="absolute h-0 w-0">
+          <filter id="nav-water" colorInterpolationFilters="sRGB">
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.012 0.045"
+              numOctaves={2}
+              seed={4}
+              result="waves"
+            />
+            <feDisplacementMap
+              in="SourceGraphic"
+              in2="waves"
+              scale={26}
+              xChannelSelector="R"
+              yChannelSelector="G"
+            />
+          </filter>
+        </svg>
         <motion.div
           aria-hidden
-          className="absolute inset-0 rounded-full"
+          className="absolute inset-0 overflow-hidden rounded-full"
           style={{
             background:
-              "linear-gradient(180deg, oklch(var(--s26) 0.014 var(--neutral-hue) / 0.72), oklch(var(--s13) 0.012 var(--neutral-hue) / 0.8))",
-            backdropFilter: "blur(20px) saturate(1.4)",
-            WebkitBackdropFilter: "blur(20px) saturate(1.4)",
-            border: "1px solid oklch(1 0 0 / 0.1)",
-            boxShadow: "inset 0 1px 0 oklch(1 0 0 / 0.22)",
+              "linear-gradient(180deg, oklch(var(--s26) 0.014 var(--neutral-hue) / 0.3), oklch(var(--s13) 0.012 var(--neutral-hue) / 0.42))",
+            backdropFilter: WATER_GLASS,
+            WebkitBackdropFilter: WATER_GLASS,
+            border: "1px solid oklch(1 0 0 / 0.18)",
+            boxShadow:
+              "inset 0 1.5px 1px oklch(1 0 0 / 0.4), inset 0 -8px 14px -8px oklch(1 0 0 / 0.3), inset 0 0 12px oklch(1 0 0 / 0.08)",
             maskImage: notch,
             WebkitMaskImage: notch,
           }}
-        />
+        >
+          <div className="nav-water-light absolute inset-y-0 -inset-x-1/2" />
+        </motion.div>
         {/* Raised circle, glowing in the active tab's suit colour */}
         <motion.span
           aria-hidden
@@ -157,7 +184,7 @@ export function BottomNav({ activeIndex }: BottomNavProps) {
                 onClick={() => navigate({ to: item.to })}
                 className={cn(
                   "relative flex-1 min-w-0 flex items-center justify-center rounded-full text-ink transition-opacity duration-300",
-                  isActive ? "" : "opacity-60 hover:opacity-90",
+                  isActive ? "" : "opacity-75 hover:opacity-100",
                 )}
                 aria-current={isActive ? "page" : undefined}
                 data-ocid={item.ocid}
