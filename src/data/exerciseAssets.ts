@@ -1657,12 +1657,12 @@ const FEMALE_EXERCISE_ILLUSTRATION_MAP: Array<[string[], string]> = [
   ],
   // BSS Deficit — before generic BSS / split squat / squat
   [
-    ["bss deficit", "deficit bss", "deficit split squat"],
+    ["bss deficit", "deficit bulgarian", "deficit split squat"],
     FEMALE_LOWER_BODY_ADVANCED_ASSETS.bssDeficit,
   ],
   // BSS Elevated — before generic BSS / split squat / squat
   [
-    ["bss elevated", "elevated bss", "elevated split squat"],
+    ["bss elevated", "elevated bulgarian", "elevated split squat"],
     FEMALE_LOWER_BODY_ADVANCED_ASSETS.bssElevated,
   ],
   // BSS Isometric Hold — before generic BSS / split squat / squat

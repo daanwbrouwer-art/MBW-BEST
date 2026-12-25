@@ -138,38 +138,62 @@ export interface CardCalorieInput {
   exerciseName?: string;
 }
 
-/** Estimated calories burned for a single card, given how it's actually performed. */
-export function estimateCardCalories({
-  movementCategory,
-  reps,
-  holdSeconds,
-  eachLeg,
-  eachSide,
-  weightKg,
-  age,
-  heightCm,
-  exerciseName,
-}: CardCalorieInput): number {
-  const resolvedWeight = weightKg ?? DEFAULT_WEIGHT_KG;
-  const resolvedAge = age ?? DEFAULT_AGE;
-  const resolvedHeight = heightCm ?? DEFAULT_HEIGHT_CM;
-  const bmi = calculateBMI(resolvedWeight, resolvedHeight);
-  const baseMet = MET_BY_CATEGORY[movementCategory] ?? 6;
-  const met = isExplosiveExercise(exerciseName)
+export type BodyMetrics = Pick<CardCalorieInput, "weightKg" | "age" | "heightCm">;
+
+/** kcal/min at a given effort for this person (defaults when not filled in). */
+function personalCaloriesPerMinute(met: number, body: BodyMetrics): number {
+  const weight = body.weightKg ?? DEFAULT_WEIGHT_KG;
+  const bmi = calculateBMI(weight, body.heightCm ?? DEFAULT_HEIGHT_CM);
+  return (
+    caloriesPerMinute(met, weight) *
+    ageFactor(body.age ?? DEFAULT_AGE) *
+    bmiFactor(bmi)
+  );
+}
+
+/** How long a card is actually worked on. */
+function cardWorkSeconds(card: CardCalorieInput): number {
+  if (card.holdSeconds && card.holdSeconds > 0) return card.holdSeconds;
+  return (card.reps ?? 10) * (card.eachLeg || card.eachSide ? 2 : 1) * SECONDS_PER_REP;
+}
+
+/** Estimated calories burned while working on a single card. */
+export function estimateCardCalories(card: CardCalorieInput): number {
+  const baseMet = MET_BY_CATEGORY[card.movementCategory] ?? 6;
+  const met = isExplosiveExercise(card.exerciseName)
     ? baseMet * EXPLOSIVE_MET_MULTIPLIER
     : baseMet;
-  const perMinute =
-    caloriesPerMinute(met, resolvedWeight) *
-    ageFactor(resolvedAge) *
-    bmiFactor(bmi);
+  return (personalCaloriesPerMinute(met, card) / 60) * cardWorkSeconds(card);
+}
 
-  let durationSeconds: number;
-  if (typeof holdSeconds === "number" && holdSeconds > 0) {
-    durationSeconds = holdSeconds;
-  } else {
-    const sideMultiplier = eachLeg || eachSide ? 2 : 1;
-    durationSeconds = (reps ?? 10) * sideMultiplier * SECONDS_PER_REP;
+/** Standing, walking and breathing hard between cards. */
+const RECOVERY_MET = 3;
+/** Recovery counted per card; a longer break (phone call) adds nothing. */
+export const RECOVERY_SECONDS_PER_CARD = 45;
+
+export function recoveryCalories(seconds: number, body: BodyMetrics): number {
+  return (personalCaloriesPerMinute(RECOVERY_MET, body) / 60) * seconds;
+}
+
+/** Calories of a whole workout: the work on every card plus the recovery
+ * between them, never more than the real time allows. */
+export function estimateWorkoutCalories(
+  cards: CardCalorieInput[],
+  elapsedSeconds: number,
+  body: BodyMetrics,
+): number {
+  let work = 0;
+  let workSeconds = 0;
+  for (const card of cards) {
+    work += estimateCardCalories({ ...card, ...body });
+    workSeconds += cardWorkSeconds(card);
   }
-
-  return (perMinute / 60) * durationSeconds;
+  const recovery = Math.min(
+    Math.max(0, elapsedSeconds - workSeconds),
+    cards.length * RECOVERY_SECONDS_PER_CARD,
+  );
+  return capCaloriesByTime(
+    Math.round(work + recoveryCalories(recovery, body)),
+    elapsedSeconds,
+  );
 }

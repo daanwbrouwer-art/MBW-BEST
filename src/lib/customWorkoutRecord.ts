@@ -4,7 +4,7 @@
 import { CUSTOM_DECK_CATEGORY } from "@/hooks/use-training-totals";
 import { getMovementCategory } from "@/hooks/use-workout";
 import { buildSessionRecord, recordSession } from "@/lib/achievementSessionLog";
-import { estimateCardCalories } from "@/lib/calories";
+import { estimateWorkoutCalories } from "@/lib/calories";
 import type { CustomWorkoutStep } from "@/lib/customWorkoutBuilder";
 import {
   buildAchievementContext,
@@ -37,22 +37,24 @@ export function recordCustomWorkout(params: {
   const now = Date.now();
 
   const repsByExercise = new Map<string, number>();
-  let calories = 0;
   for (const s of steps) {
-    calories += estimateCardCalories({
-      movementCategory: getMovementCategory(s.name),
-      reps: s.isIsometric ? undefined : s.value,
-      holdSeconds: s.isIsometric ? s.value : undefined,
-      eachSide: s.eachSide,
-      exerciseName: s.name,
-      ...body,
-    });
     if (!s.isIsometric) {
       repsByExercise.set(s.name, (repsByExercise.get(s.name) ?? 0) + s.value);
     }
   }
 
   const durationSeconds = Math.max(0, Math.round((now - startedAt) / 1000));
+  const calories = estimateWorkoutCalories(
+    steps.map((s) => ({
+      movementCategory: getMovementCategory(s.name),
+      reps: s.isIsometric ? undefined : s.value,
+      holdSeconds: s.isIsometric ? s.value : undefined,
+      eachSide: s.eachSide,
+      exerciseName: s.name,
+    })),
+    durationSeconds,
+    body,
+  );
   const streak = recordCompletedWorkout(isGuest, {
     cardsDrawn: steps.length,
     deckUsed: deckName,
@@ -81,7 +83,7 @@ export function recordCustomWorkout(params: {
         resistanceBandShort: false,
         rings: false,
       },
-      caloriesBurned: Math.round(calories),
+      caloriesBurned: calories,
     }),
   );
 
@@ -92,5 +94,5 @@ export function recordCustomWorkout(params: {
   );
   queuePendingUnlockAnimations(isGuest, newlyUnlocked);
   syncPublicStats();
-  return { calories: Math.round(calories), durationSeconds };
+  return { calories, durationSeconds };
 }

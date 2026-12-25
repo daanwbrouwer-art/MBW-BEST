@@ -514,7 +514,7 @@ export const localBackend: backendInterface = {
     category: "Lower Body",
     difficulty: "Advanced",
     gender: "Female",
-    equipment: "Low box or bench for BSS and hip thrust.",
+    equipment: "Low box or bench for Bulgarian split squats and hip thrust.",
     isAvailable: true,
     cardCount: BigInt(54),
   }),
@@ -522,7 +522,7 @@ export const localBackend: backendInterface = {
     restBetween: false,
     imageAsset: "/assets/exercises/combo finisher advanced female.webp",
     steps: [
-      { exerciseName: "BSS", reps: BigInt(6) },
+      { exerciseName: "Bulgarian Split Squat", reps: BigInt(6) },
       { exerciseName: "Single-Leg Hip Thrust", reps: BigInt(6) },
       { exerciseName: "Jump Lunge", reps: BigInt(6) },
       { exerciseName: "Glute Kickback", reps: BigInt(10) },
@@ -669,7 +669,7 @@ export const localBackend: backendInterface = {
     steps: [
       { exerciseName: "Plyometric Burpee", reps: BigInt(5) },
       { exerciseName: "Box Jump", reps: BigInt(5) },
-      { exerciseName: "Archer Push-up", reps: BigInt(5) },
+      { exerciseName: "Decline Push-up", reps: BigInt(5) },
       { exerciseName: "Jump Lunge", reps: BigInt(10) },
     ],
   }),

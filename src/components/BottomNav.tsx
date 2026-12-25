@@ -3,7 +3,13 @@ import { cn } from "@/lib/utils";
 import { useWorkoutStore } from "@/store/workout";
 import { useNavigate } from "@tanstack/react-router";
 import { Home, MapPin, Trophy, User, Users } from "lucide-react";
-import { motion } from "motion/react";
+import {
+  motion,
+  useMotionTemplate,
+  useReducedMotion,
+  useSpring,
+} from "motion/react";
+import { useEffect } from "react";
 
 type TabPath =
   | "/home"
@@ -23,35 +29,35 @@ interface NavItem {
 
 const ITEMS: NavItem[] = [
   {
-    icon: <Home className="w-5 h-5" />,
+    icon: <Home className="w-6 h-6" />,
     label: "Home",
     to: "/home",
     ocid: "bottom-nav.home_tab",
     role: "primary",
   },
   {
-    icon: <Users className="w-5 h-5" />,
+    icon: <Users className="w-6 h-6" />,
     label: "Together",
     to: "/train-together",
     ocid: "bottom-nav.together_tab",
     role: "pulse",
   },
   {
-    icon: <Trophy className="w-5 h-5" />,
+    icon: <Trophy className="w-6 h-6" />,
     label: "Awards",
     to: "/achievements",
     ocid: "bottom-nav.achievements_tab",
     role: "prestige",
   },
   {
-    icon: <MapPin className="w-5 h-5" />,
+    icon: <MapPin className="w-6 h-6" />,
     label: "Map",
     to: "/map",
     ocid: "bottom-nav.map_tab",
     role: "pulse",
   },
   {
-    icon: <User className="w-5 h-5" />,
+    icon: <User className="w-6 h-6" />,
     label: "Profile",
     to: "/profile",
     ocid: "bottom-nav.profile_tab",
@@ -63,7 +69,14 @@ const ITEMS: NavItem[] = [
  *  to pick the slide direction between tabs. */
 export const NAV_TAB_PATHS: string[] = ITEMS.map((i) => i.to);
 
-const SPRING = { type: "spring", stiffness: 420, damping: 34 } as const;
+const SPRING = { stiffness: 420, damping: 34 };
+
+/** How far the active icon rises, so it sits in the middle of the raised circle. */
+const LIFT = 22;
+
+/** Free space at both ends (% of the bar), so the circle clears the round corners. */
+const INSET = 6;
+const STEP = (100 - 2 * INSET) / ITEMS.length;
 
 interface BottomNavProps {
   /** Index into NAV_TAB_PATHS of the current tab. */
@@ -78,39 +91,58 @@ export function BottomNav({ activeIndex }: BottomNavProps) {
   const hasUnseenAchievements = hasUnseenUnlocks(isGuest);
   const activeRole = ITEMS[activeIndex]?.role ?? "primary";
 
+  // One spring moves the raised circle and the notch it sits in together.
+  const reduceMotion = useReducedMotion();
+  const target = INSET + (activeIndex + 0.5) * STEP;
+  const center = useSpring(target, SPRING);
+  useEffect(() => {
+    if (reduceMotion) center.jump(target);
+    else center.set(target);
+  }, [center, target, reduceMotion]);
+  const left = useMotionTemplate`${center}%`;
+  const notch = useMotionTemplate`radial-gradient(circle 31px at ${center}% 8px, transparent 30px, #000 31px)`;
+
   return (
     <nav
       className="fixed inset-x-0 z-50 flex justify-center px-4 pointer-events-none"
       style={{ bottom: "calc(env(safe-area-inset-bottom, 0px) + 14px)" }}
       aria-label="Bottom navigation"
     >
-      {/* Floating glass pill */}
+      {/* Floating glass pill. The shadow is on the outside box because the
+          notch mask would cut it off the glass itself. */}
       <div
-        className="pointer-events-auto w-full max-w-[398px] rounded-full p-1.5"
+        className="pointer-events-auto relative flex w-full max-w-[398px] h-[60px] rounded-full"
         style={{
-          background: "oklch(0.15 0.012 var(--neutral-hue) / 0.82)",
-          backdropFilter: "blur(14px)",
-          WebkitBackdropFilter: "blur(14px)",
-          border: "1px solid oklch(1 0 0 / 0.08)",
+          paddingInline: `${INSET}%`,
           boxShadow:
-            "0 16px 40px -12px oklch(0 0 0 / 0.7), 0 2px 8px oklch(0 0 0 / 0.35), inset 0 1px 0 oklch(1 0 0 / 0.06)",
+            "0 16px 40px -12px oklch(0 0 0 / 0.7), 0 2px 8px oklch(0 0 0 / 0.35)",
         }}
       >
-        <div className="relative flex items-stretch">
-          {/* Sliding indicator, tinted with the active tab's suit colour */}
-          <motion.span
-            aria-hidden
-            className="absolute inset-y-0 rounded-full"
-            initial={false}
-            animate={{ left: `${activeIndex * 20}%` }}
-            transition={SPRING}
-            style={{
-              width: "20%",
-              background: `oklch(var(--${activeRole}) / 0.16)`,
-              boxShadow: `inset 0 0 0 1px oklch(var(--${activeRole}) / 0.35), 0 0 20px oklch(var(--${activeRole}) / 0.25)`,
-              transition: "background 0.3s, box-shadow 0.3s",
-            }}
-          />
+        <motion.div
+          aria-hidden
+          className="absolute inset-0 rounded-full"
+          style={{
+            background:
+              "linear-gradient(180deg, oklch(0.26 0.014 var(--neutral-hue) / 0.72), oklch(0.13 0.012 var(--neutral-hue) / 0.8))",
+            backdropFilter: "blur(20px) saturate(1.4)",
+            WebkitBackdropFilter: "blur(20px) saturate(1.4)",
+            border: "1px solid oklch(1 0 0 / 0.1)",
+            boxShadow: "inset 0 1px 0 oklch(1 0 0 / 0.22)",
+            maskImage: notch,
+            WebkitMaskImage: notch,
+          }}
+        />
+        {/* Raised circle, glowing in the active tab's suit colour */}
+        <motion.span
+          aria-hidden
+          className="absolute -top-[18px] -ml-[26px] h-[52px] w-[52px] rounded-full pointer-events-none"
+          style={{
+            left,
+            background: `radial-gradient(circle at 50% 25%, oklch(0.32 0.03 var(--neutral-hue)), oklch(0.13 0.012 var(--neutral-hue)))`,
+            boxShadow: `inset 0 0 0 1.5px oklch(var(--${activeRole})), inset 0 0 14px oklch(var(--${activeRole}) / 0.45), 0 0 22px oklch(var(--${activeRole}) / 0.55)`,
+            transition: "box-shadow 0.3s",
+          }}
+        />
           {ITEMS.map((item, index) => {
             const isActive = index === activeIndex;
             return (
@@ -120,22 +152,20 @@ export function BottomNav({ activeIndex }: BottomNavProps) {
                 whileTap={{ scale: 0.9 }}
                 onClick={() => navigate({ to: item.to })}
                 className={cn(
-                  "relative flex-1 min-w-0 flex flex-col items-center gap-0.5 px-1 py-2 rounded-full transition-colors duration-300",
-                  isActive ? "" : "opacity-55 hover:opacity-85",
+                  "relative flex-1 min-w-0 flex items-center justify-center rounded-full text-white transition-opacity duration-300",
+                  isActive ? "" : "opacity-60 hover:opacity-90",
                 )}
-                style={{
-                  color: isActive
-                    ? `oklch(var(--${item.role}))`
-                    : "oklch(var(--foreground))",
-                }}
                 aria-current={isActive ? "page" : undefined}
                 data-ocid={item.ocid}
                 aria-label={item.label}
               >
                 <motion.span
                   className="relative"
-                  animate={{ y: isActive ? -1 : 0, scale: isActive ? 1.1 : 1 }}
-                  transition={SPRING}
+                  initial={false}
+                  animate={{ y: isActive ? -LIFT : 0 }}
+                  transition={
+                    reduceMotion ? { duration: 0 } : { type: "spring", ...SPRING }
+                  }
                 >
                   {item.icon}
                   {item.label === "Awards" && hasUnseenAchievements && (
@@ -149,13 +179,9 @@ export function BottomNav({ activeIndex }: BottomNavProps) {
                     />
                   )}
                 </motion.span>
-                <span className="font-display font-bold text-xs truncate max-w-full">
-                  {item.label}
-                </span>
               </motion.button>
             );
           })}
-        </div>
       </div>
     </nav>
   );

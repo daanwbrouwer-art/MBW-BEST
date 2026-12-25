@@ -1138,7 +1138,7 @@ const LOCAL_EXERCISE_INFO: Record<string, LocalExerciseInfo> = {
     muscleGroups: ["Quads", "Glutes", "Calves (Explosive)"],
     difficulty: "Pro",
   },
-  "bss normal": {
+  "bulgarian split squat advanced": {
     exerciseName: "Bulgarian Split Squat",
     description:
       "Stand with your back to a bench and place the top of your rear foot on it. Hop your front foot forward so that when you descend, your front knee tracks directly over your ankle and your front thigh reaches parallel to the floor. Lower under control until the back knee nearly touches the floor, then drive through the heel of the front foot back to standing. Keep the torso tall and the core braced so the hips stay square, no leaning forward or collapsing inward.",
@@ -1152,7 +1152,7 @@ const LOCAL_EXERCISE_INFO: Record<string, LocalExerciseInfo> = {
     muscleGroups: ["Quads", "Glutes", "Hamstrings", "Core (Stability)"],
     difficulty: "Advanced",
   },
-  "bss elevated": {
+  "elevated bulgarian split squat": {
     exerciseName: "Elevated Bulgarian Split Squat",
     description:
       "Set up like a standard Bulgarian Split Squat, but place the front foot on a small plate or low riser so the back knee can travel below the level of the front foot at the bottom of the rep. The extra range of motion increases the stretch on the rear-leg hip flexor and the load on the front-leg glute. Descend slowly until the back knee grazes the floor, pause for a beat at the bottom, then press back up through the front heel. Balance is the limiting factor, pick a fixed gaze point and brace hard.",
@@ -1171,7 +1171,7 @@ const LOCAL_EXERCISE_INFO: Record<string, LocalExerciseInfo> = {
     ],
     difficulty: "Advanced",
   },
-  "bss deficit": {
+  "deficit bulgarian split squat": {
     exerciseName: "Deficit Bulgarian Split Squat",
     description:
       "The most demanding split-squat variant: the front foot stands on a higher riser (two stacked plates) while the rear foot rests on the bench behind you. The added height lets the back knee descend well past the floor, creating a deep deficit stretch at the bottom. Lower under control until you reach the deepest comfortable depth, never bounce out of the bottom, then drive explosively through the front heel. Use a wall or rack for balance on the first set until you find the groove.",
@@ -2183,9 +2183,9 @@ const LOCAL_EXERCISE_INFO: Record<string, LocalExerciseInfo> = {
   "pullup advanced": {
     exerciseName: "Pull-up",
     description:
-      "Supinated (underhand) grip, hang fully at the bottom of every rep. Pull until your chin clears the bar, then lower with control back to a full dead hang before the next rep. No kipping, strict form only.",
+      "Pronated (overhand) grip, hang fully at the bottom of every rep. Pull until your chin clears the bar, then lower with control back to a full dead hang before the next rep. No kipping, strict form only.",
     keyPoints: [
-      "Supinated grip, shoulder-width",
+      "Overhand grip, shoulder-width",
       "Full dead hang between reps",
       "Chin clears the bar",
       "Strict, no kipping or swinging",
@@ -2455,8 +2455,8 @@ const LOCAL_EXERCISE_INFO: Record<string, LocalExerciseInfo> = {
     muscleGroups: ["Quads", "Glutes"],
     difficulty: "Advanced",
   },
-  "bss isometric hold": {
-    exerciseName: "BSS Isometric Hold",
+  "bulgarian split squat hold": {
+    exerciseName: "Bulgarian Split Squat Hold",
     description:
       "Bulgarian Split Squat position, rear foot elevated behind you on a bench, front thigh lowered to parallel, held static at the bottom for the timed duration on each leg. Chest tall, front knee tracking over the toes.",
     keyPoints: [
@@ -2544,19 +2544,6 @@ const LOCAL_EXERCISE_INFO: Record<string, LocalExerciseInfo> = {
       "Lower under control",
     ],
     muscleGroups: ["Glutes (Medius)", "Hip Abductors"],
-    difficulty: "Advanced",
-  },
-  bss: {
-    exerciseName: "BSS",
-    description:
-      "Bulgarian Split Squat, rear foot elevated behind you on a bench, front foot planted well ahead. Lower until the front thigh reaches parallel, then drive back up through the front heel. Complete all reps one leg before switching.",
-    keyPoints: [
-      "Rear foot elevated on a bench",
-      "Front thigh lowers to parallel",
-      "Drive up through the front heel",
-      "All reps one leg, then switch",
-    ],
-    muscleGroups: ["Quads", "Glutes", "Balance"],
     difficulty: "Advanced",
   },
   "sumo jump squat pro": {

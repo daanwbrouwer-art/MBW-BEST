@@ -433,17 +433,13 @@ export const EQUIPMENT_MAPPING: Record<string, EquipmentSuggestion[]> = {
   ],
 
   // ─── Legs — Squats (standing) ───────────────────────────────────────────
-  BSS: [{ equipment: "vest", direction: "harder", label: "Add weighted vest" }],
-  "BSS Deficit": [
+  "Deficit Bulgarian Split Squat": [
     { equipment: "vest", direction: "harder", label: "Add weighted vest" },
   ],
-  "BSS Elevated": [
+  "Elevated Bulgarian Split Squat": [
     { equipment: "vest", direction: "harder", label: "Add weighted vest" },
   ],
-  "BSS Isometric Hold": [
-    { equipment: "vest", direction: "harder", label: "Add weighted vest" },
-  ],
-  "BSS Normal": [
+  "Bulgarian Split Squat Hold": [
     { equipment: "vest", direction: "harder", label: "Add weighted vest" },
   ],
   "Bulgarian Split Squat": [

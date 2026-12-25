@@ -40,7 +40,7 @@ import {
   DECK_CATEGORY_LABEL,
   DECK_DIFFICULTY_LABEL,
 } from "@/types/workout";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import {
   CheckCircle2,
@@ -344,6 +344,7 @@ export default function WorkoutSummaryPage() {
   // Bumped to retry a failed history save (see the save effect).
   const [saveRetry, setSaveRetry] = useState(0);
 
+  const queryClient = useQueryClient();
   const saveMutation = useMutation({
     mutationFn: (entry: WorkoutHistoryEntry) =>
       actor!.saveWorkoutHistory(entry),
@@ -501,6 +502,9 @@ export default function WorkoutSummaryPage() {
           }
           // The id actually saved (may have been assigned just above).
           useWorkoutStore.getState().markWorkoutSaved(entry.id);
+          // Home and Profile totals are cached; without this they kept
+          // showing the numbers from before this workout.
+          queryClient.invalidateQueries({ queryKey: ["workoutHistory"] });
           // Nearby-athletes activity ping (registered users only, this block
           // is gated above). Never prompts for location; no-ops unless the
           // user has opted into "Visible to nearby athletes".
