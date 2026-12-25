@@ -21,6 +21,8 @@ export default {
         ring: "oklch(var(--ring) / <alpha-value>)",
         background: "oklch(var(--background))",
         foreground: "oklch(var(--foreground))",
+        // White in the dark theme, near-black in the bright one.
+        ink: "oklch(var(--ink) / <alpha-value>)",
         primary: {
           DEFAULT: "oklch(var(--primary) / <alpha-value>)",
           foreground: "oklch(var(--primary-foreground))",
@@ -90,6 +92,20 @@ export default {
           border: "oklch(var(--sidebar-border))",
           ring: "oklch(var(--sidebar-ring))",
         },
+      },
+      // Fills keep the vivid brand colour in the bright theme; text, borders
+      // and icons use the deep one (index.css).
+      backgroundColor: Object.fromEntries(
+        ["primary", "energy", "prestige", "pulse", "highlight"].map((role) => [
+          role,
+          {
+            DEFAULT: `oklch(var(--${role}-fill) / <alpha-value>)`,
+            foreground: "oklch(var(--on-brand))",
+          },
+        ]),
+      ),
+      textColor: {
+        ink: "oklch(var(--ink) / calc(<alpha-value> + var(--ink-text)))",
       },
       fontFamily: {
         display: ["var(--font-display)", "serif"],

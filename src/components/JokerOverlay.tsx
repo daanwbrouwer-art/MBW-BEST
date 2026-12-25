@@ -117,7 +117,7 @@ export function JokerOverlay({
           transition={{ duration: 0.4, ease: [0.34, 1.56, 0.64, 1] }}
           // Scrollable overlay so the Continue button is always reachable,
           // even on small viewports with long combo lists.
-          className="fixed inset-0 z-50 flex flex-col items-center justify-start overflow-y-auto py-8"
+          className="dark text-foreground fixed inset-0 z-50 flex flex-col items-center justify-start overflow-y-auto py-8"
           style={{
             background:
               "radial-gradient(ellipse at 50% 30%, oklch(0.2 0.07 var(--primary-h)) 0%, oklch(0.08 0.015 var(--neutral-hue)) 100%)",
@@ -131,7 +131,7 @@ export function JokerOverlay({
           {flash && (
             <div
               className="absolute inset-0 pointer-events-none z-10"
-              style={{ background: "oklch(var(--primary) / 0.15)" }}
+              style={{ background: "oklch(var(--primary-fill) / 0.15)" }}
             />
           )}
 
@@ -179,7 +179,7 @@ export function JokerOverlay({
               style={{
                 color: "oklch(var(--primary))",
                 textShadow:
-                  "0 0 30px oklch(var(--primary) / 0.7), 0 0 60px oklch(var(--primary) / 0.3)",
+                  "0 0 30px oklch(var(--primary-fill) / 0.7), 0 0 60px oklch(var(--primary-fill) / 0.3)",
               }}
             >
               JOKER!
@@ -195,7 +195,7 @@ export function JokerOverlay({
                 background: "oklch(0.14 0.02 var(--neutral-hue) / 0.85)",
                 borderColor: "oklch(var(--primary) / 0.35)",
                 boxShadow:
-                  "0 0 30px oklch(var(--primary) / 0.12), inset 0 0 40px oklch(var(--primary) / 0.04)",
+                  "0 0 30px oklch(var(--primary-fill) / 0.12), inset 0 0 40px oklch(var(--primary-fill) / 0.04)",
               }}
             >
               <div className="text-4xl mb-2">{challengeEmoji}</div>
@@ -299,7 +299,7 @@ export function JokerOverlay({
                         transition={{ duration: 0.9, ease: "easeOut" }}
                         style={{
                           filter:
-                            "drop-shadow(0 0 8px oklch(var(--primary) / 0.9)) drop-shadow(0 0 16px oklch(var(--primary) / 0.4))",
+                            "drop-shadow(0 0 8px oklch(var(--primary-fill) / 0.9)) drop-shadow(0 0 16px oklch(var(--primary-fill) / 0.4))",
                         }}
                       />
                     </svg>
@@ -319,9 +319,9 @@ export function JokerOverlay({
                       onClick={handleStart}
                       className="font-display font-bold tracking-widest text-sm px-6"
                       style={{
-                        background: "oklch(var(--primary))",
+                        background: "oklch(var(--primary-fill))",
                         color: "oklch(0.12 0.008 var(--neutral-hue))",
-                        boxShadow: "0 0 20px oklch(var(--primary) / 0.4)",
+                        boxShadow: "0 0 20px oklch(var(--primary-fill) / 0.4)",
                       }}
                       data-ocid="joker-overlay.start_timer_button"
                     >
@@ -333,7 +333,7 @@ export function JokerOverlay({
                       className="text-xs font-display font-bold uppercase tracking-[0.2em] pulse-accent"
                       style={{
                         color: "oklch(var(--primary))",
-                        textShadow: "0 0 10px oklch(var(--primary) / 0.7)",
+                        textShadow: "0 0 10px oklch(var(--primary-fill) / 0.7)",
                       }}
                     >
                       Hold position!
@@ -355,7 +355,7 @@ export function JokerOverlay({
               style={{
                 background:
                   countdown === 0 || !running
-                    ? "oklch(var(--primary))"
+                    ? "oklch(var(--primary-fill))"
                     : "oklch(0.26 0.01 var(--neutral-hue))",
                 color:
                   countdown === 0 || !running
@@ -363,7 +363,7 @@ export function JokerOverlay({
                     : "oklch(0.55 0.008 var(--neutral-hue))",
                 boxShadow:
                   countdown === 0 || !running
-                    ? "0 0 30px oklch(var(--primary) / 0.4)"
+                    ? "0 0 30px oklch(var(--primary-fill) / 0.4)"
                     : "none",
               }}
               onClick={handleDone}

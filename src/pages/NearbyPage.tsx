@@ -131,7 +131,7 @@ export default function NearbyPage() {
         className="absolute inset-0 pointer-events-none max-w-[430px] mx-auto"
         style={{
           background:
-            "radial-gradient(ellipse 80% 40% at 50% 0%, oklch(0.22 0.04 var(--pulse-h) / 0.22) 0%, transparent 60%)",
+            "radial-gradient(ellipse 80% 40% at 50% 0%, oklch(var(--a22) 0.04 var(--pulse-h) / 0.22) 0%, transparent 60%)",
         }}
       />
 
@@ -214,8 +214,8 @@ export default function NearbyPage() {
               transition={{ delay: 0.1, duration: 0.4 }}
               className="rounded-2xl p-4 mb-5"
               style={{
-                background: "oklch(0.16 0.01 var(--neutral-hue))",
-                border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.5)",
+                background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
+                border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.5)",
               }}
               data-ocid="nearby.radius_control"
             >
@@ -283,16 +283,16 @@ export default function NearbyPage() {
                     }}
                     className="rounded-2xl p-4 flex items-center gap-3"
                     style={{
-                      background: "oklch(0.16 0.01 var(--neutral-hue))",
+                      background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
                       border:
-                        "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.5)",
+                        "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.5)",
                     }}
                     data-ocid={`nearby.card.${i + 1}`}
                   >
                     <div
                       className="w-11 h-11 rounded-full flex items-center justify-center shrink-0 font-display font-black text-sm"
                       style={{
-                        background: "oklch(var(--pulse) / 0.15)",
+                        background: "oklch(var(--pulse-fill) / 0.15)",
                         color: "oklch(var(--pulse))",
                       }}
                     >
@@ -308,8 +308,8 @@ export default function NearbyPage() {
                             className="text-xs font-display font-bold px-2 py-0.5 rounded-full shrink-0"
                             style={{
                               background:
-                                "oklch(0.28 0.01 var(--neutral-hue) / 0.6)",
-                              color: "oklch(0.7 0.008 var(--neutral-hue))",
+                                "oklch(var(--s28) 0.01 var(--neutral-hue) / 0.6)",
+                              color: "oklch(var(--t70) 0.008 var(--neutral-hue))",
                             }}
                           >
                             {athlete.gender}
@@ -324,7 +324,7 @@ export default function NearbyPage() {
                     <button
                       type="button"
                       onClick={() => handleSayHi(athlete)}
-                      className="shrink-0 px-3.5 h-9 rounded-full font-display font-bold text-xs tracking-wide bg-pulse text-background transition-smooth hover:opacity-90 active:scale-[0.98]"
+                      className="shrink-0 px-3.5 h-9 rounded-full font-display font-bold text-xs tracking-wide bg-pulse text-primary-foreground transition-smooth hover:opacity-90 active:scale-[0.98]"
                       data-ocid={`nearby.say_hi.${i + 1}`}
                     >
                       Say hi
@@ -390,26 +390,26 @@ function EmptyState({
     <div
       className="rounded-2xl px-5 py-10 text-center"
       style={{
-        background: "oklch(0.16 0.01 var(--neutral-hue))",
-        border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.4)",
+        background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
+        border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.4)",
       }}
       data-ocid={ocid}
     >
       <div
         className="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4"
-        style={{ background: "oklch(var(--pulse) / 0.1)" }}
+        style={{ background: "oklch(var(--pulse-fill) / 0.1)" }}
       >
         {icon}
       </div>
       <p className="font-display font-bold text-sm text-foreground mb-1">
         {title}
       </p>
-      <p className="text-white/70 font-body text-xs mb-5">{description}</p>
+      <p className="text-ink/70 font-body text-xs mb-5">{description}</p>
       {actionLabel && onAction && (
         <button
           type="button"
           onClick={onAction}
-          className="px-5 h-11 rounded-full font-display font-bold text-xs tracking-wide bg-pulse text-background transition-smooth hover:opacity-90 active:scale-[0.98]"
+          className="px-5 h-11 rounded-full font-display font-bold text-xs tracking-wide bg-pulse text-primary-foreground transition-smooth hover:opacity-90 active:scale-[0.98]"
         >
           {actionLabel}
         </button>

@@ -58,7 +58,7 @@ export default function ProDeckPreviewPage() {
         className="pointer-events-none fixed inset-0 max-w-[430px] mx-auto"
         style={{
           background:
-            "radial-gradient(ellipse 80% 40% at 50% 0%, oklch(0.22 0.04 var(--prestige-h) / 0.2) 0%, transparent 65%)",
+            "radial-gradient(ellipse 80% 40% at 50% 0%, oklch(var(--a22) 0.04 var(--prestige-h) / 0.2) 0%, transparent 65%)",
         }}
       />
 
@@ -88,7 +88,7 @@ export default function ProDeckPreviewPage() {
           <span
             className="inline-block text-xs font-display font-black uppercase tracking-widest px-2.5 py-1 rounded-full mb-2"
             style={{
-              background: "oklch(var(--prestige) / 0.15)",
+              background: "oklch(var(--prestige-fill) / 0.15)",
               color: "oklch(var(--prestige))",
               border: "1px solid oklch(var(--prestige) / 0.3)",
             }}
@@ -110,7 +110,7 @@ export default function ProDeckPreviewPage() {
             transition={{ delay: 0.04 }}
             className="rounded-2xl px-4 py-3 mb-6"
             style={{
-              background: "oklch(0.17 0.04 var(--prestige-h) / 0.3)",
+              background: "oklch(var(--a17) 0.04 var(--prestige-h) / 0.3)",
               border: "1px solid oklch(var(--prestige) / 0.3)",
             }}
             data-ocid="pro-preview.trial_nudge"
@@ -155,8 +155,8 @@ export default function ProDeckPreviewPage() {
           <div
             className="rounded-2xl overflow-hidden"
             style={{
-              background: "oklch(0.16 0.01 var(--neutral-hue))",
-              border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.5)",
+              background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
+              border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.5)",
             }}
           >
             {exercises.map((ex, i) => (
@@ -166,7 +166,7 @@ export default function ProDeckPreviewPage() {
                 style={{
                   borderBottom:
                     i < exercises.length - 1
-                      ? "1px solid oklch(0.22 0.01 var(--neutral-hue) / 0.5)"
+                      ? "1px solid oklch(var(--b22) 0.01 var(--neutral-hue) / 0.5)"
                       : "none",
                 }}
                 data-ocid={`pro-preview.exercise.${i + 1}`}
@@ -178,7 +178,7 @@ export default function ProDeckPreviewPage() {
                   {ex.illustrationComingSoon ? (
                     <Dumbbell
                       className="w-4 h-4"
-                      style={{ color: "oklch(0.7 0.01 var(--neutral-hue))" }}
+                      style={{ color: "oklch(var(--t70) 0.01 var(--neutral-hue))" }}
                     />
                   ) : (
                     <img
@@ -205,7 +205,7 @@ export default function ProDeckPreviewPage() {
                       style={{
                         color: ex.isChallenge
                           ? "oklch(var(--prestige))"
-                          : "oklch(0.6 0.01 var(--neutral-hue))",
+                          : "oklch(var(--t60) 0.01 var(--neutral-hue))",
                       }}
                     >
                       {repLabel(ex)}
@@ -214,7 +214,7 @@ export default function ProDeckPreviewPage() {
                       <span
                         className="flex items-center gap-1 text-xs font-body px-1.5 py-0.5 rounded-full shrink-0"
                         style={{
-                          background: "oklch(var(--prestige) / 0.1)",
+                          background: "oklch(var(--prestige-fill) / 0.1)",
                           color: "oklch(var(--prestige))",
                           border: "1px solid oklch(var(--prestige) / 0.25)",
                         }}
@@ -245,7 +245,7 @@ export default function ProDeckPreviewPage() {
           transition={{ delay: 0.2 }}
           className="rounded-2xl p-5 text-center"
           style={{
-            background: "oklch(0.17 0.04 var(--prestige-h) / 0.35)",
+            background: "oklch(var(--a17) 0.04 var(--prestige-h) / 0.35)",
             border: "1px solid oklch(var(--prestige) / 0.3)",
           }}
         >
@@ -258,7 +258,7 @@ export default function ProDeckPreviewPage() {
           <button
             type="button"
             onClick={handleSubscribe}
-            className="w-full h-14 rounded-full flex items-center justify-center font-display font-bold text-sm tracking-wide bg-prestige text-background transition-smooth hover:opacity-90 active:scale-[0.98] mb-3"
+            className="w-full h-14 rounded-full flex items-center justify-center font-display font-bold text-sm tracking-wide bg-prestige text-primary-foreground transition-smooth hover:opacity-90 active:scale-[0.98] mb-3"
             data-ocid="pro-preview.subscribe_button"
           >
             Subscribe
@@ -288,10 +288,10 @@ function FlagshipCard({
     <div
       className="shrink-0 w-[150px] rounded-2xl overflow-hidden snap-start flex flex-col"
       style={{
-        background: "oklch(0.13 0.005 var(--neutral-hue))",
+        background: "oklch(var(--s13) 0.005 var(--neutral-hue))",
         border: "1px solid oklch(var(--prestige) / 0.3)",
         boxShadow:
-          "0 0 20px oklch(var(--prestige) / 0.15), 0 8px 24px oklch(0 0 0 / 0.5)",
+          "0 0 20px oklch(var(--prestige-fill) / 0.15), 0 8px 24px oklch(0 0 0 / calc(0.5 * var(--shade)))",
       }}
       data-ocid="pro-preview.flagship_card"
     >
@@ -303,11 +303,11 @@ function FlagshipCard({
           <div className="flex flex-col items-center gap-1 px-2 text-center">
             <Dumbbell
               className="w-5 h-5"
-              style={{ color: "oklch(0.6 0.01 var(--neutral-hue))" }}
+              style={{ color: "oklch(var(--t60) 0.01 var(--neutral-hue))" }}
             />
             <span
               className="text-[8px] font-bold uppercase tracking-wide"
-              style={{ color: "oklch(0.5 0.01 var(--neutral-hue))" }}
+              style={{ color: "oklch(var(--t50) 0.01 var(--neutral-hue))" }}
             >
               Coming soon
             </span>
@@ -327,7 +327,7 @@ function FlagshipCard({
         )}
       </div>
       <div className="p-2.5 flex flex-col gap-1 flex-1">
-        <p className="font-display font-black text-xs text-white leading-tight">
+        <p className="font-display font-black text-xs text-ink leading-tight">
           {exercise.name}
         </p>
         <p

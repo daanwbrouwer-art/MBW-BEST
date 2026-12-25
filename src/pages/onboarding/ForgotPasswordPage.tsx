@@ -37,14 +37,14 @@ export default function ForgotPasswordPage() {
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse 80% 40% at 50% 0%, oklch(0.22 0.04 var(--primary-h) / 0.2) 0%, transparent 55%)",
+            "radial-gradient(ellipse 80% 40% at 50% 0%, oklch(var(--a22) 0.04 var(--primary-h) / 0.2) 0%, transparent 55%)",
         }}
       />
 
       <header className="relative z-10 flex items-center justify-between px-5 pt-12 pb-2">
         <button
           type="button"
-          className="w-10 h-10 rounded-2xl bg-card/60 border border-border/40 flex items-center justify-center text-white/50 hover:text-white hover:border-primary/40 transition-smooth"
+          className="w-10 h-10 rounded-2xl bg-card/60 border border-border/40 flex items-center justify-center text-ink/50 hover:text-ink hover:border-primary/40 transition-smooth"
           onClick={() => navigate({ to: "/onboarding/auth" })}
           data-ocid="forgot-password.back_button"
           aria-label="Go back"
@@ -56,7 +56,7 @@ export default function ForgotPasswordPage() {
           alt="MyBodyWeight"
           className="w-10 h-10 object-contain"
           style={{
-            filter: "drop-shadow(0 0 10px oklch(var(--primary) / 0.3))",
+            filter: "drop-shadow(0 0 10px oklch(var(--primary-fill) / 0.3))",
           }}
         />
         <div className="w-10" />
@@ -70,10 +70,10 @@ export default function ForgotPasswordPage() {
           className="flex flex-col flex-1"
         >
           <div className="mb-8">
-            <h1 className="font-display font-black text-3xl uppercase tracking-widest-custom leading-none text-white mb-1">
+            <h1 className="font-display font-black text-3xl uppercase tracking-widest-custom leading-none text-ink mb-1">
               RESET PASSWORD
             </h1>
-            <p className="font-body text-sm text-white/45 leading-relaxed">
+            <p className="font-body text-sm text-ink/45 leading-relaxed">
               Enter your email and we'll send you a reset link.
             </p>
           </div>
@@ -84,7 +84,7 @@ export default function ForgotPasswordPage() {
               animate={{ opacity: 1, y: 0 }}
               className="flex flex-col items-center text-center mt-8"
             >
-              <p className="font-body text-white mb-4">
+              <p className="font-body text-ink mb-4">
                 Check your email, the reset link will open in your browser.
                 Come back and sign in with your new password after resetting.
               </p>
@@ -102,15 +102,15 @@ export default function ForgotPasswordPage() {
               <div className="mb-6">
                 <label
                   htmlFor="forgot-email"
-                  className="font-display text-xs font-bold uppercase tracking-widest text-white/50 mb-2 block"
+                  className="font-display text-xs font-bold uppercase tracking-widest text-ink/50 mb-2 block"
                 >
                   Email
                 </label>
                 <div
                   className="w-full h-14 rounded-2xl flex items-center px-4 gap-3 transition-smooth focus-within:border-primary/60"
                   style={{
-                    background: "oklch(0.17 0.012 var(--neutral-hue))",
-                    border: "1px solid oklch(0.28 0.01 var(--neutral-hue))",
+                    background: "oklch(var(--s17) 0.012 var(--neutral-hue))",
+                    border: "1px solid oklch(var(--b28) 0.01 var(--neutral-hue))",
                   }}
                 >
                   <svg
@@ -121,7 +121,7 @@ export default function ForgotPasswordPage() {
                     className="shrink-0"
                     role="img"
                     aria-hidden="true"
-                    style={{ color: "oklch(0.55 0.008 var(--neutral-hue))" }}
+                    style={{ color: "oklch(var(--t55) 0.008 var(--neutral-hue))" }}
                   >
                     <path
                       d="M1 1h16v12H1V1zm0 0l8 7 8-7"
@@ -137,7 +137,7 @@ export default function ForgotPasswordPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="flex-1 bg-transparent font-body text-sm text-white placeholder:text-white/25 outline-none"
+                    className="flex-1 bg-transparent font-body text-sm text-ink placeholder:text-ink/25 outline-none"
                     data-ocid="forgot-password.email_input"
                   />
                 </div>
@@ -146,7 +146,7 @@ export default function ForgotPasswordPage() {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full h-14 rounded-full flex items-center justify-center font-display font-bold text-sm tracking-wide bg-primary text-background transition-smooth hover:opacity-90 active:scale-[0.98]"
+                className="w-full h-14 rounded-full flex items-center justify-center font-display font-bold text-sm tracking-wide bg-primary text-primary-foreground transition-smooth hover:opacity-90 active:scale-[0.98]"
                 data-ocid="forgot-password.submit_button"
               >
                 {isLoading ? (

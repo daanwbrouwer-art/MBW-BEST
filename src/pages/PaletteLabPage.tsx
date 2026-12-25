@@ -8,6 +8,7 @@ import {
   getStoredPalette,
   paletteScopeStyle,
 } from "@/theme/palettes";
+import { getStoredMode } from "@/theme/mode";
 import { useNavigate } from "@tanstack/react-router";
 import {
   ArrowLeft,
@@ -63,7 +64,7 @@ function randomPair(previous?: [PaletteId, PaletteId]): [PaletteId, PaletteId] {
 function MiniWorkout({ id }: { id: PaletteId }) {
   return (
     <div
-      className="rounded-2xl p-3 flex flex-col gap-3"
+      className={`${getStoredMode()} rounded-2xl p-3 flex flex-col gap-3`}
       style={{
         ...(paletteScopeStyle(id) as CSSProperties),
         background: "oklch(var(--background))",
@@ -74,9 +75,9 @@ function MiniWorkout({ id }: { id: PaletteId }) {
         className="rounded-xl p-3 aspect-[3/4] flex flex-col justify-between"
         style={{
           background:
-            "linear-gradient(160deg, oklch(0.2 0.04 var(--energy-h)), oklch(var(--background)))",
+            "linear-gradient(160deg, oklch(var(--a20) 0.04 var(--energy-h)), oklch(var(--background)))",
           border: "1px solid oklch(var(--energy) / 0.45)",
-          boxShadow: "0 0 24px oklch(var(--energy) / 0.25)",
+          boxShadow: "0 0 24px oklch(var(--energy-fill) / 0.25)",
         }}
       >
         <span
@@ -101,7 +102,7 @@ function MiniWorkout({ id }: { id: PaletteId }) {
         <span
           className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-display font-bold"
           style={{
-            background: "oklch(var(--energy) / 0.16)",
+            background: "oklch(var(--energy-fill) / 0.16)",
             color: "oklch(var(--energy))",
           }}
         >
@@ -110,7 +111,7 @@ function MiniWorkout({ id }: { id: PaletteId }) {
         <span
           className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-display font-bold"
           style={{
-            background: "oklch(var(--prestige) / 0.16)",
+            background: "oklch(var(--prestige-fill) / 0.16)",
             color: "oklch(var(--prestige))",
           }}
         >
@@ -120,7 +121,7 @@ function MiniWorkout({ id }: { id: PaletteId }) {
         <span
           className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-display font-bold"
           style={{
-            background: "oklch(var(--pulse) / 0.16)",
+            background: "oklch(var(--pulse-fill) / 0.16)",
             color: "oklch(var(--pulse))",
           }}
         >
@@ -140,7 +141,7 @@ function MiniWorkout({ id }: { id: PaletteId }) {
       <div
         className="h-10 rounded-xl flex items-center justify-center font-display font-bold text-sm"
         style={{
-          background: "oklch(var(--primary))",
+          background: "oklch(var(--primary-fill))",
           color: "oklch(var(--on-brand))",
         }}
       >
@@ -238,7 +239,7 @@ export default function PaletteLabPage() {
                 whileTap={{ scale: 0.98 }}
                 onClick={() => choose(id)}
                 aria-pressed={selected}
-                className="w-full rounded-2xl p-4 text-left flex items-center gap-4"
+                className={`${getStoredMode()} w-full rounded-2xl p-4 text-left flex items-center gap-4`}
                 style={{
                   ...(paletteScopeStyle(id) as CSSProperties),
                   background: "oklch(var(--card))",
@@ -256,7 +257,7 @@ export default function PaletteLabPage() {
                       key={s.role}
                       className="w-7 h-7 rounded-lg flex items-center justify-center text-sm font-black"
                       style={{
-                        background: `oklch(var(--${s.role}))`,
+                        background: `oklch(var(--${s.role}-fill))`,
                         color: "oklch(var(--on-brand))",
                       }}
                     >
@@ -267,7 +268,7 @@ export default function PaletteLabPage() {
                 {/* The fifth, non-suit highlight accent */}
                 <span
                   className="w-2 self-stretch rounded-full shrink-0 -ml-2"
-                  style={{ background: "oklch(var(--highlight))" }}
+                  style={{ background: "oklch(var(--highlight-fill))" }}
                   aria-hidden="true"
                 />
                 <div className="flex-1 min-w-0">
@@ -277,7 +278,7 @@ export default function PaletteLabPage() {
                       <span
                         className="text-xs font-bold rounded-full px-2 py-0.5"
                         style={{
-                          background: "oklch(var(--highlight))",
+                          background: "oklch(var(--highlight-fill))",
                           color: "oklch(var(--on-brand))",
                         }}
                       >

@@ -9,7 +9,7 @@ import { RotateCcw } from "lucide-react";
  */
 export function RouteError({ error, reset }: ErrorComponentProps) {
   return (
-    <div className="dark min-h-dvh bg-background flex items-center justify-center px-6">
+    <div className="min-h-dvh bg-background text-foreground flex items-center justify-center px-6">
       <div className="max-w-sm w-full text-center">
         <p className="text-5xl mb-4" aria-hidden="true">
           🃏

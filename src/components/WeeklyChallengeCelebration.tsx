@@ -27,7 +27,7 @@ export function WeeklyChallengeCelebration({
       exit={{ opacity: 0 }}
       className="mx-5 mb-4 rounded-2xl p-4 flex items-start gap-3"
       style={{
-        background: "oklch(0.22 0.08 var(--prestige-h) / 0.25)",
+        background: "oklch(var(--a22) 0.08 var(--prestige-h) / 0.25)",
         border: `1px solid ${GOLD}`,
         boxShadow: `0 0 30px ${GOLD}33`,
       }}
@@ -42,10 +42,10 @@ export function WeeklyChallengeCelebration({
         🏆
       </motion.span>
       <div className="flex-1 min-w-0">
-        <p className="font-display font-black text-lg text-white">
+        <p className="font-display font-black text-lg text-ink">
           Challenge Complete! 🏆
         </p>
-        <p className="text-xs text-white/70 font-body mt-0.5">
+        <p className="text-xs text-ink/70 font-body mt-0.5">
           {celebration.description}
         </p>
         {celebration.tier === "registered" && (
@@ -68,7 +68,7 @@ export function WeeklyChallengeCelebration({
       <button
         type="button"
         onClick={onDismiss}
-        className="shrink-0 text-white/40 hover:text-white/70 transition-smooth"
+        className="shrink-0 text-ink/40 hover:text-ink/70 transition-smooth"
         aria-label="Dismiss"
         data-ocid="home.weekly_challenge_celebration.dismiss"
       >

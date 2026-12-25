@@ -24,7 +24,7 @@ export default function WelcomePage() {
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse 80% 50% at 50% 0%, oklch(0.22 0.05 var(--primary-h) / 0.28) 0%, transparent 60%)",
+            "radial-gradient(ellipse 80% 50% at 50% 0%, oklch(var(--a22) 0.05 var(--primary-h) / 0.28) 0%, transparent 60%)",
         }}
       />
 
@@ -34,17 +34,17 @@ export default function WelcomePage() {
           animate={{ opacity: 1, y: 0 }}
           className="relative z-10 w-full mt-4 mb-2 px-4 py-3 rounded-xl flex items-center justify-between"
           style={{
-            background: "oklch(0.22 0.04 var(--primary-h) / 0.3)",
+            background: "oklch(var(--a22) 0.04 var(--primary-h) / 0.3)",
             border: "1px solid oklch(var(--primary) / 0.3)",
           }}
         >
-          <p className="font-body text-sm text-white">
+          <p className="font-body text-sm text-ink">
             Save your progress, create a free account
           </p>
           <button
             type="button"
             onClick={() => setDismissBanner(true)}
-            className="text-white/60 hover:text-white transition-smooth"
+            className="text-ink/60 hover:text-ink transition-smooth"
             aria-label="Dismiss"
           >
             <X className="w-4 h-4" />
@@ -63,7 +63,7 @@ export default function WelcomePage() {
           alt="MyBodyWeight"
           className="w-20 h-20 object-contain mx-auto"
           style={{
-            filter: "drop-shadow(0 0 14px oklch(var(--primary) / 0.35))",
+            filter: "drop-shadow(0 0 14px oklch(var(--primary-fill) / 0.35))",
           }}
         />
       </motion.div>
@@ -74,13 +74,13 @@ export default function WelcomePage() {
         transition={{ delay: 0.12, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         className="relative z-10 text-center mb-10"
       >
-        <h1 className="font-display font-black text-4xl uppercase tracking-widest-custom leading-none text-white mb-2">
+        <h1 className="font-display font-black text-4xl uppercase tracking-widest-custom leading-none text-ink mb-2">
           MYBODYWEIGHT
         </h1>
         <p className="font-display font-bold text-lg uppercase tracking-widest-custom text-primary">
           TRAIN LIKE AN ATHLETE
         </p>
-        <p className="font-body text-sm text-white/55 mt-3 leading-relaxed max-w-[280px] mx-auto">
+        <p className="font-body text-sm text-ink/55 mt-3 leading-relaxed max-w-[280px] mx-auto">
           YOUR BODY. YOUR RULES.
         </p>
       </motion.div>
@@ -94,7 +94,7 @@ export default function WelcomePage() {
         <button
           type="button"
           onClick={() => navigate({ to: "/onboarding/create-account" })}
-          className="w-full h-14 rounded-full flex items-center justify-center font-display font-bold text-sm tracking-wide bg-primary text-background transition-smooth hover:opacity-90 active:scale-[0.98]"
+          className="w-full h-14 rounded-full flex items-center justify-center font-display font-bold text-sm tracking-wide bg-primary text-primary-foreground transition-smooth hover:opacity-90 active:scale-[0.98]"
           data-ocid="onboarding-welcome.create_account_button"
         >
           Sign Up
@@ -103,7 +103,7 @@ export default function WelcomePage() {
         <button
           type="button"
           onClick={() => navigate({ to: "/onboarding/auth" })}
-          className="w-full h-14 rounded-full flex items-center justify-center font-display font-bold text-sm tracking-wide text-foreground border border-white/40 bg-transparent transition-smooth hover:opacity-90 active:scale-[0.98]"
+          className="w-full h-14 rounded-full flex items-center justify-center font-display font-bold text-sm tracking-wide text-foreground border border-ink/40 bg-transparent transition-smooth hover:opacity-90 active:scale-[0.98]"
           data-ocid="onboarding-welcome.sign_in_button"
         >
           Sign In

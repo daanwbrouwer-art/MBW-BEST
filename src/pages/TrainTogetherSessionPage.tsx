@@ -172,7 +172,7 @@ function SessionSummary({
         transition={{ type: "spring", stiffness: 200, damping: 15 }}
         className="w-20 h-20 rounded-full flex items-center justify-center mb-5"
         style={{
-          background: "oklch(var(--pulse) / 0.15)",
+          background: "oklch(var(--pulse-fill) / 0.15)",
           border: "2px solid oklch(var(--pulse) / 0.4)",
         }}
       >
@@ -402,7 +402,7 @@ function SessionRunner({
         className="pointer-events-none fixed inset-0 max-w-[430px] mx-auto"
         style={{
           background:
-            "radial-gradient(ellipse 80% 40% at 50% 0%, oklch(0.22 0.04 var(--pulse-h) / 0.2) 0%, transparent 65%)",
+            "radial-gradient(ellipse 80% 40% at 50% 0%, oklch(var(--a22) 0.04 var(--pulse-h) / 0.2) 0%, transparent 65%)",
         }}
       />
 
@@ -458,12 +458,12 @@ function SessionRunner({
               className="relative w-full rounded-3xl overflow-hidden mb-4"
               style={{
                 aspectRatio: "1 / 1",
-                background: "oklch(0.16 0.01 var(--neutral-hue))",
+                background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
                 border: current.modifier
-                  ? `1.5px solid ${current.modifier === "double" ? "oklch(var(--prestige) / 0.4)" : "oklch(0.78 0.04 var(--neutral-hue) / 0.35)"}`
+                  ? `1.5px solid ${current.modifier === "double" ? "oklch(var(--prestige) / 0.4)" : "oklch(var(--t78) 0.04 var(--neutral-hue) / 0.35)"}`
                   : "1px solid oklch(var(--pulse) / 0.2)",
                 boxShadow: current.modifier
-                  ? `0 0 24px ${current.modifier === "double" ? "oklch(var(--prestige) / 0.25)" : "oklch(0.78 0.04 var(--neutral-hue) / 0.2)"}`
+                  ? `0 0 24px ${current.modifier === "double" ? "oklch(var(--prestige-fill) / 0.25)" : "oklch(0.78 0.04 var(--neutral-hue) / 0.2)"}`
                   : undefined,
               }}
             >
@@ -478,9 +478,9 @@ function SessionRunner({
                   style={{
                     background:
                       current.modifier === "double"
-                        ? "oklch(var(--prestige) / 0.9)"
+                        ? "oklch(var(--prestige-fill) / 0.9)"
                         : "oklch(0.78 0.04 var(--neutral-hue) / 0.85)",
-                    color: "oklch(0.08 0.005 var(--neutral-hue))",
+                    color: "oklch(var(--t08) 0.005 var(--neutral-hue))",
                   }}
                   data-ocid="train-together.modifier_banner"
                 >
@@ -491,7 +491,7 @@ function SessionRunner({
 
             <div className="flex items-end justify-between mb-2">
               <div className="min-w-0 flex-1 mr-4">
-                <p className="text-xs font-body text-white/60 uppercase tracking-widest mb-1">
+                <p className="text-xs font-body text-ink/60 uppercase tracking-widest mb-1">
                   STEP {index + 1} OF {total}
                 </p>
                 {owner && (
@@ -519,7 +519,7 @@ function SessionRunner({
                       color:
                         current.modifier === "double"
                           ? "oklch(var(--prestige))"
-                          : "oklch(0.78 0.04 var(--neutral-hue))",
+                          : "oklch(var(--t78) 0.04 var(--neutral-hue))",
                     }}
                   >
                     {current.modifier === "double"
@@ -539,7 +539,7 @@ function SessionRunner({
                       <div className="font-display font-black text-5xl text-pulse leading-none text-shadow-glow tabular-nums">
                         {holdCountdown}
                       </div>
-                      <div className="text-xs font-body text-white/60 uppercase tracking-widest mt-1">
+                      <div className="text-xs font-body text-ink/60 uppercase tracking-widest mt-1">
                         SECONDS
                       </div>
                     </>
@@ -549,7 +549,7 @@ function SessionRunner({
                     <div className="font-display font-black text-5xl text-pulse leading-none text-shadow-glow tabular-nums">
                       {current.value}
                     </div>
-                    <div className="text-xs font-body text-white/60 uppercase tracking-widest mt-1">
+                    <div className="text-xs font-body text-ink/60 uppercase tracking-widest mt-1">
                       REPS
                     </div>
                   </>
@@ -564,7 +564,7 @@ function SessionRunner({
         <motion.div whileTap={{ scale: 0.97 }} whileHover={{ scale: 1.01 }}>
           <Button
             variant="pulse"
-            className="w-full h-14 font-display font-black text-xl tracking-[0.15em] rounded-2xl uppercase shadow-[0_0_40px_oklch(0.68_0.25_180/0.35)]"
+            className="w-full h-14 font-display font-black text-xl tracking-[0.15em] rounded-2xl uppercase shadow-[0_0_40px_oklch(var(--primary-fill)/0.35)]"
             onClick={handleFinishCard}
             disabled={isAdvancing || needsOwner}
             data-ocid="train-together.session_next"

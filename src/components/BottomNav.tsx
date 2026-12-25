@@ -115,7 +115,7 @@ export function BottomNav({ activeIndex }: BottomNavProps) {
         style={{
           paddingInline: `${INSET}%`,
           boxShadow:
-            "0 16px 40px -12px oklch(0 0 0 / 0.7), 0 2px 8px oklch(0 0 0 / 0.35)",
+            "0 16px 40px -12px oklch(0 0 0 / calc(0.7 * var(--shade))), 0 2px 8px oklch(0 0 0 / calc(0.35 * var(--shade)))",
         }}
       >
         <motion.div
@@ -123,7 +123,7 @@ export function BottomNav({ activeIndex }: BottomNavProps) {
           className="absolute inset-0 rounded-full"
           style={{
             background:
-              "linear-gradient(180deg, oklch(0.26 0.014 var(--neutral-hue) / 0.72), oklch(0.13 0.012 var(--neutral-hue) / 0.8))",
+              "linear-gradient(180deg, oklch(var(--s26) 0.014 var(--neutral-hue) / 0.72), oklch(var(--s13) 0.012 var(--neutral-hue) / 0.8))",
             backdropFilter: "blur(20px) saturate(1.4)",
             WebkitBackdropFilter: "blur(20px) saturate(1.4)",
             border: "1px solid oklch(1 0 0 / 0.1)",
@@ -138,8 +138,8 @@ export function BottomNav({ activeIndex }: BottomNavProps) {
           className="absolute -top-[18px] -ml-[26px] h-[52px] w-[52px] rounded-full pointer-events-none"
           style={{
             left,
-            background: `radial-gradient(circle at 50% 25%, oklch(0.32 0.03 var(--neutral-hue)), oklch(0.13 0.012 var(--neutral-hue)))`,
-            boxShadow: `inset 0 0 0 1.5px oklch(var(--${activeRole})), inset 0 0 14px oklch(var(--${activeRole}) / 0.45), 0 0 22px oklch(var(--${activeRole}) / 0.55)`,
+            background: `radial-gradient(circle at 50% 25%, oklch(var(--s32) 0.03 var(--neutral-hue)), oklch(var(--s13) 0.012 var(--neutral-hue)))`,
+            boxShadow: `inset 0 0 0 1.5px oklch(var(--${activeRole}-fill)), inset 0 0 14px oklch(var(--${activeRole}-fill) / 0.45), 0 0 22px oklch(var(--${activeRole}-fill) / 0.55)`,
             transition: "box-shadow 0.3s",
           }}
         />
@@ -152,7 +152,7 @@ export function BottomNav({ activeIndex }: BottomNavProps) {
                 whileTap={{ scale: 0.9 }}
                 onClick={() => navigate({ to: item.to })}
                 className={cn(
-                  "relative flex-1 min-w-0 flex items-center justify-center rounded-full text-white transition-opacity duration-300",
+                  "relative flex-1 min-w-0 flex items-center justify-center rounded-full text-ink transition-opacity duration-300",
                   isActive ? "" : "opacity-60 hover:opacity-90",
                 )}
                 aria-current={isActive ? "page" : undefined}
@@ -172,8 +172,8 @@ export function BottomNav({ activeIndex }: BottomNavProps) {
                     <span
                       className="absolute -top-1 -right-1 w-2 h-2 rounded-full"
                       style={{
-                        background: "oklch(var(--highlight))",
-                        boxShadow: "0 0 6px oklch(var(--highlight))",
+                        background: "oklch(var(--highlight-fill))",
+                        boxShadow: "0 0 6px oklch(var(--highlight-fill))",
                       }}
                       data-ocid="bottom-nav.achievements_unseen_dot"
                     />

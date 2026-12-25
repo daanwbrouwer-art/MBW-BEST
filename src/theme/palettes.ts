@@ -115,50 +115,35 @@ export function getStoredPalette(): PaletteId {
 
 const triple = ({ l, c, h }: Oklch) => `${l} ${c} ${h}`;
 
-/**
- * Neutral tokens derived from a palette's surface — mirrors the calc() steps
- * in index.css's .dark block (card +0.04, popover +0.06, muted +0.10,
- * border +0.15 lightness).
- */
-function surfaceTokens(p: Palette): Record<string, string> {
-  const n = p.neutralHue;
-  const { l, c } = p.surface;
-  const t = (dl: number, dc: number) =>
-    `${(l + dl).toFixed(3)} ${(c + dc).toFixed(3)} ${n}`;
-  return {
-    "--background": t(0, 0),
-    "--card": t(0.04, 0.002),
-    "--popover": t(0.06, 0.004),
-    "--muted": t(0.1, 0.004),
-    "--border": t(0.15, 0.004),
-    "--foreground": `0.96 0.01 ${n}`,
-    "--card-foreground": `0.96 0.01 ${n}`,
-    "--muted-foreground": `0.74 ${Math.min(c * 0.5, 0.03).toFixed(3)} ${n}`,
+/** The same colour, deep enough to read on a light page (4.5:1 on white). */
+export const forLightTheme = ({ l, c, h }: Oklch): Oklch => ({
+  l: Math.min(l, 0.53),
+  c: Math.min(c, 0.19),
+  h,
+});
+
+/** The CSS variables of a palette; index.css derives every other colour. */
+function paletteVars({ neutralHue, surface, colors }: Palette) {
+  const vars: Record<string, string> = {
+    "--neutral-hue": String(neutralHue),
+    "--bg-l": String(surface.l),
+    "--bg-c": String(surface.c),
   };
+  for (const role of Object.keys(colors) as BrandRole[]) {
+    vars[`--${role}-fill`] = triple(colors[role]);
+    vars[`--${role}-deep`] = triple(forLightTheme(colors[role]));
+    vars[`--${role}-h`] = String(colors[role].h);
+  }
+  return vars;
 }
 
 /**
- * Inline CSS variables that render a subtree in `id`'s palette regardless of
- * the app-wide one — used for side-by-side previews. Neutral tokens are
- * restated because custom properties resolve where they're declared, so
- * overriding --neutral-hue alone wouldn't re-tint them.
+ * Inline variables that render a subtree in `id`'s palette regardless of the
+ * app-wide one, for side-by-side previews. The element also needs the class
+ * "dark" or "light", so the derived colours are worked out again on it.
  */
 export function paletteScopeStyle(id: PaletteId): Record<string, string> {
-  const p = PALETTES[id];
-  const n = p.neutralHue;
-  const vars: Record<string, string> = {
-    "--neutral-hue": String(n),
-    "--bg-l": String(p.surface.l),
-    "--bg-c": String(p.surface.c),
-    ...surfaceTokens(p),
-    "--on-brand": `0.16 0.01 ${n}`,
-    "--primary-foreground": `0.16 0.01 ${n}`,
-  };
-  for (const role of Object.keys(p.colors) as BrandRole[]) {
-    vars[`--${role}`] = triple(p.colors[role]);
-    vars[`--${role}-h`] = String(p.colors[role].h);
-  }
-  return vars;
+  return paletteVars(PALETTES[id]);
 }
 
 /** Writes a palette's CSS custom properties onto <html> and remembers the choice. */
@@ -166,14 +151,8 @@ export function applyPalette(id: PaletteId, persist = true): void {
   const palette = PALETTES[id];
   const root = document.documentElement;
   root.dataset.palette = id;
-  root.style.setProperty("--neutral-hue", String(palette.neutralHue));
-  root.style.setProperty("--bg-l", String(palette.surface.l));
-  root.style.setProperty("--bg-c", String(palette.surface.c));
-  for (const role of Object.keys(palette.colors) as BrandRole[]) {
-    const color = palette.colors[role];
-    root.style.setProperty(`--${role}`, triple(color));
-    root.style.setProperty(`--${role}-h`, String(color.h));
-  }
+  for (const [name, value] of Object.entries(paletteVars(palette)))
+    root.style.setProperty(name, value);
   if (persist) {
     try {
       localStorage.setItem(STORAGE_KEY, id);

@@ -83,7 +83,7 @@ export default function WelcomeTipsPage() {
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse 80% 40% at 50% 0%, oklch(0.22 0.04 var(--primary-h) / 0.2) 0%, transparent 55%)",
+            "radial-gradient(ellipse 80% 40% at 50% 0%, oklch(var(--a22) 0.04 var(--primary-h) / 0.2) 0%, transparent 55%)",
         }}
       />
 
@@ -98,7 +98,7 @@ export default function WelcomeTipsPage() {
             <button
               type="button"
               onClick={finish}
-              className="font-body text-sm font-bold text-white/50 hover:text-white transition-smooth"
+              className="font-body text-sm font-bold text-ink/50 hover:text-ink transition-smooth"
               data-ocid="welcome-tips.skip_button"
             >
               Skip
@@ -106,7 +106,7 @@ export default function WelcomeTipsPage() {
           )}
         </div>
 
-        <h1 className="font-display font-black text-2xl uppercase tracking-widest-custom leading-none text-white text-center mb-10">
+        <h1 className="font-display font-black text-2xl uppercase tracking-widest-custom leading-none text-ink text-center mb-10">
           How it works
         </h1>
 
@@ -135,10 +135,10 @@ export default function WelcomeTipsPage() {
               <div className="w-20 h-20 rounded-2xl flex items-center justify-center bg-primary/15 text-primary mb-6">
                 {current.icon}
               </div>
-              <h2 className="font-display font-bold text-white text-xl mb-3">
+              <h2 className="font-display font-bold text-ink text-xl mb-3">
                 {current.title}
               </h2>
-              <p className="font-body text-sm text-white/60 leading-relaxed">
+              <p className="font-body text-sm text-ink/60 leading-relaxed">
                 {current.description}
               </p>
             </motion.div>
@@ -154,7 +154,7 @@ export default function WelcomeTipsPage() {
               key={s.title}
               aria-hidden="true"
               className={`h-2 rounded-full transition-all ${
-                i === step ? "w-6 bg-primary" : "w-2 bg-white/20"
+                i === step ? "w-6 bg-primary" : "w-2 bg-ink/20"
               }`}
             />
           ))}
@@ -165,7 +165,7 @@ export default function WelcomeTipsPage() {
             <button
               type="button"
               onClick={back}
-              className="h-14 px-6 rounded-full font-display font-bold text-sm tracking-wide bg-card border border-border/60 text-white/70 transition-smooth hover:text-white"
+              className="h-14 px-6 rounded-full font-display font-bold text-sm tracking-wide bg-card border border-border/60 text-ink/70 transition-smooth hover:text-ink"
               data-ocid="welcome-tips.back_button"
             >
               Back
@@ -174,7 +174,7 @@ export default function WelcomeTipsPage() {
           <button
             type="button"
             onClick={next}
-            className="flex-1 h-14 rounded-full flex items-center justify-center font-display font-bold text-sm tracking-wide bg-primary text-background transition-smooth hover:opacity-90 active:scale-[0.98]"
+            className="flex-1 h-14 rounded-full flex items-center justify-center font-display font-bold text-sm tracking-wide bg-primary text-primary-foreground transition-smooth hover:opacity-90 active:scale-[0.98]"
             data-ocid="welcome-tips.lets_go_button"
           >
             {isLast ? "Let's Go!" : "Next"}

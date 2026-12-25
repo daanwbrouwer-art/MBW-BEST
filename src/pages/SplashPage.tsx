@@ -30,7 +30,7 @@ export default function SplashPage() {
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse 65% 55% at 50% 45%, oklch(0.22 0.06 var(--primary-h) / 0.35) 0%, oklch(0.15 0.02 220 / 0.1) 55%, transparent 75%)",
+            "radial-gradient(ellipse 65% 55% at 50% 45%, oklch(var(--a22) 0.06 var(--primary-h) / 0.35) 0%, oklch(var(--a15) 0.02 220 / 0.1) 55%, transparent 75%)",
         }}
       />
 
@@ -54,7 +54,7 @@ export default function SplashPage() {
           <div
             className="absolute inset-0 rounded-full pointer-events-none"
             style={{
-              background: "oklch(var(--primary) / 0.22)",
+              background: "oklch(var(--primary-fill) / 0.22)",
               filter: "blur(24px)",
               transform: "scale(1.8)",
             }}
@@ -64,7 +64,7 @@ export default function SplashPage() {
             alt="MyBodyWeight"
             className="relative w-24 h-24 object-contain"
             style={{
-              filter: "drop-shadow(0 0 18px oklch(var(--primary) / 0.45))",
+              filter: "drop-shadow(0 0 18px oklch(var(--primary-fill) / 0.45))",
             }}
           />
         </motion.div>
@@ -76,7 +76,7 @@ export default function SplashPage() {
           transition={{ delay: 0.3, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="flex flex-col items-center gap-2"
         >
-          <h1 className="font-display font-black text-3xl tracking-widest-custom uppercase leading-none text-white">
+          <h1 className="font-display font-black text-3xl tracking-widest-custom uppercase leading-none text-ink">
             MYBODYWEIGHT
           </h1>
           <p className="font-display font-bold text-sm tracking-widest-custom uppercase text-primary">
@@ -95,17 +95,17 @@ export default function SplashPage() {
             className="h-px w-24"
             style={{
               background:
-                "linear-gradient(to right, transparent, oklch(var(--primary) / 0.5), transparent)",
+                "linear-gradient(to right, transparent, oklch(var(--primary-fill) / 0.5), transparent)",
             }}
           />
-          <p className="font-display font-bold text-xs tracking-[0.2em] uppercase text-white/60">
+          <p className="font-display font-bold text-xs tracking-[0.2em] uppercase text-ink/60">
             YOUR BODY. YOUR RULES.
           </p>
           <div
             className="h-px w-24"
             style={{
               background:
-                "linear-gradient(to right, transparent, oklch(var(--primary) / 0.5), transparent)",
+                "linear-gradient(to right, transparent, oklch(var(--primary-fill) / 0.5), transparent)",
             }}
           />
         </motion.div>
@@ -128,7 +128,7 @@ export default function SplashPage() {
             repeat: Number.POSITIVE_INFINITY,
             ease: "easeInOut",
           }}
-          className="font-display text-xs tracking-[0.25em] uppercase text-white/50"
+          className="font-display text-xs tracking-[0.25em] uppercase text-ink/50"
         >
           TAP TO CONTINUE
         </motion.p>

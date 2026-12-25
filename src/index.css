@@ -10,36 +10,41 @@
    * match it. Neutrals borrow --neutral-hue so each palette tints the whole
    * surface, not just accents.
    */
-  :root {
+  :root,
+  .light {
     --font-display: "Space Grotesk";
     --font-body: "General Sans";
     --font-mono: monospace;
     --radius: 0.75rem;
 
     /* ♠ ♥ ♦ ♣ */
-    --primary: 0.92 0.21 125;
+    --primary-fill: 0.92 0.21 125;
+    --primary-deep: 0.53 0.19 125;
     --primary-h: 125;
-    --energy: 0.75 0.15 23;
+    --energy-fill: 0.75 0.15 23;
+    --energy-deep: 0.53 0.15 23;
     --energy-h: 23;
-    --prestige: 0.79 0.16 90;
+    --prestige-fill: 0.79 0.16 90;
+    --prestige-deep: 0.53 0.16 90;
     --prestige-h: 90;
-    --pulse: 0.73 0.15 234;
+    --pulse-fill: 0.73 0.15 234;
+    --pulse-deep: 0.53 0.15 234;
     --pulse-h: 234;
     /* Fifth, non-suit accent for things that must pop (see palettes.ts). */
-    --highlight: 0.78 0.22 328;
+    --highlight-fill: 0.78 0.22 328;
+    --highlight-deep: 0.53 0.19 328;
     --highlight-h: 328;
     /* "Done" green — the same in every theme, so completed always reads
        the same: weekly goal met, challenge complete. */
-    --success: 0.8 0.19 148;
     --neutral-hue: 250;
     /* Background depth; set per palette by applyPalette() (src/theme/palettes.ts). */
     --bg-l: 0.14;
     --bg-c: 0.006;
 
-    /* Text on any brand colour: all four are light, so dark text everywhere. */
+    /* Text on any brand fill: all are light, so dark text everywhere. */
     --on-brand: 0.16 0.01 var(--neutral-hue);
 
-    --background: 0.99 0.005 var(--neutral-hue);
+    --background: 0.965 0.006 var(--neutral-hue);
     --foreground: 0.15 0.01 var(--neutral-hue);
     --card: 1 0 0;
     --card-foreground: 0.15 0.01 var(--neutral-hue);
@@ -49,7 +54,7 @@
     --secondary: 0.95 0.01 var(--neutral-hue);
     --secondary-foreground: 0.25 0.01 var(--neutral-hue);
     --muted: 0.95 0.01 var(--neutral-hue);
-    --muted-foreground: 0.45 0.01 var(--neutral-hue);
+    --muted-foreground: 0.47 0.012 var(--neutral-hue);
     --accent: var(--primary);
     --accent-foreground: var(--on-brand);
     --destructive: 0.55 0.22 25;
@@ -74,8 +79,164 @@
     --sidebar-ring: var(--primary);
   }
 
-  /* The app always renders dark (RootLayout). */
+  /* The bright theme (src/theme/mode.ts). --primary-fill (buttons, tints,
+     glows) is the vivid brand colour in both themes; --primary (text, icons,
+     borders) is a deep version here, so it reads on a light page.
+     --s surfaces, --a tinted surfaces, --b borders, --t text and icons: the
+     number is the step's lightness in the dark theme. */
+  .light {
+    --primary: var(--primary-deep);
+    --energy: var(--energy-deep);
+    --prestige: var(--prestige-deep);
+    --pulse: var(--pulse-deep);
+    --highlight: var(--highlight-deep);
+    --success: 0.53 0.16 148;
+    --ink: 0.18 0.01 var(--neutral-hue);
+    /* Faint text (text-ink/40) needs more ink on a light page to stay readable. */
+    --ink-text: 0.22;
+    --shade: 0.28;
+    --tile: oklch(1 0 0);
+    --s19: 1;
+    --s08: 0.985;
+    --s10: 0.985;
+    --s11: 0.965;
+    --s12: 0.945;
+    --s13: 0.958;
+    --s14: 0.97;
+    --s15: 0.985;
+    --s16: 1;
+    --s17: 1;
+    --s18: 1;
+    --s20: 0.975;
+    --s22: 0.95;
+    --s24: 0.932;
+    --s26: 0.915;
+    --s28: 0.902;
+    --s30: 0.89;
+    --s32: 0.877;
+    --s35: 0.857;
+    --s36: 0.85;
+    --s40: 0.819;
+    --s45: 0.78;
+    --a15: 0.965;
+    --a16: 0.965;
+    --a17: 0.965;
+    --a18: 0.96;
+    --a19: 0.955;
+    --a20: 0.95;
+    --a22: 0.942;
+    --a25: 0.93;
+    --b08: 0.98;
+    --b20: 0.91;
+    --b22: 0.898;
+    --b24: 0.887;
+    --b26: 0.875;
+    --b28: 0.86;
+    --b30: 0.845;
+    --b32: 0.83;
+    --b38: 0.762;
+    --b40: 0.74;
+    --t08: 0.08;
+    --t10: 0.1;
+    --t12: 0.12;
+    --t32: 0.815;
+    --t40: 0.68;
+    --t42: 0.6;
+    --t45: 0.55;
+    --t50: 0.53;
+    --t55: 0.51;
+    --t60: 0.49;
+    --t62: 0.482;
+    --t65: 0.47;
+    --t68: 0.449;
+    --t70: 0.434;
+    --t72: 0.42;
+    --t75: 0.39;
+    --t78: 0.36;
+    --t82: 0.313;
+    --t90: 0.22;
+    --t92: 0.208;
+    --t94: 0.196;
+    --t95: 0.19;
+    --t96: 0.184;
+  }
+
+  /* The dark theme is the default. Also used on a single part of the page
+     (playing cards, celebrations) that stays dark in the bright theme. */
   .dark {
+    --primary: var(--primary-fill);
+    --energy: var(--energy-fill);
+    --prestige: var(--prestige-fill);
+    --pulse: var(--pulse-fill);
+    --highlight: var(--highlight-fill);
+    --success: 0.8 0.19 148;
+    --ink: 1 0 0;
+    --ink-text: 0;
+    --shade: 1;
+    --tile: #1a1a1a;
+    --s19: 0.19;
+    --s08: 0.08;
+    --s10: 0.1;
+    --s11: 0.11;
+    --s12: 0.12;
+    --s13: 0.13;
+    --s14: 0.14;
+    --s15: 0.15;
+    --s16: 0.16;
+    --s17: 0.17;
+    --s18: 0.18;
+    --s20: 0.2;
+    --s22: 0.22;
+    --s24: 0.24;
+    --s26: 0.26;
+    --s28: 0.28;
+    --s30: 0.3;
+    --s32: 0.32;
+    --s35: 0.35;
+    --s36: 0.36;
+    --s40: 0.4;
+    --s45: 0.45;
+    --a15: 0.15;
+    --a16: 0.16;
+    --a17: 0.17;
+    --a18: 0.18;
+    --a19: 0.19;
+    --a20: 0.2;
+    --a22: 0.22;
+    --a25: 0.25;
+    --b08: 0.08;
+    --b20: 0.2;
+    --b22: 0.22;
+    --b24: 0.24;
+    --b26: 0.26;
+    --b28: 0.28;
+    --b30: 0.3;
+    --b32: 0.32;
+    --b38: 0.38;
+    --b40: 0.4;
+    --t08: 0.08;
+    --t10: 0.1;
+    --t12: 0.12;
+    --t32: 0.32;
+    --t40: 0.4;
+    --t42: 0.42;
+    --t45: 0.45;
+    --t50: 0.5;
+    --t55: 0.55;
+    --t60: 0.6;
+    --t62: 0.62;
+    --t65: 0.65;
+    --t68: 0.68;
+    --t70: 0.7;
+    --t72: 0.72;
+    --t75: 0.75;
+    --t78: 0.78;
+    --t82: 0.82;
+    --t90: 0.9;
+    --t92: 0.92;
+    --t94: 0.94;
+    --t95: 0.95;
+    --t96: 0.96;
     /* Surfaces step up from the palette's background (--bg-l / --bg-c);
        keep in sync with surfaceTokens() in src/theme/palettes.ts. */
     --background: var(--bg-l) var(--bg-c) var(--neutral-hue);
@@ -208,13 +369,13 @@
   .bg-gradient-fitness {
     background: radial-gradient(
       ellipse at 50% 0%,
-      oklch(0.22 0.03 var(--primary-h) / 0.4) 0%,
-      oklch(0.12 0.008 var(--neutral-hue)) 60%
+      oklch(var(--a22) 0.03 var(--primary-h) / 0.4) 0%,
+      oklch(var(--s12) 0.008 var(--neutral-hue)) 60%
     );
   }
 
   .card-glow-cyan {
-    box-shadow: 0 0 40px oklch(var(--primary) / 0.25), 0 4px 40px
+    box-shadow: 0 0 40px oklch(var(--primary-fill) / 0.25), 0 4px 40px
       oklch(0 0 0 / 0.5);
   }
 
@@ -274,12 +435,12 @@
 
   .btn-cta-primary:hover {
     transform: scale(1.05);
-    box-shadow: 0 0 20px oklch(var(--primary) / 0.4);
+    box-shadow: 0 0 20px oklch(var(--primary-fill) / 0.4);
   }
 
   .joker-pulse-effect {
     animation: jokerPulse 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
-    box-shadow: 0 0 30px oklch(var(--primary) / 0.6), 0 0 60px
+    box-shadow: 0 0 30px oklch(var(--primary-fill) / 0.6), 0 0 60px
       oklch(var(--primary) / 0.2);
   }
 }
@@ -396,17 +557,17 @@
   @keyframes jokerPulse {
     0% {
       transform: scale(0.95);
-      box-shadow: 0 0 20px oklch(var(--primary) / 0.4), 0 0 40px
+      box-shadow: 0 0 20px oklch(var(--primary-fill) / 0.4), 0 0 40px
         oklch(var(--primary) / 0.1);
     }
     50% {
       transform: scale(1.02);
-      box-shadow: 0 0 40px oklch(var(--primary) / 0.6), 0 0 80px
+      box-shadow: 0 0 40px oklch(var(--primary-fill) / 0.6), 0 0 80px
         oklch(var(--primary) / 0.3);
     }
     100% {
       transform: scale(1);
-      box-shadow: 0 0 30px oklch(var(--primary) / 0.4), 0 0 60px
+      box-shadow: 0 0 30px oklch(var(--primary-fill) / 0.4), 0 0 60px
         oklch(var(--primary) / 0.2);
     }
   }
@@ -425,7 +586,7 @@
 .card-hero {
   will-change: transform;
   border-radius: 20px;
-  box-shadow: 0 0 50px oklch(var(--primary) / 0.2), 0 8px 48px
+  box-shadow: 0 0 50px oklch(var(--primary-fill) / 0.2), 0 8px 48px
     oklch(0 0 0 / 0.6), 0 2px 12px oklch(0 0 0 / 0.4);
 }
 
@@ -451,15 +612,15 @@
 
 @keyframes nextCardGlow {
   0% {
-    box-shadow: 0 0 40px oklch(var(--primary) / 0.35), 0 4px 20px
+    box-shadow: 0 0 40px oklch(var(--primary-fill) / 0.35), 0 4px 20px
       oklch(0 0 0 / 0.4);
   }
   50% {
-    box-shadow: 0 0 70px oklch(var(--primary) / 0.6), 0 6px 30px
+    box-shadow: 0 0 70px oklch(var(--primary-fill) / 0.6), 0 6px 30px
       oklch(0 0 0 / 0.45);
   }
   100% {
-    box-shadow: 0 0 40px oklch(var(--primary) / 0.35), 0 4px 20px
+    box-shadow: 0 0 40px oklch(var(--primary-fill) / 0.35), 0 4px 20px
       oklch(0 0 0 / 0.4);
   }
 }
@@ -478,7 +639,7 @@
 }
 
 .bg-nav {
-  background: oklch(0.1 0.008 var(--neutral-hue) / 0.97);
+  background: oklch(var(--background) / 0.97);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
 }
@@ -661,15 +822,15 @@
 /* Teal glow pulse on card land */
 @keyframes card-land-glow {
   0% {
-    box-shadow: 0 0 20px oklch(var(--primary) / 0.1), 0 8px 32px
+    box-shadow: 0 0 20px oklch(var(--primary-fill) / 0.1), 0 8px 32px
       oklch(0 0 0 / 0.7);
   }
   40% {
-    box-shadow: 0 0 50px oklch(var(--primary) / 0.35), 0 8px 32px
+    box-shadow: 0 0 50px oklch(var(--primary-fill) / 0.35), 0 8px 32px
       oklch(0 0 0 / 0.7);
   }
   100% {
-    box-shadow: 0 0 24px oklch(var(--primary) / 0.2), 0 8px 32px
+    box-shadow: 0 0 24px oklch(var(--primary-fill) / 0.2), 0 8px 32px
       oklch(0 0 0 / 0.7);
   }
 }
@@ -717,19 +878,19 @@
 /* Teal glow burst for Joker */
 @keyframes joker-glow-burst {
   0% {
-    box-shadow: 0 0 20px oklch(var(--primary) / 0.1), 0 8px 32px
+    box-shadow: 0 0 20px oklch(var(--primary-fill) / 0.1), 0 8px 32px
       oklch(0 0 0 / 0.7);
   }
   30% {
-    box-shadow: 0 0 80px oklch(var(--primary) / 0.6), 0 0 140px
+    box-shadow: 0 0 80px oklch(var(--primary-fill) / 0.6), 0 0 140px
       oklch(var(--primary) / 0.25), 0 8px 32px oklch(0 0 0 / 0.7);
   }
   60% {
-    box-shadow: 0 0 60px oklch(var(--primary) / 0.5), 0 0 100px
+    box-shadow: 0 0 60px oklch(var(--primary-fill) / 0.5), 0 0 100px
       oklch(var(--primary) / 0.2), 0 8px 32px oklch(0 0 0 / 0.7);
   }
   100% {
-    box-shadow: 0 0 40px oklch(var(--primary) / 0.35), 0 0 60px
+    box-shadow: 0 0 40px oklch(var(--primary-fill) / 0.35), 0 0 60px
       oklch(var(--primary) / 0.15), 0 8px 32px oklch(0 0 0 / 0.7);
   }
 }
@@ -881,13 +1042,13 @@
 .deck-selection-card:hover {
   transform: scale(1.05);
   border-color: oklch(var(--primary));
-  box-shadow: 0 0 40px oklch(var(--primary) / 0.25), 0 4px 40px
+  box-shadow: 0 0 40px oklch(var(--primary-fill) / 0.25), 0 4px 40px
     oklch(0 0 0 / 0.5);
 }
 
 .deck-selection-card.selected {
   border-color: oklch(var(--primary));
-  box-shadow: 0 0 40px oklch(var(--primary) / 0.35), 0 4px 40px
+  box-shadow: 0 0 40px oklch(var(--primary-fill) / 0.35), 0 4px 40px
     oklch(0 0 0 / 0.5);
 }
 
@@ -955,6 +1116,14 @@
    hue-rotate undoes the resulting color-wheel flip (so land stays roughly
    green/tan instead of purple), and the brightness/contrast pull keeps it
    from reading as a stark true-invert. */
-.map-tiles-osm-dark {
+.dark .map-tiles-osm-dark {
   filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.9);
+}
+
+/* The emblem is a white picture: black on the bright theme. */
+.light img[src*="logo-white"] {
+  filter: brightness(0.1) !important;
+}
+.light .dark img[src*="logo-white"] {
+  filter: none !important;
 }

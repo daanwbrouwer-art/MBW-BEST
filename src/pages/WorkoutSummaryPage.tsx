@@ -274,12 +274,12 @@ function StatCard({
       className="rounded-2xl p-4 flex flex-col gap-2"
       style={{
         background: glow
-          ? "oklch(0.17 0.015 var(--primary-h) / 0.4)"
-          : "oklch(0.16 0.01 var(--neutral-hue))",
+          ? "oklch(var(--a17) 0.015 var(--primary-h) / 0.4)"
+          : "oklch(var(--s16) 0.01 var(--neutral-hue))",
         border: glow
           ? "1px solid oklch(var(--primary) / 0.4)"
-          : "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.6)",
-        boxShadow: glow ? "0 0 24px oklch(var(--primary) / 0.18)" : "none",
+          : "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.6)",
+        boxShadow: glow ? "0 0 24px oklch(var(--primary-fill) / 0.18)" : "none",
       }}
       data-ocid="workout-summary.stat_card"
     >
@@ -287,7 +287,7 @@ function StatCard({
         style={{
           color: glow
             ? "oklch(var(--primary))"
-            : "oklch(0.78 0.008 var(--neutral-hue))",
+            : "oklch(var(--t78) 0.008 var(--neutral-hue))",
         }}
       >
         {icon}
@@ -297,7 +297,7 @@ function StatCard({
       </p>
       <p
         className="text-xs font-body uppercase tracking-wider"
-        style={{ color: "oklch(0.78 0.008 var(--neutral-hue))" }}
+        style={{ color: "oklch(var(--t78) 0.008 var(--neutral-hue))" }}
       >
         {label}
       </p>
@@ -721,7 +721,7 @@ export default function WorkoutSummaryPage() {
         className="pointer-events-none absolute inset-0 z-0"
         style={{
           background:
-            "radial-gradient(ellipse 90% 45% at 50% 0%, oklch(var(--primary) / 0.13) 0%, transparent 65%)",
+            "radial-gradient(ellipse 90% 45% at 50% 0%, oklch(var(--primary-fill) / 0.13) 0%, transparent 65%)",
         }}
       />
 
@@ -730,10 +730,10 @@ export default function WorkoutSummaryPage() {
         <Logo size="md" showIcon />
         {deckLabel && (
           <span
-            className="text-xs font-display font-bold text-white/70 rounded-full px-3 py-1"
+            className="text-xs font-display font-bold text-ink/70 rounded-full px-3 py-1"
             style={{
-              background: "oklch(0.16 0.01 var(--neutral-hue))",
-              border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.6)",
+              background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
+              border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.6)",
             }}
           >
             {deckLabel}
@@ -754,10 +754,10 @@ export default function WorkoutSummaryPage() {
           }}
           className="w-24 h-24 rounded-full flex items-center justify-center mb-5"
           style={{
-            background: "oklch(0.17 0.015 var(--primary-h) / 0.3)",
+            background: "oklch(var(--a17) 0.015 var(--primary-h) / 0.3)",
             border: "2px solid oklch(var(--primary) / 0.5)",
             boxShadow:
-              "0 0 60px oklch(var(--primary) / 0.35), 0 0 120px oklch(var(--primary) / 0.1)",
+              "0 0 60px oklch(var(--primary-fill) / 0.35), 0 0 120px oklch(var(--primary-fill) / 0.1)",
           }}
         >
           <Trophy
@@ -769,7 +769,7 @@ export default function WorkoutSummaryPage() {
         <h1
           className="reveal-wipe font-display font-black text-4xl text-foreground tracking-tight mb-1 text-center"
           style={{
-            textShadow: "0 0 24px oklch(var(--primary) / 0.4)",
+            textShadow: "0 0 24px oklch(var(--primary-fill) / 0.4)",
             animationDelay: "0.25s",
           }}
         >
@@ -782,7 +782,7 @@ export default function WorkoutSummaryPage() {
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.35 }}
-          className="font-body text-sm text-white/70 text-center"
+          className="font-body text-sm text-ink/70 text-center"
         >
           {deckName}
         </motion.p>
@@ -796,7 +796,7 @@ export default function WorkoutSummaryPage() {
           transition={{ delay: 0.4, duration: 0.4 }}
           className="relative z-10 mx-5 mb-6 rounded-2xl px-5 py-4 flex items-center gap-3"
           style={{
-            background: "oklch(0.17 0.015 var(--primary-h) / 0.4)",
+            background: "oklch(var(--a17) 0.015 var(--primary-h) / 0.4)",
             border: "1px solid oklch(var(--primary) / 0.3)",
           }}
           data-ocid="workout-summary.motivation_banner"
@@ -823,7 +823,7 @@ export default function WorkoutSummaryPage() {
           transition={{ delay: 0.38, duration: 0.4 }}
           className="relative z-10 mx-5 mb-6 rounded-2xl px-4 py-3 flex items-center gap-3"
           style={{
-            background: "oklch(0.2 0.05 var(--prestige-h) / 0.15)",
+            background: "oklch(var(--a20) 0.05 var(--prestige-h) / 0.15)",
             border: "1px solid oklch(var(--prestige) / 0.4)",
           }}
           data-ocid="workout-summary.invalid_session_warning"
@@ -892,8 +892,8 @@ export default function WorkoutSummaryPage() {
           <div
             className="rounded-2xl overflow-hidden"
             style={{
-              background: "oklch(0.16 0.01 var(--neutral-hue))",
-              border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.5)",
+              background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
+              border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.5)",
             }}
           >
             {exerciseRows.map((row, i) => (
@@ -903,7 +903,7 @@ export default function WorkoutSummaryPage() {
                 style={{
                   borderBottom:
                     i < exerciseRows.length - 1
-                      ? "1px solid oklch(0.22 0.01 var(--neutral-hue) / 0.5)"
+                      ? "1px solid oklch(var(--b22) 0.01 var(--neutral-hue) / 0.5)"
                       : "none",
                 }}
                 data-ocid={`workout-summary.exercise.item.${i + 1}`}
@@ -928,7 +928,7 @@ export default function WorkoutSummaryPage() {
                   </span>
                   <span
                     className="font-body text-xs uppercase tracking-wide"
-                    style={{ color: "oklch(0.75 0.008 var(--neutral-hue))" }}
+                    style={{ color: "oklch(var(--t75) 0.008 var(--neutral-hue))" }}
                   >
                     {row.hold ? "sec" : row.reps === 0 ? "hold" : "reps"}
                   </span>
@@ -940,14 +940,14 @@ export default function WorkoutSummaryPage() {
               className="flex items-center justify-between px-5 py-4"
               style={{
                 borderTop:
-                  "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.6)",
-                background: "oklch(0.17 0.015 var(--primary-h) / 0.2)",
+                  "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.6)",
+                background: "oklch(var(--a17) 0.015 var(--primary-h) / 0.2)",
               }}
               data-ocid="workout-summary.total_reps"
             >
               <span
                 className="font-display font-bold text-xs uppercase tracking-widest"
-                style={{ color: "oklch(0.78 0.008 var(--neutral-hue))" }}
+                style={{ color: "oklch(var(--t78) 0.008 var(--neutral-hue))" }}
               >
                 Total Reps
               </span>
@@ -960,7 +960,7 @@ export default function WorkoutSummaryPage() {
                 </span>
                 <span
                   className="font-body text-xs uppercase tracking-wide"
-                  style={{ color: "oklch(0.75 0.008 var(--neutral-hue))" }}
+                  style={{ color: "oklch(var(--t75) 0.008 var(--neutral-hue))" }}
                 >
                   reps
                 </span>
@@ -985,8 +985,8 @@ export default function WorkoutSummaryPage() {
           <div
             className="rounded-2xl overflow-hidden"
             style={{
-              background: "oklch(0.16 0.01 var(--neutral-hue))",
-              border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.5)",
+              background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
+              border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.5)",
             }}
           >
             {suitGroups.map((g, i) => (
@@ -996,7 +996,7 @@ export default function WorkoutSummaryPage() {
                 style={{
                   borderBottom:
                     i < suitGroups.length - 1
-                      ? "1px solid oklch(0.22 0.01 var(--neutral-hue) / 0.5)"
+                      ? "1px solid oklch(var(--b22) 0.01 var(--neutral-hue) / 0.5)"
                       : "none",
                 }}
                 data-ocid={`workout-summary.category.item.${i + 1}`}
@@ -1016,7 +1016,7 @@ export default function WorkoutSummaryPage() {
                   </span>
                   <span
                     className="font-body text-xs uppercase tracking-wide"
-                    style={{ color: "oklch(0.75 0.008 var(--neutral-hue))" }}
+                    style={{ color: "oklch(var(--t75) 0.008 var(--neutral-hue))" }}
                   >
                     cards
                   </span>
@@ -1029,7 +1029,7 @@ export default function WorkoutSummaryPage() {
                 style={{
                   borderTop:
                     suitGroups.length > 0
-                      ? "1px solid oklch(0.22 0.01 var(--neutral-hue) / 0.5)"
+                      ? "1px solid oklch(var(--b22) 0.01 var(--neutral-hue) / 0.5)"
                       : "none",
                 }}
                 data-ocid="workout-summary.joker_count"
@@ -1046,7 +1046,7 @@ export default function WorkoutSummaryPage() {
                   </span>
                   <span
                     className="font-body text-xs uppercase tracking-wide"
-                    style={{ color: "oklch(0.75 0.008 var(--neutral-hue))" }}
+                    style={{ color: "oklch(var(--t75) 0.008 var(--neutral-hue))" }}
                   >
                     cards
                   </span>
@@ -1072,7 +1072,7 @@ export default function WorkoutSummaryPage() {
           <div
             className="rounded-2xl overflow-hidden"
             style={{
-              background: "oklch(0.17 0.015 var(--primary-h) / 0.25)",
+              background: "oklch(var(--a17) 0.015 var(--primary-h) / 0.25)",
               border: "1px solid oklch(var(--primary) / 0.35)",
             }}
           >
@@ -1083,7 +1083,7 @@ export default function WorkoutSummaryPage() {
                 style={{
                   borderBottom:
                     i < earnedThisSession.length - 1
-                      ? "1px solid oklch(0.22 0.01 var(--neutral-hue) / 0.5)"
+                      ? "1px solid oklch(var(--b22) 0.01 var(--neutral-hue) / 0.5)"
                       : "none",
                 }}
                 data-ocid={`workout-summary.achievement_earned.${i + 1}`}
@@ -1095,7 +1095,7 @@ export default function WorkoutSummaryPage() {
                   <p className="font-display font-bold text-sm text-foreground truncate">
                     {a.name}
                   </p>
-                  <p className="font-body text-xs text-white/60 truncate">
+                  <p className="font-body text-xs text-ink/60 truncate">
                     {a.description}
                   </p>
                 </div>
@@ -1109,14 +1109,14 @@ export default function WorkoutSummaryPage() {
         <div
           className="relative z-10 mx-5 mb-6 rounded-2xl p-8 text-center"
           style={{
-            background: "oklch(0.16 0.01 var(--neutral-hue))",
-            border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.4)",
+            background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
+            border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.4)",
           }}
           data-ocid="workout-summary.empty_state"
         >
           <div
             className="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4"
-            style={{ background: "oklch(var(--primary) / 0.1)" }}
+            style={{ background: "oklch(var(--primary-fill) / 0.1)" }}
           >
             <Trophy
               className="w-7 h-7"
@@ -1126,7 +1126,7 @@ export default function WorkoutSummaryPage() {
           <p className="font-display font-bold text-sm text-foreground mb-1">
             No workout yet
           </p>
-          <p className="text-white/70 font-body text-xs">
+          <p className="text-ink/70 font-body text-xs">
             Complete a workout to see your statistics here.
           </p>
         </div>
@@ -1144,7 +1144,7 @@ export default function WorkoutSummaryPage() {
             transition={{ delay: 0.65, duration: 0.4 }}
             className="rounded-2xl px-5 py-4 flex items-center gap-3 cursor-pointer"
             style={{
-              background: "oklch(0.17 0.015 var(--neutral-hue) / 0.6)",
+              background: "oklch(var(--s17) 0.015 var(--neutral-hue) / 0.6)",
               border: "1px solid oklch(var(--pulse) / 0.5)",
             }}
             onClick={() => navigate({ to: "/onboarding/auth" })}
@@ -1155,10 +1155,10 @@ export default function WorkoutSummaryPage() {
               style={{ color: "oklch(var(--pulse))" }}
             />
             <div className="min-w-0">
-              <p className="font-display font-bold text-sm text-white leading-snug">
+              <p className="font-display font-bold text-sm text-ink leading-snug">
                 Sign in to keep your workout history
               </p>
-              <p className="font-body text-xs text-white/60 mt-0.5">
+              <p className="font-body text-xs text-ink/60 mt-0.5">
                 As a guest, your streak and records stay on this phone, but
                 workouts aren't added to your history.
               </p>
@@ -1176,7 +1176,7 @@ export default function WorkoutSummaryPage() {
             className="w-full h-14 font-display font-black text-xl tracking-widest rounded-2xl"
             style={{
               boxShadow:
-                "0 0 40px oklch(var(--primary) / 0.35), 0 4px 20px oklch(0 0 0 / 0.3)",
+                "0 0 40px oklch(var(--primary-fill) / 0.35), 0 4px 20px oklch(0 0 0 / calc(0.3 * var(--shade)))",
             }}
             onClick={handleNewWorkout}
             data-ocid="workout-summary.new_workout_button"
@@ -1197,8 +1197,8 @@ export default function WorkoutSummaryPage() {
               variant="outline"
               className="w-full h-14 font-display font-black text-lg tracking-widest rounded-2xl hover:border-primary/40"
               style={{
-                background: "oklch(0.16 0.01 var(--neutral-hue) / 0.8)",
-                border: "1px solid oklch(0.38 0.01 var(--neutral-hue) / 0.8)",
+                background: "oklch(var(--s16) 0.01 var(--neutral-hue) / 0.8)",
+                border: "1px solid oklch(var(--b38) 0.01 var(--neutral-hue) / 0.8)",
               }}
               onClick={handleAddMore}
               data-ocid="workout-summary.add_more_button"
@@ -1219,8 +1219,8 @@ export default function WorkoutSummaryPage() {
             variant="outline"
             className="w-full h-14 font-display font-black text-xl tracking-widest rounded-2xl hover:border-primary/40"
             style={{
-              background: "oklch(0.16 0.01 var(--neutral-hue) / 0.8)",
-              border: "1px solid oklch(0.38 0.01 var(--neutral-hue) / 0.8)",
+              background: "oklch(var(--s16) 0.01 var(--neutral-hue) / 0.8)",
+              border: "1px solid oklch(var(--b38) 0.01 var(--neutral-hue) / 0.8)",
             }}
             onClick={handleHome}
             data-ocid="workout-summary.home_button"

@@ -56,7 +56,7 @@ export function LocationPermissionSheet({
           background: "oklch(var(--background))",
           border: "1px solid oklch(var(--primary) / 0.3)",
           borderBottom: "none",
-          boxShadow: "0 -20px 60px oklch(0 0 0 / 0.6)",
+          boxShadow: "0 -20px 60px oklch(0 0 0 / calc(0.6 * var(--shade)))",
         }}
         onClick={(event) => event.stopPropagation()}
       >
@@ -64,23 +64,23 @@ export function LocationPermissionSheet({
           <div className="-mt-3 pt-3 pb-6" {...handle}>
             <div
               className="w-10 h-1 rounded-full mx-auto"
-              style={{ background: "oklch(0.4 0.01 var(--neutral-hue))" }}
+              style={{ background: "oklch(var(--s40) 0.01 var(--neutral-hue))" }}
             />
           </div>
 
           <div
             className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4"
-            style={{ background: "oklch(var(--primary) / 0.18)" }}
+            style={{ background: "oklch(var(--primary-fill) / 0.18)" }}
           >
             <span className="text-2xl" aria-hidden="true">
               📍
             </span>
           </div>
 
-          <h2 className="font-display font-black text-xl text-white text-center leading-tight mb-2">
+          <h2 className="font-display font-black text-xl text-ink text-center leading-tight mb-2">
             Find parks and training partners near you
           </h2>
-          <p className="text-sm text-white/70 font-body text-center mb-7">
+          <p className="text-sm text-ink/70 font-body text-center mb-7">
             MyBodyWeight uses your location to show nearby calisthenics parks
             and other people training close by. You can turn this off anytime.
           </p>
@@ -89,7 +89,7 @@ export function LocationPermissionSheet({
             type="button"
             onClick={handleAllow}
             disabled={isRequesting}
-            className="w-full h-14 rounded-full flex items-center justify-center font-display font-bold text-sm tracking-wide bg-primary text-background transition-smooth hover:opacity-90 active:scale-[0.98] disabled:opacity-60 mb-3"
+            className="w-full h-14 rounded-full flex items-center justify-center font-display font-bold text-sm tracking-wide bg-primary text-primary-foreground transition-smooth hover:opacity-90 active:scale-[0.98] disabled:opacity-60 mb-3"
             data-ocid="location-permission.allow_button"
           >
             {isRequesting ? (

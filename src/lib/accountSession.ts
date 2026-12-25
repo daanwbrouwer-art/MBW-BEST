@@ -46,6 +46,7 @@ import { Purchases } from "@revenuecat/purchases-capacitor";
 const DEVICE_KEYS = new Set([
   "mbw_trial",
   "mbw_palette",
+  "mbw_theme_mode",
   "mbw_palette_votes",
   "mbw_notifications",
   "mbw_location_prompted",

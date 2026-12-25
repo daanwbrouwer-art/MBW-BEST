@@ -36,14 +36,14 @@ export function WeeklyChallengeCard({
       <div
         className="relative w-full rounded-2xl overflow-hidden pl-5 pr-4 py-4"
         style={{
-          background: "#1a1a1a",
-          border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.5)",
+          background: "var(--tile)",
+          border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.5)",
         }}
         data-ocid="home.weekly_challenge_card"
       >
         <div
           className="absolute left-0 top-0 bottom-0 w-1"
-          style={{ background: completed ? DONE : TEAL }}
+          style={{ background: completed ? DONE : "oklch(var(--prestige-fill))" }}
         />
 
         <div className="flex items-center justify-between mb-2">
@@ -64,13 +64,13 @@ export function WeeklyChallengeCard({
           )}
         </div>
 
-        <p className="font-display font-bold text-sm text-white mb-3 leading-snug">
+        <p className="font-display font-bold text-sm text-ink mb-3 leading-snug">
           {challenge.description}
         </p>
 
         <div
           className="w-full h-1.5 rounded-full overflow-hidden mb-1.5"
-          style={{ background: "oklch(0.22 0.012 var(--neutral-hue))" }}
+          style={{ background: "oklch(var(--s22) 0.012 var(--neutral-hue))" }}
         >
           <motion.div
             className="h-full rounded-full"
@@ -78,7 +78,7 @@ export function WeeklyChallengeCard({
             animate={{ width: `${pct}%` }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             style={{
-              background: completed ? DONE : TEAL,
+              background: completed ? DONE : "oklch(var(--prestige-fill))",
               boxShadow: completed ? `0 0 8px ${DONE}` : `0 0 6px ${TEAL}`,
             }}
           />
@@ -87,14 +87,14 @@ export function WeeklyChallengeCard({
         <div className="flex items-center justify-between">
           <span
             className="text-xs font-body"
-            style={{ color: "oklch(0.6 0.008 var(--neutral-hue))" }}
+            style={{ color: "oklch(var(--t60) 0.008 var(--neutral-hue))" }}
             data-ocid="home.weekly_challenge_card.progress_text"
           >
             {progress.current} / {progress.target} {challenge.unitLabel}
           </span>
           <span
             className="text-xs font-body"
-            style={{ color: "oklch(0.5 0.008 var(--neutral-hue))" }}
+            style={{ color: "oklch(var(--t50) 0.008 var(--neutral-hue))" }}
           >
             {daysLeft <= 0
               ? "Resets today"
@@ -106,8 +106,8 @@ export function WeeklyChallengeCard({
           <p
             className="text-xs font-body mt-3 pt-3"
             style={{
-              color: "oklch(0.55 0.008 var(--neutral-hue))",
-              borderTop: "1px solid oklch(0.24 0.01 var(--neutral-hue) / 0.6)",
+              color: "oklch(var(--t55) 0.008 var(--neutral-hue))",
+              borderTop: "1px solid oklch(var(--b24) 0.01 var(--neutral-hue) / 0.6)",
             }}
             data-ocid="home.weekly_challenge_card.registered_note"
           >
@@ -119,8 +119,8 @@ export function WeeklyChallengeCard({
           <p
             className="text-xs font-body mt-3 pt-3"
             style={{
-              color: "oklch(0.6 0.008 var(--neutral-hue))",
-              borderTop: "1px solid oklch(0.24 0.01 var(--neutral-hue) / 0.6)",
+              color: "oklch(var(--t60) 0.008 var(--neutral-hue))",
+              borderTop: "1px solid oklch(var(--b24) 0.01 var(--neutral-hue) / 0.6)",
             }}
             data-ocid="home.weekly_challenge_card.guest_note"
           >

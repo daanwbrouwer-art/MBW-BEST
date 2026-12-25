@@ -5,9 +5,11 @@ import ReactDOM from "react-dom/client";
 import App from "./App";
 import { COMING_SOON_ILLUSTRATION } from "./data/exerciseAssets";
 import "./index.css";
+import { applyMode, getStoredMode } from "./theme/mode";
 import { applyPalette, getStoredPalette } from "./theme/palettes";
 
-// Before first render, so the chosen four-colour palette paints immediately.
+// Before first render, so the chosen theme and palette paint immediately.
+applyMode(getStoredMode(), false);
 applyPalette(getStoredPalette(), false);
 
 BigInt.prototype.toJSON = function () {

@@ -42,7 +42,7 @@ export default function ChatThreadsPage() {
         className="absolute inset-0 pointer-events-none max-w-[430px] mx-auto"
         style={{
           background:
-            "radial-gradient(ellipse 80% 40% at 50% 0%, oklch(0.22 0.04 var(--pulse-h) / 0.22) 0%, transparent 60%)",
+            "radial-gradient(ellipse 80% 40% at 50% 0%, oklch(var(--a22) 0.04 var(--pulse-h) / 0.22) 0%, transparent 60%)",
         }}
       />
 
@@ -79,14 +79,14 @@ export default function ChatThreadsPage() {
           <div
             className="rounded-2xl px-5 py-10 text-center"
             style={{
-              background: "oklch(0.16 0.01 var(--neutral-hue))",
-              border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.4)",
+              background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
+              border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.4)",
             }}
             data-ocid="chat-threads.signin_required"
           >
             <div
               className="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4"
-              style={{ background: "oklch(var(--pulse) / 0.1)" }}
+              style={{ background: "oklch(var(--pulse-fill) / 0.1)" }}
             >
               <MessageCircle
                 className="w-7 h-7"
@@ -96,13 +96,13 @@ export default function ChatThreadsPage() {
             <p className="font-display font-bold text-sm text-foreground mb-1">
               Sign in required
             </p>
-            <p className="text-white/70 font-body text-xs mb-5">
+            <p className="text-ink/70 font-body text-xs mb-5">
               Create an account to message nearby athletes.
             </p>
             <button
               type="button"
               onClick={() => navigate({ to: "/onboarding/auth" })}
-              className="px-5 h-11 rounded-full font-display font-bold text-xs tracking-wide bg-pulse text-background transition-smooth hover:opacity-90 active:scale-[0.98]"
+              className="px-5 h-11 rounded-full font-display font-bold text-xs tracking-wide bg-pulse text-primary-foreground transition-smooth hover:opacity-90 active:scale-[0.98]"
             >
               Sign in
             </button>
@@ -115,14 +115,14 @@ export default function ChatThreadsPage() {
           <div
             className="rounded-2xl px-5 py-10 text-center"
             style={{
-              background: "oklch(0.16 0.01 var(--neutral-hue))",
-              border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.4)",
+              background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
+              border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.4)",
             }}
             data-ocid="chat-threads.error_state"
           >
             <div
               className="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4"
-              style={{ background: "oklch(var(--pulse) / 0.1)" }}
+              style={{ background: "oklch(var(--pulse-fill) / 0.1)" }}
             >
               <WifiOff
                 className="w-7 h-7"
@@ -132,13 +132,13 @@ export default function ChatThreadsPage() {
             <p className="font-display font-bold text-sm text-foreground mb-1">
               Can't connect right now
             </p>
-            <p className="text-white/70 font-body text-xs mb-5">
+            <p className="text-ink/70 font-body text-xs mb-5">
               Check your connection and try again.
             </p>
             <button
               type="button"
               onClick={() => refetch()}
-              className="px-5 h-11 rounded-full font-display font-bold text-xs tracking-wide bg-pulse text-background transition-smooth hover:opacity-90 active:scale-[0.98]"
+              className="px-5 h-11 rounded-full font-display font-bold text-xs tracking-wide bg-pulse text-primary-foreground transition-smooth hover:opacity-90 active:scale-[0.98]"
               data-ocid="chat-threads.error_retry_button"
             >
               Try again
@@ -148,14 +148,14 @@ export default function ChatThreadsPage() {
           <div
             className="rounded-2xl px-5 py-10 text-center"
             style={{
-              background: "oklch(0.16 0.01 var(--neutral-hue))",
-              border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.4)",
+              background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
+              border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.4)",
             }}
             data-ocid="chat-threads.empty_state"
           >
             <div
               className="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4"
-              style={{ background: "oklch(var(--pulse) / 0.1)" }}
+              style={{ background: "oklch(var(--pulse-fill) / 0.1)" }}
             >
               <MessageCircle
                 className="w-7 h-7"
@@ -165,13 +165,13 @@ export default function ChatThreadsPage() {
             <p className="font-display font-bold text-sm text-foreground mb-1">
               No conversations yet
             </p>
-            <p className="text-white/70 font-body text-xs mb-5">
+            <p className="text-ink/70 font-body text-xs mb-5">
               Say hi to a nearby athlete to start one.
             </p>
             <button
               type="button"
               onClick={() => navigate({ to: "/nearby" })}
-              className="px-5 h-11 rounded-full font-display font-bold text-xs tracking-wide bg-pulse text-background transition-smooth hover:opacity-90 active:scale-[0.98]"
+              className="px-5 h-11 rounded-full font-display font-bold text-xs tracking-wide bg-pulse text-primary-foreground transition-smooth hover:opacity-90 active:scale-[0.98]"
             >
               Find nearby athletes
             </button>
@@ -180,8 +180,8 @@ export default function ChatThreadsPage() {
           <div
             className="rounded-2xl overflow-hidden"
             style={{
-              background: "oklch(0.16 0.01 var(--neutral-hue))",
-              border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.5)",
+              background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
+              border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.5)",
             }}
           >
             {threads.map((thread, i) => (
@@ -198,7 +198,7 @@ export default function ChatThreadsPage() {
                 style={{
                   borderBottom:
                     i < threads.length - 1
-                      ? "1px solid oklch(0.22 0.01 var(--neutral-hue) / 0.5)"
+                      ? "1px solid oklch(var(--b22) 0.01 var(--neutral-hue) / 0.5)"
                       : "none",
                 }}
                 data-ocid={`chat-threads.item.${i + 1}`}
@@ -206,7 +206,7 @@ export default function ChatThreadsPage() {
                 <div
                   className="w-11 h-11 rounded-full flex items-center justify-center shrink-0 font-display font-black text-sm"
                   style={{
-                    background: "oklch(var(--pulse) / 0.15)",
+                    background: "oklch(var(--pulse-fill) / 0.15)",
                     color: "oklch(var(--pulse))",
                   }}
                 >
@@ -233,7 +233,7 @@ export default function ChatThreadsPage() {
                   {thread.isUnread && (
                     <span
                       className="w-2 h-2 rounded-full"
-                      style={{ background: "oklch(var(--pulse))" }}
+                      style={{ background: "oklch(var(--pulse-fill))" }}
                       data-ocid={`chat-threads.unread_dot.${i + 1}`}
                     />
                   )}

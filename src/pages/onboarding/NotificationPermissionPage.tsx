@@ -19,23 +19,23 @@ function PhoneMockup({ previewBody }: { previewBody: string }) {
       <div
         className="absolute inset-0 rounded-full pointer-events-none"
         style={{
-          background: "oklch(var(--primary) / 0.16)",
+          background: "oklch(var(--primary-fill) / 0.16)",
           filter: "blur(40px)",
         }}
       />
       <div
         className="relative w-full h-full rounded-[34px] overflow-hidden"
         style={{
-          border: "6px solid oklch(0.2 0.01 var(--neutral-hue))",
+          border: "6px solid oklch(var(--b20) 0.01 var(--neutral-hue))",
           background:
-            "linear-gradient(180deg, oklch(0.15 0.015 220) 0%, oklch(0.1 0.01 var(--neutral-hue)) 100%)",
-          boxShadow: "0 20px 50px oklch(0 0 0 / 0.45)",
+            "linear-gradient(180deg, oklch(var(--a15) 0.015 220) 0%, oklch(var(--s10) 0.01 var(--neutral-hue)) 100%)",
+          boxShadow: "0 20px 50px oklch(0 0 0 / calc(0.45 * var(--shade)))",
         }}
       >
         {/* Notch */}
         <div
           className="absolute top-0 left-1/2 -translate-x-1/2 w-16 h-4 rounded-b-xl z-10"
-          style={{ background: "oklch(0.08 0.005 var(--neutral-hue))" }}
+          style={{ background: "oklch(var(--s08) 0.005 var(--neutral-hue))" }}
         />
 
         {/* Status bar spacer */}
@@ -48,14 +48,14 @@ function PhoneMockup({ previewBody }: { previewBody: string }) {
           transition={{ delay: 0.3, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           className="mx-3 rounded-2xl px-3 py-2.5 flex gap-2.5 items-start"
           style={{
-            background: "oklch(0.24 0.015 var(--neutral-hue) / 0.92)",
-            border: "1px solid oklch(0.38 0.01 var(--neutral-hue) / 0.5)",
+            background: "oklch(var(--s24) 0.015 var(--neutral-hue) / 0.92)",
+            border: "1px solid oklch(var(--b38) 0.01 var(--neutral-hue) / 0.5)",
             backdropFilter: "blur(6px)",
           }}
         >
           <div
             className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
-            style={{ background: "oklch(var(--primary) / 0.18)" }}
+            style={{ background: "oklch(var(--primary-fill) / 0.18)" }}
           >
             <img
               src="/assets/images/mbw-logo-white-icon.webp"
@@ -65,16 +65,16 @@ function PhoneMockup({ previewBody }: { previewBody: string }) {
           </div>
           <div className="min-w-0 flex-1">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-display font-bold text-white/70 uppercase tracking-wide">
+              <span className="text-xs font-display font-bold text-ink/70 uppercase tracking-wide">
                 MyBodyWeight
               </span>
-              <span className="text-[8px] text-white/35 shrink-0">now</span>
+              <span className="text-[8px] text-ink/35 shrink-0">now</span>
             </div>
-            <p className="text-xs font-display font-bold text-white mt-0.5 leading-snug">
+            <p className="text-xs font-display font-bold text-ink mt-0.5 leading-snug">
               {DAILY_NOTIFICATION_TITLE}
             </p>
             <p
-              className="text-xs text-white/60 mt-0.5 leading-snug"
+              className="text-xs text-ink/60 mt-0.5 leading-snug"
               style={{ filter: "blur(1.5px)" }}
             >
               {previewBody}
@@ -149,7 +149,7 @@ export default function NotificationPermissionPage() {
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse 80% 45% at 50% 0%, oklch(0.22 0.05 var(--primary-h) / 0.28) 0%, transparent 60%)",
+            "radial-gradient(ellipse 80% 45% at 50% 0%, oklch(var(--a22) 0.05 var(--primary-h) / 0.28) 0%, transparent 60%)",
         }}
       />
 
@@ -164,12 +164,12 @@ export default function NotificationPermissionPage() {
           transition={{ duration: 0.5, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
           className="flex flex-col flex-1 text-center"
         >
-          <h1 className="font-display font-black text-2xl uppercase tracking-widest-custom leading-tight text-white mb-3">
+          <h1 className="font-display font-black text-2xl uppercase tracking-widest-custom leading-tight text-ink mb-3">
             Training reminders
             <br />
             and more!
           </h1>
-          <p className="font-body text-sm text-white/50 leading-relaxed max-w-[300px] mx-auto mb-4">
+          <p className="font-body text-sm text-ink/50 leading-relaxed max-w-[300px] mx-auto mb-4">
             Activate notifications to get training reminders, motivation, and
             updates on new features!
           </p>
@@ -177,7 +177,7 @@ export default function NotificationPermissionPage() {
           <button
             type="button"
             onClick={openPrivacyPolicy}
-            className="font-body text-xs text-white/35 underline hover:text-white/55 transition-smooth mx-auto mb-auto"
+            className="font-body text-xs text-ink/35 underline hover:text-ink/55 transition-smooth mx-auto mb-auto"
             data-ocid="notification-permission.privacy_link"
           >
             Privacy Policy
@@ -188,7 +188,7 @@ export default function NotificationPermissionPage() {
               type="button"
               onClick={handleEnable}
               disabled={isRequesting}
-              className="w-full h-14 rounded-full flex items-center justify-center font-display font-bold text-sm tracking-wide bg-primary text-background transition-smooth hover:opacity-90 active:scale-[0.98] disabled:opacity-60"
+              className="w-full h-14 rounded-full flex items-center justify-center font-display font-bold text-sm tracking-wide bg-primary text-primary-foreground transition-smooth hover:opacity-90 active:scale-[0.98] disabled:opacity-60"
               data-ocid="notification-permission.enable_button"
             >
               {isRequesting ? (
@@ -204,7 +204,7 @@ export default function NotificationPermissionPage() {
             <button
               type="button"
               onClick={handleNotNow}
-              className="w-full h-14 rounded-full flex items-center justify-center font-display font-bold text-sm tracking-wide text-foreground border border-white/40 bg-transparent transition-smooth hover:opacity-90 active:scale-[0.98]"
+              className="w-full h-14 rounded-full flex items-center justify-center font-display font-bold text-sm tracking-wide text-foreground border border-ink/40 bg-transparent transition-smooth hover:opacity-90 active:scale-[0.98]"
               data-ocid="notification-permission.dismiss_button"
             >
               Not now

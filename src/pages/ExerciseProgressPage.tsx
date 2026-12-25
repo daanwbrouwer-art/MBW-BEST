@@ -57,7 +57,7 @@ export default function ExerciseProgressPage() {
         className="absolute inset-0 pointer-events-none max-w-[430px] mx-auto"
         style={{
           background:
-            "radial-gradient(ellipse 80% 40% at 50% 0%, oklch(0.22 0.04 var(--energy-h) / 0.22) 0%, transparent 60%)",
+            "radial-gradient(ellipse 80% 40% at 50% 0%, oklch(var(--a22) 0.04 var(--energy-h) / 0.22) 0%, transparent 60%)",
         }}
       />
 
@@ -94,14 +94,14 @@ export default function ExerciseProgressPage() {
           <div
             className="rounded-2xl px-5 py-10 text-center"
             style={{
-              background: "oklch(0.16 0.01 var(--neutral-hue))",
-              border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.4)",
+              background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
+              border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.4)",
             }}
             data-ocid="exercise-progress.empty_state"
           >
             <div
               className="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4"
-              style={{ background: "oklch(var(--energy) / 0.1)" }}
+              style={{ background: "oklch(var(--energy-fill) / 0.1)" }}
             >
               <Dumbbell
                 className="w-7 h-7"
@@ -111,7 +111,7 @@ export default function ExerciseProgressPage() {
             <p className="font-display font-bold text-sm text-foreground mb-1">
               No workouts yet
             </p>
-            <p className="text-white/70 font-body text-xs">
+            <p className="text-ink/70 font-body text-xs">
               Complete a workout to start tracking your progress per exercise.
             </p>
           </div>
@@ -122,8 +122,8 @@ export default function ExerciseProgressPage() {
             transition={{ delay: 0.12, duration: 0.45 }}
             className="rounded-2xl overflow-hidden"
             style={{
-              background: "oklch(0.16 0.01 var(--neutral-hue))",
-              border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.5)",
+              background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
+              border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.5)",
             }}
             data-ocid="exercise-progress.list"
           >
@@ -134,7 +134,7 @@ export default function ExerciseProgressPage() {
                 style={{
                   borderBottom:
                     i < rows.length - 1
-                      ? "1px solid oklch(0.22 0.01 var(--neutral-hue) / 0.5)"
+                      ? "1px solid oklch(var(--b22) 0.01 var(--neutral-hue) / 0.5)"
                       : "none",
                 }}
                 data-ocid={`exercise-progress.item.${i + 1}`}
@@ -161,7 +161,7 @@ export default function ExerciseProgressPage() {
                   </span>
                   <span
                     className="font-body text-xs uppercase tracking-wide"
-                    style={{ color: "oklch(0.75 0.008 var(--neutral-hue))" }}
+                    style={{ color: "oklch(var(--t75) 0.008 var(--neutral-hue))" }}
                   >
                     {row.reps > 0 ? "reps" : "sec"}
                   </span>

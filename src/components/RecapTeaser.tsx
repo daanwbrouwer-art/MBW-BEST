@@ -65,15 +65,15 @@ export function RecapTeaser() {
       className="mt-3 w-full rounded-2xl border p-4 flex items-center gap-3 text-left transition-smooth active:scale-[0.99]"
       style={{
         background: view.highlight
-          ? "linear-gradient(135deg, oklch(var(--prestige) / 0.22), oklch(var(--primary) / 0.12))"
-          : "oklch(0.16 0.012 var(--neutral-hue))",
+          ? "linear-gradient(135deg, oklch(var(--prestige-fill) / 0.22), oklch(var(--primary-fill) / 0.12))"
+          : "oklch(var(--s16) 0.012 var(--neutral-hue))",
         borderColor: view.highlight ? "oklch(var(--prestige) / 0.5)" : "oklch(var(--primary) / 0.25)",
       }}
       data-ocid="home.recap_teaser"
     >
       <span
         className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
-        style={{ background: "oklch(var(--primary) / 0.15)" }}
+        style={{ background: "oklch(var(--primary-fill) / 0.15)" }}
       >
         <CalendarDays className="w-5 h-5" style={{ color: "oklch(var(--primary))" }} />
       </span>

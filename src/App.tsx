@@ -161,7 +161,7 @@ function RootLayout() {
   }, [guestMode]);
 
   return (
-    <div className="dark min-h-dvh bg-background">
+    <div className="min-h-dvh bg-background text-foreground">
       <Suspense
         fallback={
           <div className="min-h-dvh flex items-center justify-center">

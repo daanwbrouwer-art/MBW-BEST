@@ -55,7 +55,7 @@ export function AchievementUnlockAnimation({
     <AnimatePresence>
       <motion.div
         key="achievement-unlock-overlay"
-        className={`fixed inset-0 z-[100] flex items-center justify-center${
+        className={`dark text-foreground fixed inset-0 z-[100] flex items-center justify-center${
           isFlying ? " pointer-events-none" : ""
         }`}
         initial={{ opacity: 0 }}
@@ -124,7 +124,7 @@ export function AchievementUnlockAnimation({
                 <motion.div
                   key={`teal-burst-${i}`}
                   className="absolute w-1.5 h-1.5 rounded-full"
-                  style={{ background: "oklch(var(--prestige))" }}
+                  style={{ background: "oklch(var(--prestige-fill))" }}
                   initial={{ x: 0, y: 0, opacity: 1, scale: 1 }}
                   animate={{ x: dx, y: dy, opacity: 0, scale: 0.3 }}
                   transition={{
@@ -172,7 +172,7 @@ export function AchievementUnlockAnimation({
         <motion.div
           className="relative z-10 w-full max-w-sm mx-6 rounded-3xl p-8 text-center"
           style={{
-            background: "oklch(0.14 0.02 var(--neutral-hue) / 0.95)",
+            background: "oklch(var(--s14) 0.02 var(--neutral-hue) / 0.95)",
             border: `2px solid ${config.glowColor}50`,
             boxShadow: `0 0 60px ${config.glowColor}30, 0 0 120px ${config.glowColor}15`,
             perspective: 1000,

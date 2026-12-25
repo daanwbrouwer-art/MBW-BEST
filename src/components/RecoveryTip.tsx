@@ -14,7 +14,7 @@ export function RecoveryTip({ text }: { text: string }) {
       />
       <p
         className="text-xs font-body leading-snug"
-        style={{ color: "oklch(0.55 0.008 var(--neutral-hue))" }}
+        style={{ color: "oklch(var(--t55) 0.008 var(--neutral-hue))" }}
       >
         {text}
       </p>

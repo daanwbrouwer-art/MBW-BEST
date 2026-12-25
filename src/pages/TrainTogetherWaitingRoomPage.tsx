@@ -192,7 +192,7 @@ function WorkoutSetupSheet({
             className={cn(
               "flex-1 h-10 rounded-xl text-xs font-display font-bold uppercase tracking-wide transition-smooth border",
               deckMode === "builtin"
-                ? "bg-pulse text-background border-pulse"
+                ? "bg-pulse text-primary-foreground border-pulse"
                 : "bg-card text-muted-foreground border-border/50",
             )}
             data-ocid="train-together.deck_mode.builtin"
@@ -205,7 +205,7 @@ function WorkoutSetupSheet({
             className={cn(
               "flex-1 h-10 rounded-xl text-xs font-display font-bold uppercase tracking-wide transition-smooth border",
               deckMode === "custom"
-                ? "bg-pulse text-background border-pulse"
+                ? "bg-pulse text-primary-foreground border-pulse"
                 : "bg-card text-muted-foreground border-border/50",
             )}
             data-ocid="train-together.deck_mode.custom"
@@ -220,8 +220,8 @@ function WorkoutSetupSheet({
               <div
                 className="rounded-2xl px-4 py-5 text-center"
                 style={{
-                  background: "oklch(0.16 0.01 var(--neutral-hue))",
-                  border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.4)",
+                  background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
+                  border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.4)",
                 }}
                 data-ocid="train-together.custom_deck.empty"
               >
@@ -287,7 +287,7 @@ function WorkoutSetupSheet({
                       "shrink-0 px-3.5 h-9 rounded-full text-xs font-display font-bold uppercase tracking-wide transition-smooth border flex items-center gap-1.5",
                       disabled && "opacity-40",
                       category === cat
-                        ? "bg-pulse text-background border-pulse"
+                        ? "bg-pulse text-primary-foreground border-pulse"
                         : "bg-card text-muted-foreground border-border/50",
                     )}
                     data-ocid={`train-together.deck.${cat}`}
@@ -315,7 +315,7 @@ function WorkoutSetupSheet({
                   className={cn(
                     "flex-1 h-11 rounded-xl text-sm font-display font-bold uppercase tracking-wide transition-smooth border",
                     !useCustomCount && cardCount === count
-                      ? "bg-pulse text-background border-pulse"
+                      ? "bg-pulse text-primary-foreground border-pulse"
                       : "bg-card text-muted-foreground border-border/50",
                   )}
                   data-ocid={`train-together.card_count.${count}`}
@@ -329,7 +329,7 @@ function WorkoutSetupSheet({
                 className={cn(
                   "flex-1 h-11 rounded-xl text-sm font-display font-bold uppercase tracking-wide transition-smooth border",
                   useCustomCount
-                    ? "bg-pulse text-background border-pulse"
+                    ? "bg-pulse text-primary-foreground border-pulse"
                     : "bg-card text-muted-foreground border-border/50",
                 )}
                 data-ocid="train-together.card_count.custom"
@@ -365,7 +365,7 @@ function WorkoutSetupSheet({
             {isCoreEmpty && (
               <p
                 className="text-xs mb-3"
-                style={{ color: "oklch(0.75 0.15 25)" }}
+                style={{ color: "oklch(var(--t75) 0.15 25)" }}
               >
                 Core doesn't have any cards yet, pick another deck.
               </p>
@@ -412,7 +412,7 @@ function WorkoutSetupSheet({
                     >
                       {!isExcluded && (
                         <Check
-                          className="w-3 h-3 text-background"
+                          className="w-3 h-3 text-primary-foreground"
                           strokeWidth={3}
                         />
                       )}
@@ -589,7 +589,7 @@ export default function TrainTogetherWaitingRoomPage() {
         className="pointer-events-none fixed inset-0 max-w-[430px] mx-auto"
         style={{
           background:
-            "radial-gradient(ellipse 80% 40% at 50% 0%, oklch(0.22 0.04 var(--pulse-h) / 0.2) 0%, transparent 65%)",
+            "radial-gradient(ellipse 80% 40% at 50% 0%, oklch(var(--a22) 0.04 var(--pulse-h) / 0.2) 0%, transparent 65%)",
         }}
       />
 
@@ -638,7 +638,7 @@ export default function TrainTogetherWaitingRoomPage() {
         <div
           className="rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3 mb-4"
           style={{
-            background: "oklch(0.17 0.015 var(--pulse-h) / 0.2)",
+            background: "oklch(var(--a17) 0.015 var(--pulse-h) / 0.2)",
             border: "1px solid oklch(var(--pulse) / 0.25)",
           }}
         >
@@ -663,7 +663,7 @@ export default function TrainTogetherWaitingRoomPage() {
               }}
               className="w-9 h-9 rounded-full flex items-center justify-center"
               style={{
-                background: "oklch(var(--pulse) / 0.15)",
+                background: "oklch(var(--pulse-fill) / 0.15)",
                 color: "oklch(var(--pulse))",
               }}
               data-ocid="train-together.waiting_copy_code"
@@ -736,7 +736,7 @@ export default function TrainTogetherWaitingRoomPage() {
                 style={{
                   color: p.isReady
                     ? "oklch(var(--pulse))"
-                    : "oklch(0.6 0.02 var(--neutral-hue))",
+                    : "oklch(var(--t60) 0.02 var(--neutral-hue))",
                 }}
               >
                 <ConfirmIcon done={p.isReady} />

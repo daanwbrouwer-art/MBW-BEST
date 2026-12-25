@@ -48,13 +48,13 @@ export function ProgressBar({
                   )}
                   animate={{
                     backgroundColor: isComplete
-                      ? "oklch(var(--primary))"
-                      : "oklch(0.22 0.01 var(--neutral-hue))",
+                      ? "oklch(var(--primary-fill))"
+                      : "oklch(var(--s22) 0.01 var(--neutral-hue))",
                   }}
                   transition={{ duration: 0.4 }}
                   style={{
                     boxShadow: isCurrent
-                      ? "0 0 8px oklch(var(--primary) / 0.9), 0 0 20px oklch(var(--primary) / 0.4)"
+                      ? "0 0 8px oklch(var(--primary-fill) / 0.9), 0 0 20px oklch(var(--primary-fill) / 0.4)"
                       : undefined,
                   }}
                 />
@@ -66,7 +66,7 @@ export function ProgressBar({
         // Continuous bar for 52-card decks
         <div
           className="relative h-2 rounded-full overflow-hidden"
-          style={{ background: "oklch(0.22 0.01 var(--neutral-hue))" }}
+          style={{ background: "oklch(var(--s22) 0.01 var(--neutral-hue))" }}
         >
           <motion.div
             className="absolute inset-y-0 left-0 rounded-full"
@@ -75,9 +75,9 @@ export function ProgressBar({
             transition={{ duration: 0.6, ease: "easeOut" }}
             style={{
               background:
-                "linear-gradient(90deg, oklch(var(--primary)) 0%, oklch(var(--primary)) 100%)",
+                "linear-gradient(90deg, oklch(var(--primary-fill)) 0%, oklch(var(--primary-fill)) 100%)",
               boxShadow:
-                "0 0 12px oklch(var(--primary) / 0.7), 0 0 24px oklch(var(--primary) / 0.3)",
+                "0 0 12px oklch(var(--primary-fill) / 0.7), 0 0 24px oklch(var(--primary-fill) / 0.3)",
             }}
           />
           {/* Shimmer overlay */}

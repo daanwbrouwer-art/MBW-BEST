@@ -238,7 +238,7 @@ export default function HomePage() {
           className="absolute inset-0 pointer-events-none max-w-[430px] mx-auto"
           style={{
             background:
-              "radial-gradient(ellipse 80% 40% at 50% 0%, oklch(0.22 0.04 var(--primary-h) / 0.22) 0%, transparent 55%)",
+              "radial-gradient(ellipse 80% 40% at 50% 0%, oklch(var(--a22) 0.04 var(--primary-h) / 0.22) 0%, transparent 55%)",
           }}
         />
 
@@ -246,7 +246,7 @@ export default function HomePage() {
         <header className="relative flex items-center justify-between px-5 pt-12 pb-3">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-full bg-muted/40 flex items-center justify-center shrink-0 border border-primary/20">
-              <User className="w-5 h-5 text-white/60" />
+              <User className="w-5 h-5 text-ink/60" />
             </div>
             <div className="flex flex-col">
               <span className="text-xs text-muted-foreground font-body leading-none mb-0.5">
@@ -255,7 +255,7 @@ export default function HomePage() {
                   ? "Welcome back,"
                   : "Welcome,"}
               </span>
-              <span className="font-display font-black text-sm text-white leading-none">
+              <span className="font-display font-black text-sm text-ink leading-none">
                 {username}.
               </span>
             </div>
@@ -264,7 +264,7 @@ export default function HomePage() {
             <NotificationBell />
             <button
               type="button"
-              className="w-9 h-9 rounded-xl bg-card/80 border border-border/60 flex items-center justify-center text-white hover:border-primary/50 hover:text-primary transition-smooth"
+              className="w-9 h-9 rounded-xl bg-card/80 border border-border/60 flex items-center justify-center text-ink hover:border-primary/50 hover:text-primary transition-smooth"
               onClick={() => setHowToPlayOpen(true)}
               data-ocid="home.how_to_play_button"
               aria-label="How to play"
@@ -307,7 +307,7 @@ export default function HomePage() {
               (e.currentTarget as HTMLImageElement).style.display = "none";
             }}
           />
-          <p className="text-lg font-black uppercase tracking-widest text-white mt-2 font-display">
+          <p className="text-lg font-black uppercase tracking-widest text-ink mt-2 font-display">
             MYBODYWEIGHT
           </p>
         </motion.div>
@@ -318,7 +318,7 @@ export default function HomePage() {
             <div
               className="w-full rounded-2xl p-4 flex items-center gap-3"
               style={{
-                background: "oklch(0.17 0.04 var(--primary-h) / 0.35)",
+                background: "oklch(var(--a17) 0.04 var(--primary-h) / 0.35)",
                 border: "1px solid oklch(var(--primary) / 0.5)",
               }}
             >
@@ -342,7 +342,7 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => navigate({ to: "/workout/session" })}
-                className="h-10 px-4 rounded-xl bg-primary text-background text-xs font-display font-black uppercase tracking-wide flex items-center gap-1.5"
+                className="h-10 px-4 rounded-xl bg-primary text-primary-foreground text-xs font-display font-black uppercase tracking-wide flex items-center gap-1.5"
                 data-ocid="home.resume_workout_button"
               >
                 <Play className="w-3.5 h-3.5" aria-hidden="true" />
@@ -362,9 +362,9 @@ export default function HomePage() {
           <div
             className="w-full rounded-2xl p-4"
             style={{
-              background: "oklch(0.17 0.04 var(--primary-h) / 0.35)",
+              background: "oklch(var(--a17) 0.04 var(--primary-h) / 0.35)",
               border: "1px solid oklch(var(--primary) / 0.35)",
-              boxShadow: "0 0 24px oklch(var(--primary) / 0.1)",
+              boxShadow: "0 0 24px oklch(var(--primary-fill) / 0.1)",
             }}
             data-ocid="home.recommended_deck_card"
           >
@@ -372,7 +372,7 @@ export default function HomePage() {
               <div
                 className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
                 style={{
-                  background: "oklch(var(--primary) / 0.15)",
+                  background: "oklch(var(--primary-fill) / 0.15)",
                   border: "1px solid oklch(var(--primary) / 0.3)",
                 }}
               >
@@ -382,13 +382,13 @@ export default function HomePage() {
                 <span
                   className="inline-block text-xs font-display font-black uppercase tracking-widest px-2 py-0.5 rounded-full mb-1"
                   style={{
-                    background: "oklch(var(--highlight) / 0.2)",
+                    background: "oklch(var(--highlight-fill) / 0.2)",
                     color: "oklch(var(--highlight))",
                   }}
                 >
                   Recommended
                 </span>
-                <p className="font-display font-black text-sm text-white truncate">
+                <p className="font-display font-black text-sm text-ink truncate">
                   {DECK_DIFFICULTY_LABEL[recommendedDifficulty]}{" "}
                   {DECK_CATEGORY_LABEL[recommendedCategory]}
                 </p>
@@ -402,8 +402,8 @@ export default function HomePage() {
               onClick={handleStartRecommended}
               className="w-full h-11 rounded-xl font-display font-bold text-sm tracking-wide flex items-center justify-center gap-1.5 transition-smooth active:scale-[0.98]"
               style={{
-                background: "oklch(var(--primary))",
-                color: "oklch(0.08 0.005 var(--neutral-hue))",
+                background: "oklch(var(--primary-fill))",
+                color: "oklch(var(--t08) 0.005 var(--neutral-hue))",
               }}
               data-ocid="home.recommended_deck_button"
             >
@@ -464,8 +464,8 @@ export default function HomePage() {
             style={{
               borderColor: "oklch(var(--primary) / 0.45)",
               background:
-                "linear-gradient(135deg, oklch(var(--primary) / 0.22) 0%, oklch(0.16 0.015 var(--neutral-hue) / 0.7) 70%)",
-              boxShadow: "0 0 28px oklch(var(--primary) / 0.18)",
+                "linear-gradient(135deg, oklch(var(--primary-fill) / 0.22) 0%, oklch(var(--s16) 0.015 var(--neutral-hue) / 0.7) 70%)",
+              boxShadow: "0 0 28px oklch(var(--primary-fill) / 0.18)",
             }}
             data-ocid="home.warm_up_button"
           >
@@ -478,14 +478,14 @@ export default function HomePage() {
               }}
               className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0"
               style={{
-                background: "oklch(var(--primary))",
-                color: "oklch(0.08 0.005 var(--neutral-hue))",
+                background: "oklch(var(--primary-fill))",
+                color: "oklch(var(--t08) 0.005 var(--neutral-hue))",
               }}
             >
               <Flame className="w-6 h-6" />
             </motion.div>
             <div className="flex-1 min-w-0">
-              <p className="font-display font-black text-base text-white leading-tight">
+              <p className="font-display font-black text-base text-ink leading-tight">
                 Quick warm-up
               </p>
               <p
@@ -495,7 +495,7 @@ export default function HomePage() {
                 Warm bodies lift more. Ready your joints in 5 minutes.
               </p>
             </div>
-            <ChevronRight className="w-5 h-5 text-white/70 shrink-0" />
+            <ChevronRight className="w-5 h-5 text-ink/70 shrink-0" />
           </motion.button>
         </motion.section>
 
@@ -538,14 +538,14 @@ export default function HomePage() {
             style={{
               borderColor: "oklch(var(--prestige) / 0.35)",
               background:
-                "linear-gradient(135deg, oklch(0.19 0.03 var(--prestige-h) / 0.5) 0%, oklch(0.16 0.015 var(--neutral-hue) / 0.6) 100%)",
+                "linear-gradient(135deg, oklch(var(--a19) 0.03 var(--prestige-h) / 0.5) 0%, oklch(var(--s16) 0.015 var(--neutral-hue) / 0.6) 100%)",
             }}
             data-ocid="home.custom_workout_banner"
           >
             <div
               className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
               style={{
-                background: "oklch(var(--prestige) / 0.15)",
+                background: "oklch(var(--prestige-fill) / 0.15)",
                 border: "1px solid oklch(var(--prestige) / 0.35)",
               }}
             >
@@ -563,7 +563,7 @@ export default function HomePage() {
                   <span
                     className="text-[8px] font-display font-black uppercase tracking-wider px-1.5 py-0.5 rounded-full"
                     style={{
-                      background: "oklch(var(--prestige) / 0.2)",
+                      background: "oklch(var(--prestige-fill) / 0.2)",
                       color: "oklch(var(--prestige))",
                     }}
                   >
@@ -666,14 +666,14 @@ function StatChip({
       style={
         tone
           ? {
-              background: `oklch(var(--${tone}) / 0.14)`,
+              background: `oklch(var(--${tone}-fill) / 0.14)`,
               color: `oklch(var(--${tone}))`,
               border: `1px solid oklch(var(--${tone}) / 0.4)`,
             }
           : {
-              background: "oklch(0.2 0.01 var(--neutral-hue) / 0.6)",
-              color: "oklch(0.72 0.008 var(--neutral-hue))",
-              border: "1px solid oklch(0.3 0.01 var(--neutral-hue) / 0.5)",
+              background: "oklch(var(--s20) 0.01 var(--neutral-hue) / 0.6)",
+              color: "oklch(var(--t72) 0.008 var(--neutral-hue))",
+              border: "1px solid oklch(var(--b30) 0.01 var(--neutral-hue) / 0.5)",
             }
       }
     >
@@ -720,12 +720,12 @@ function StreakBadge({
       <div
         className="w-full rounded-2xl p-4 flex items-start gap-3"
         style={{
-          background: "oklch(0.15 0.01 var(--neutral-hue))",
-          border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.6)",
+          background: "oklch(var(--s15) 0.01 var(--neutral-hue))",
+          border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.6)",
         }}
         data-ocid="home.streak_badge"
       >
-        <div className="flex flex-col items-center shrink-0 pr-3 border-r border-white/10">
+        <div className="flex flex-col items-center shrink-0 pr-3 border-r border-ink/10">
           <span className="text-3xl leading-none" aria-hidden="true">
             🔥
           </span>
@@ -804,9 +804,9 @@ function StreakCelebration({
       exit={{ opacity: 0 }}
       className="mx-5 mb-4 rounded-2xl p-4 flex items-center gap-3"
       style={{
-        background: "oklch(0.2 0.06 var(--energy-h) / 0.35)",
+        background: "oklch(var(--a20) 0.06 var(--energy-h) / 0.35)",
         border: "1px solid oklch(var(--energy) / 0.5)",
-        boxShadow: "0 0 30px oklch(var(--energy) / 0.25)",
+        boxShadow: "0 0 30px oklch(var(--energy-fill) / 0.25)",
       }}
       data-ocid="home.streak_celebration"
     >
@@ -828,18 +828,18 @@ function StreakCelebration({
             stiffness: 300,
             damping: 15,
           }}
-          className="font-display font-black text-lg text-white"
+          className="font-display font-black text-lg text-ink"
         >
           {celebration.weeks}-week streak!
         </motion.p>
-        <p className="text-xs text-white/70 font-body mt-0.5">
+        <p className="text-xs text-ink/70 font-body mt-0.5">
           {celebration.message}
         </p>
       </div>
       <button
         type="button"
         onClick={onDismiss}
-        className="shrink-0 text-white/40 hover:text-white/70 transition-smooth"
+        className="shrink-0 text-ink/40 hover:text-ink/70 transition-smooth"
         aria-label="Dismiss"
         data-ocid="home.streak_celebration.dismiss"
       >
@@ -864,13 +864,13 @@ function StreakEndedNudge({
       animate={{ opacity: 1, y: 0 }}
       className="mx-5 mb-4 rounded-2xl p-4 flex items-start gap-3"
       style={{
-        background: "oklch(0.18 0.02 var(--neutral-hue) / 0.7)",
-        border: "1px solid oklch(0.4 0.02 var(--neutral-hue) / 0.6)",
+        background: "oklch(var(--s18) 0.02 var(--neutral-hue) / 0.7)",
+        border: "1px solid oklch(var(--b40) 0.02 var(--neutral-hue) / 0.6)",
       }}
       data-ocid="home.streak_ended_nudge"
     >
       <div className="flex-1 min-w-0">
-        <p className="text-sm text-white/85 font-body leading-relaxed">
+        <p className="text-sm text-ink/85 font-body leading-relaxed">
           Your {endedNudge.endedFromWeeks}-week streak ended, you trained fewer
           than {endedNudge.weeklyGoal} days last week. Want to start a new one
           today, or{" "}
@@ -888,7 +888,7 @@ function StreakEndedNudge({
       <button
         type="button"
         onClick={onDismiss}
-        className="shrink-0 text-white/40 hover:text-white/70 transition-smooth"
+        className="shrink-0 text-ink/40 hover:text-ink/70 transition-smooth"
         aria-label="Dismiss"
         data-ocid="home.streak_ended_nudge.dismiss"
       >
@@ -919,12 +919,12 @@ function TrialBanner({
         animate={{ opacity: 1, y: 0 }}
         className="mx-5 mt-2 mb-1 rounded-xl px-4 py-2.5 flex items-center justify-between gap-3"
         style={{
-          background: "oklch(0.16 0.01 var(--neutral-hue))",
+          background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
           border: "1px solid oklch(var(--primary) / 0.3)",
         }}
         data-ocid="home.trial_banner"
       >
-        <p className="text-xs text-white font-body flex-1 leading-snug">
+        <p className="text-xs text-ink font-body flex-1 leading-snug">
           🎉 Free trial, {daysLeft} {daysLeft === 1 ? "day" : "days"} left.
           Enjoy full access!
         </p>
@@ -947,19 +947,19 @@ function TrialBanner({
         animate={{ opacity: 1, y: 0 }}
         className="mx-5 mt-2 mb-1 rounded-2xl px-4 py-3.5 flex items-center gap-3"
         style={{
-          background: "oklch(0.18 0.03 var(--primary-h) / 0.4)",
+          background: "oklch(var(--a18) 0.03 var(--primary-h) / 0.4)",
           border: "1px solid oklch(var(--primary) / 0.55)",
-          boxShadow: "0 0 24px oklch(var(--primary) / 0.15)",
+          boxShadow: "0 0 24px oklch(var(--primary-fill) / 0.15)",
         }}
         data-ocid="home.trial_banner"
       >
-        <p className="flex-1 text-sm text-white font-display font-bold leading-snug">
+        <p className="flex-1 text-sm text-ink font-display font-bold leading-snug">
           ⏰ 1 day left on your free trial. Subscribe to keep full access →
         </p>
         <button
           type="button"
           onClick={onSubscribe}
-          className="shrink-0 px-4 h-9 rounded-full bg-primary text-background font-display font-bold text-xs tracking-wide transition-smooth hover:opacity-90 active:scale-[0.98]"
+          className="shrink-0 px-4 h-9 rounded-full bg-primary text-primary-foreground font-display font-bold text-xs tracking-wide transition-smooth hover:opacity-90 active:scale-[0.98]"
           data-ocid="home.trial_banner.subscribe"
         >
           Subscribe
@@ -975,20 +975,20 @@ function TrialBanner({
       animate={{ opacity: 1, y: 0 }}
       className="mx-5 mt-2 mb-1 rounded-2xl px-4 py-3.5 flex items-center gap-3"
       style={{
-        background: "oklch(0.22 0.08 var(--prestige-h) / 0.22)",
+        background: "oklch(var(--a22) 0.08 var(--prestige-h) / 0.22)",
         border: "1px solid oklch(var(--prestige))",
-        boxShadow: "0 0 24px oklch(var(--prestige) / 0.20)",
+        boxShadow: "0 0 24px oklch(var(--prestige-fill) / 0.20)",
       }}
       data-ocid="home.trial_banner"
     >
-      <p className="flex-1 text-sm text-white font-display font-bold leading-snug">
+      <p className="flex-1 text-sm text-ink font-display font-bold leading-snug">
         Your free trial ends today. Don't lose your progress → Subscribe now
       </p>
       <button
         type="button"
         onClick={onSubscribe}
         className="shrink-0 px-4 h-9 rounded-full font-display font-bold text-xs tracking-wide transition-smooth hover:opacity-90 active:scale-[0.98]"
-        style={{ background: "oklch(var(--prestige))", color: "#1a1200" }}
+        style={{ background: "oklch(var(--prestige-fill))", color: "#1a1200" }}
         data-ocid="home.trial_banner.subscribe"
       >
         Subscribe
@@ -1004,9 +1004,9 @@ function TrialStatLine({ text }: { text: string }) {
     <div className="flex items-center gap-2.5">
       <span
         className="w-1.5 h-1.5 rounded-full shrink-0"
-        style={{ background: "oklch(var(--primary))" }}
+        style={{ background: "oklch(var(--primary-fill))" }}
       />
-      <p className="text-sm text-white/85 font-body">{text}</p>
+      <p className="text-sm text-ink/85 font-body">{text}</p>
     </div>
   );
 }
@@ -1038,11 +1038,11 @@ function TrialExpiredModal({
         style={{
           background: "oklch(var(--background))",
           border: "1px solid oklch(var(--primary) / 0.3)",
-          boxShadow: "0 20px 60px oklch(0 0 0 / 0.6)",
+          boxShadow: "0 20px 60px oklch(0 0 0 / calc(0.6 * var(--shade)))",
         }}
       >
         <div className="px-6 pt-8 pb-7">
-          <h2 className="font-display font-black text-2xl text-white text-center leading-tight mb-5">
+          <h2 className="font-display font-black text-2xl text-ink text-center leading-tight mb-5">
             Your free trial has ended
           </h2>
 
@@ -1061,21 +1061,21 @@ function TrialExpiredModal({
             />
           </div>
 
-          <p className="text-center text-sm text-white/80 font-body mb-5">
+          <p className="text-center text-sm text-ink/80 font-body mb-5">
             Subscribe to keep everything you've built.
           </p>
 
           <div
             className="rounded-2xl p-4 mb-6 flex flex-col gap-2"
             style={{
-              background: "oklch(0.17 0.015 var(--primary-h) / 0.25)",
+              background: "oklch(var(--a17) 0.015 var(--primary-h) / 0.25)",
               border: "1px solid oklch(var(--primary) / 0.25)",
             }}
           >
-            <p className="text-xs text-white/70 font-body leading-relaxed">
+            <p className="text-xs text-ink/70 font-body leading-relaxed">
               Your achievements and streak history will be waiting for you.
             </p>
-            <p className="text-xs text-white/70 font-body leading-relaxed">
+            <p className="text-xs text-ink/70 font-body leading-relaxed">
               Your 20 cards/week limit is now active.
             </p>
           </div>
@@ -1083,7 +1083,7 @@ function TrialExpiredModal({
           <button
             type="button"
             onClick={onSubscribe}
-            className="w-full h-14 rounded-full flex items-center justify-center font-display font-bold text-sm tracking-wide bg-primary text-background transition-smooth hover:opacity-90 active:scale-[0.98] mb-3"
+            className="w-full h-14 rounded-full flex items-center justify-center font-display font-bold text-sm tracking-wide bg-primary text-primary-foreground transition-smooth hover:opacity-90 active:scale-[0.98] mb-3"
             data-ocid="home.trial_expired_modal.subscribe_button"
           >
             Subscribe now
@@ -1116,10 +1116,10 @@ function StatCard({
   return (
     <div
       className="rounded-xl bg-card p-4 flex flex-col"
-      style={{ border: "1px solid oklch(0.22 0.01 var(--neutral-hue) / 0.5)" }}
+      style={{ border: "1px solid oklch(var(--b22) 0.01 var(--neutral-hue) / 0.5)" }}
       data-ocid={ocid}
     >
-      <span className="font-display font-black text-2xl text-white leading-none">
+      <span className="font-display font-black text-2xl text-ink leading-none">
         {value.toLocaleString()}
         {suffix ? ` ${suffix}` : ""}
       </span>
@@ -1156,7 +1156,7 @@ function HomeDeckCard({
       }}
       whileTap={{ scale: 0.95 }}
       onClick={() => onSelect(category)}
-      className="relative overflow-hidden rounded-2xl border border-border/50 bg-card text-left flex flex-col gap-2.5 p-4 hover:border-primary/50 hover:shadow-[0_0_20px_oklch(0.68_0.25_180/0.15)] transition-smooth"
+      className="relative overflow-hidden rounded-2xl border border-border/50 bg-card text-left flex flex-col gap-2.5 p-4 hover:border-primary/50 hover:shadow-[0_0_20px_oklch(var(--primary-fill)/0.15)] transition-smooth"
       style={{ minHeight: "8.5rem" }}
       data-ocid={`home.deck_card.${index + 1}`}
     >
@@ -1164,7 +1164,7 @@ function HomeDeckCard({
         <span
           className="absolute top-2.5 right-2.5 flex items-center gap-0.5 text-[8px] font-display font-black uppercase tracking-wider px-1.5 py-0.5 rounded-full z-10"
           style={{
-            background: "oklch(var(--highlight) / 0.2)",
+            background: "oklch(var(--highlight-fill) / 0.2)",
             color: "oklch(var(--highlight))",
           }}
           data-ocid="home.deck_card.recommended_tag"
@@ -1177,14 +1177,14 @@ function HomeDeckCard({
         className="absolute top-0 right-0 w-14 h-14 pointer-events-none"
         style={{
           background:
-            "radial-gradient(circle at 100% 0%, oklch(var(--primary) / 0.1) 0%, transparent 70%)",
+            "radial-gradient(circle at 100% 0%, oklch(var(--primary-fill) / 0.1) 0%, transparent 70%)",
         }}
       />
       {/* Icon badge */}
       <div
         className="w-9 h-9 rounded-xl flex items-center justify-center text-lg shrink-0"
         style={{
-          background: "oklch(0.18 0.015 var(--primary-h) / 0.5)",
+          background: "oklch(var(--a18) 0.015 var(--primary-h) / 0.5)",
           border: "1px solid oklch(var(--primary) / 0.25)",
         }}
       >

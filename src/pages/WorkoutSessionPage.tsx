@@ -74,7 +74,7 @@ function StatPill({ icon, value, label, accent }: StatPillProps) {
         <div className="font-display font-bold text-xs text-foreground leading-none tabular-nums select-none">
           {value}
         </div>
-        <div className="text-xs text-white/60 font-body uppercase tracking-wider mt-0.5">
+        <div className="text-xs text-ink/60 font-body uppercase tracking-wider mt-0.5">
           {label}
         </div>
       </div>
@@ -116,15 +116,15 @@ function PauseExerciseBreakdown() {
     <div className="px-6 mb-5">
       <p
         className="font-display font-bold text-xs uppercase tracking-widest mb-3"
-        style={{ color: "oklch(0.90 0.008 var(--neutral-hue))" }}
+        style={{ color: "oklch(var(--t90) 0.008 var(--neutral-hue))" }}
       >
         Reps So Far
       </p>
       <div
         className="rounded-2xl overflow-hidden"
         style={{
-          background: "oklch(0.16 0.01 var(--neutral-hue))",
-          border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.5)",
+          background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
+          border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.5)",
         }}
         data-ocid="workout-session.pause_reps_list"
       >
@@ -135,12 +135,12 @@ function PauseExerciseBreakdown() {
             style={{
               borderBottom:
                 i < rows.length - 1
-                  ? "1px solid oklch(0.22 0.01 var(--neutral-hue) / 0.5)"
+                  ? "1px solid oklch(var(--b22) 0.01 var(--neutral-hue) / 0.5)"
                   : "none",
             }}
             data-ocid={`workout-session.pause_reps.item.${i + 1}`}
           >
-            <span className="font-body text-sm text-white truncate flex-1 mr-3">
+            <span className="font-body text-sm text-ink truncate flex-1 mr-3">
               {name}
             </span>
             <div className="flex items-baseline gap-1 shrink-0">
@@ -152,7 +152,7 @@ function PauseExerciseBreakdown() {
               </span>
               <span
                 className="font-body text-xs uppercase tracking-wide"
-                style={{ color: "oklch(0.82 0.008 var(--neutral-hue))" }}
+                style={{ color: "oklch(var(--t82) 0.008 var(--neutral-hue))" }}
               >
                 {hold ? "sec" : "reps"}
               </span>
@@ -531,7 +531,7 @@ export default function WorkoutSessionPage() {
       onClick={toggleVoice}
       aria-label={voiceOn ? "Stop counting out loud" : "Count seconds out loud"}
       aria-pressed={voiceOn}
-      className="inline-flex items-center gap-1 text-xs font-body text-white/60 uppercase tracking-widest mt-1 min-h-[24px]"
+      className="inline-flex items-center gap-1 text-xs font-body text-ink/60 uppercase tracking-widest mt-1 min-h-[24px]"
       data-ocid="workout-session.voice_toggle"
     >
       {voiceOn ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
@@ -590,7 +590,7 @@ export default function WorkoutSessionPage() {
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse 70% 45% at 50% 0%, oklch(0.22 0.04 var(--primary-h) / 0.18) 0%, transparent 65%), radial-gradient(ellipse 40% 30% at 50% 100%, oklch(0.18 0.03 var(--primary-h) / 0.12) 0%, transparent 60%)",
+            "radial-gradient(ellipse 70% 45% at 50% 0%, oklch(var(--a22) 0.04 var(--primary-h) / 0.18) 0%, transparent 65%), radial-gradient(ellipse 40% 30% at 50% 100%, oklch(var(--a18) 0.03 var(--primary-h) / 0.12) 0%, transparent 60%)",
         }}
       />
 
@@ -600,7 +600,7 @@ export default function WorkoutSessionPage() {
           <AlertDialogTrigger asChild>
             <button
               type="button"
-              className="w-9 h-9 rounded-xl bg-card/60 border border-border/40 flex items-center justify-center text-white/70 hover:text-white transition-smooth"
+              className="w-9 h-9 rounded-xl bg-card/60 border border-border/40 flex items-center justify-center text-ink/70 hover:text-ink transition-smooth"
               data-ocid="workout-session.quit_button"
               aria-label="Quit workout"
             >
@@ -649,7 +649,7 @@ export default function WorkoutSessionPage() {
         <button
           type="button"
           onClick={() => setIsPaused(true)}
-          className="w-9 h-9 rounded-xl bg-card/60 border border-border/40 flex items-center justify-center text-white/70 hover:text-white transition-smooth"
+          className="w-9 h-9 rounded-xl bg-card/60 border border-border/40 flex items-center justify-center text-ink/70 hover:text-ink transition-smooth"
           data-ocid="workout-session.pause_button"
           aria-label="Pause workout"
         >
@@ -684,7 +684,7 @@ export default function WorkoutSessionPage() {
             type="button"
             onClick={() => setInfoPanelOpen(true)}
             disabled={!currentCard || isJoker}
-            className="w-10 h-10 shrink-0 rounded-xl flex items-center justify-center border border-border/40 bg-card/60 text-white/60 hover:text-white hover:border-primary/50 hover:bg-card/80 transition-colors duration-200 disabled:opacity-30 disabled:cursor-not-allowed"
+            className="w-10 h-10 shrink-0 rounded-xl flex items-center justify-center border border-border/40 bg-card/60 text-ink/60 hover:text-ink hover:border-primary/50 hover:bg-card/80 transition-colors duration-200 disabled:opacity-30 disabled:cursor-not-allowed"
             aria-label="Exercise info"
             data-ocid="workout-session.exercise_info_button"
           >
@@ -725,7 +725,7 @@ export default function WorkoutSessionPage() {
               >
                 <div className="flex flex-col items-center gap-4">
                   <div className="w-10 h-10 rounded-full border-2 border-primary border-t-transparent animate-spin" />
-                  <p className="text-xs text-white/60 font-body uppercase tracking-widest">
+                  <p className="text-xs text-ink/60 font-body uppercase tracking-widest">
                     Drawing card...
                   </p>
                 </div>
@@ -744,7 +744,7 @@ export default function WorkoutSessionPage() {
                 style={{ aspectRatio: "2.5/3.5" }}
                 data-ocid="workout-session.empty_state"
               >
-                <p className="text-white/50 font-body text-sm">
+                <p className="text-ink/50 font-body text-sm">
                   Loading deck...
                 </p>
               </div>
@@ -763,10 +763,10 @@ export default function WorkoutSessionPage() {
           className="px-5 pt-2 pb-3 flex items-end justify-between"
         >
           <div className="min-w-0 flex-1 mr-4">
-            <p className="text-xs font-body text-white/60 uppercase tracking-widest mb-1">
+            <p className="text-xs font-body text-ink/60 uppercase tracking-widest mb-1">
               {isJoker ? "CHALLENGE" : "EXERCISE"}
             </p>
-            <h2 className="font-display font-bold text-2xl text-foreground uppercase tracking-wide leading-tight truncate">
+            <h2 className="font-display font-bold text-2xl text-foreground uppercase tracking-wide leading-tight line-clamp-2 break-words">
               {exerciseName}
             </h2>
           </div>
@@ -777,7 +777,7 @@ export default function WorkoutSessionPage() {
                   className="text-right"
                   data-ocid="workout-session.hold_start_prompt"
                 >
-                  <div className="text-xs font-body text-white/60 uppercase tracking-widest mb-1.5">
+                  <div className="text-xs font-body text-ink/60 uppercase tracking-widest mb-1.5">
                     Ready for {exerciseName}?
                   </div>
                   <Button
@@ -822,7 +822,7 @@ export default function WorkoutSessionPage() {
                   <div className="font-display font-black text-5xl text-primary leading-none text-shadow-glow tabular-nums">
                     {repCount}
                   </div>
-                  <div className="text-xs font-body text-white/60 uppercase tracking-widest mt-1">
+                  <div className="text-xs font-body text-ink/60 uppercase tracking-widest mt-1">
                     REPS
                   </div>
                 </>
@@ -834,7 +834,7 @@ export default function WorkoutSessionPage() {
 
       {/* Remaining label */}
       {remaining > 0 && !isFlipping && !isAnimating && (
-        <p className="text-center text-xs font-body text-white/60 uppercase tracking-widest pb-2">
+        <p className="text-center text-xs font-body text-ink/60 uppercase tracking-widest pb-2">
           {remaining} card{remaining !== 1 ? "s" : ""} remaining
         </p>
       )}
@@ -853,9 +853,9 @@ export default function WorkoutSessionPage() {
           <Button
             className={cn(
               "w-full font-display font-black text-xl tracking-[0.15em] rounded-2xl uppercase transition-all duration-200",
-              "h-14 shadow-[0_0_40px_oklch(0.68_0.25_180/0.35),0_4px_20px_oklch(0_0_0/0.4)]",
+              "h-14 shadow-[0_0_40px_oklch(var(--primary-fill)/0.35),0_4px_20px_oklch(0_0_0/0.4)]",
               !isDisabled &&
-                "hover:shadow-[0_0_60px_oklch(0.68_0.25_180/0.55),0_6px_24px_oklch(0_0_0/0.45)]",
+                "hover:shadow-[0_0_60px_oklch(var(--primary-fill)/0.55),0_6px_24px_oklch(0_0_0/0.45)]",
             )}
             onClick={handleNext}
             disabled={isDisabled}
@@ -885,7 +885,7 @@ export default function WorkoutSessionPage() {
               "border border-border/30 bg-card/40",
               cardHistoryLength === 0 || isDisabled
                 ? "opacity-30 cursor-not-allowed"
-                : "hover:bg-card/70 hover:border-border/60 text-white/70 hover:text-white",
+                : "hover:bg-card/70 hover:border-border/60 text-ink/70 hover:text-ink",
             )}
             onClick={() => {
               if (cardHistoryLength === 0 || isDisabled) return;
@@ -916,10 +916,10 @@ export default function WorkoutSessionPage() {
           style={{
             background:
               screenFlash.type === "gold"
-                ? "oklch(var(--prestige))"
+                ? "oklch(var(--prestige-fill))"
                 : screenFlash.type === "blue"
-                  ? "oklch(var(--pulse))"
-                  : "oklch(var(--primary))",
+                  ? "oklch(var(--pulse-fill))"
+                  : "oklch(var(--primary-fill))",
           }}
           aria-hidden="true"
         />
@@ -977,10 +977,10 @@ export default function WorkoutSessionPage() {
                 // Never taller than the screen: the stats and the per-exercise
                 // list scroll inside, the title and buttons stay visible.
                 maxHeight: "calc(100dvh - 12px)",
-                background: "oklch(0.14 0.012 var(--neutral-hue))",
-                border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.6)",
+                background: "oklch(var(--s14) 0.012 var(--neutral-hue))",
+                border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.6)",
                 borderBottom: "none",
-                boxShadow: "0 -16px 60px oklch(0 0 0 / 0.55)",
+                boxShadow: "0 -16px 60px oklch(0 0 0 / calc(0.55 * var(--shade)))",
               }}
               data-ocid="workout-session.pause_dialog"
               role="dialog"
@@ -992,7 +992,7 @@ export default function WorkoutSessionPage() {
                 <div
                   className="w-9 h-1 rounded-full"
                   style={{
-                    background: "oklch(0.36 0.01 var(--neutral-hue) / 0.7)",
+                    background: "oklch(var(--s36) 0.01 var(--neutral-hue) / 0.7)",
                   }}
                 />
               </div>
@@ -1013,11 +1013,11 @@ export default function WorkoutSessionPage() {
                 <button
                   type="button"
                   onClick={() => setIsPaused(false)}
-                  className="w-9 h-9 rounded-xl flex items-center justify-center transition-smooth text-white/70 hover:text-white"
+                  className="w-9 h-9 rounded-xl flex items-center justify-center transition-smooth text-ink/70 hover:text-ink"
                   style={{
-                    background: "oklch(0.20 0.01 var(--neutral-hue))",
+                    background: "oklch(var(--s20) 0.01 var(--neutral-hue))",
                     border:
-                      "1px solid oklch(0.30 0.01 var(--neutral-hue) / 0.5)",
+                      "1px solid oklch(var(--b30) 0.01 var(--neutral-hue) / 0.5)",
                   }}
                   aria-label="Close pause menu"
                   data-ocid="workout-session.pause_close_button"
@@ -1030,7 +1030,7 @@ export default function WorkoutSessionPage() {
               <div
                 className="mx-6 h-px mb-5"
                 style={{
-                  background: "oklch(0.26 0.01 var(--neutral-hue) / 0.5)",
+                  background: "oklch(var(--s26) 0.01 var(--neutral-hue) / 0.5)",
                 }}
               />
 
@@ -1041,14 +1041,14 @@ export default function WorkoutSessionPage() {
                 <div
                   className="rounded-2xl p-4"
                   style={{
-                    background: "oklch(0.16 0.01 var(--neutral-hue))",
+                    background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
                     border:
-                      "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.5)",
+                      "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.5)",
                   }}
                 >
                   <div className="flex items-center gap-1.5 mb-1">
-                    <Clock className="w-3.5 h-3.5 text-white/60" />
-                    <span className="text-xs font-body uppercase tracking-wider text-white/70">
+                    <Clock className="w-3.5 h-3.5 text-ink/60" />
+                    <span className="text-xs font-body uppercase tracking-wider text-ink/70">
                       Elapsed
                     </span>
                   </div>
@@ -1060,9 +1060,9 @@ export default function WorkoutSessionPage() {
                 <div
                   className="rounded-2xl p-4"
                   style={{
-                    background: "oklch(0.17 0.015 var(--primary-h) / 0.4)",
+                    background: "oklch(var(--a17) 0.015 var(--primary-h) / 0.4)",
                     border: "1px solid oklch(var(--primary) / 0.35)",
-                    boxShadow: "0 0 20px oklch(var(--primary) / 0.12)",
+                    boxShadow: "0 0 20px oklch(var(--primary-fill) / 0.12)",
                   }}
                 >
                   <div className="flex items-center gap-1.5 mb-1">
@@ -1070,27 +1070,27 @@ export default function WorkoutSessionPage() {
                       className="w-3.5 h-3.5"
                       style={{ color: "oklch(var(--primary))" }}
                     />
-                    <span className="text-xs font-body uppercase tracking-wider text-white/70">
+                    <span className="text-xs font-body uppercase tracking-wider text-ink/70">
                       Progress
                     </span>
                   </div>
                   <p className="font-display font-black text-2xl text-foreground tabular-nums">
                     {current}
-                    <span className="text-white/50 text-base">/{total}</span>
+                    <span className="text-ink/50 text-base">/{total}</span>
                   </p>
                 </div>
                 {/* Remaining */}
                 <div
                   className="rounded-2xl p-4"
                   style={{
-                    background: "oklch(0.16 0.01 var(--neutral-hue))",
+                    background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
                     border:
-                      "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.5)",
+                      "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.5)",
                   }}
                 >
                   <div className="flex items-center gap-1.5 mb-1">
-                    <ArrowLeft className="w-3.5 h-3.5 text-white/60" />
-                    <span className="text-xs font-body uppercase tracking-wider text-white/70">
+                    <ArrowLeft className="w-3.5 h-3.5 text-ink/60" />
+                    <span className="text-xs font-body uppercase tracking-wider text-ink/70">
                       Remaining
                     </span>
                   </div>
@@ -1102,14 +1102,14 @@ export default function WorkoutSessionPage() {
                 <div
                   className="rounded-2xl p-4"
                   style={{
-                    background: "oklch(0.16 0.01 var(--neutral-hue))",
+                    background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
                     border:
-                      "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.5)",
+                      "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.5)",
                   }}
                 >
                   <div className="flex items-center gap-1.5 mb-1">
                     <Flame className="w-3.5 h-3.5 text-orange-400" />
-                    <span className="text-xs font-body uppercase tracking-wider text-white/70">
+                    <span className="text-xs font-body uppercase tracking-wider text-ink/70">
                       Calories
                     </span>
                   </div>
@@ -1132,7 +1132,7 @@ export default function WorkoutSessionPage() {
               >
                 <Button
                   className="w-full h-12 font-display font-black text-base tracking-[0.12em] rounded-2xl"
-                  style={{ boxShadow: "0 0 28px oklch(var(--primary) / 0.3)" }}
+                  style={{ boxShadow: "0 0 28px oklch(var(--primary-fill) / 0.3)" }}
                   onClick={() => setIsPaused(false)}
                   data-ocid="workout-session.pause_resume_button"
                 >

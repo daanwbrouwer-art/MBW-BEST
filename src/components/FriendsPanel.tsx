@@ -27,8 +27,8 @@ function Dot({ online }: { online: boolean }) {
     <span
       className="w-2.5 h-2.5 rounded-full shrink-0"
       style={{
-        background: online ? "oklch(0.78 0.2 145)" : "oklch(0.45 0.008 var(--neutral-hue))",
-        boxShadow: online ? "0 0 8px oklch(0.78 0.2 145 / 0.7)" : undefined,
+        background: online ? "oklch(0.78 0.2 145)" : "oklch(var(--s45) 0.008 var(--neutral-hue))",
+        boxShadow: online ? "0 0 8px oklch(var(--t78) 0.2 145 / 0.7)" : undefined,
       }}
       aria-hidden="true"
     />
@@ -136,7 +136,7 @@ export function FriendsPanel() {
                     </span>
                     <span
                       className="block text-xs font-body"
-                      style={{ color: online ? "oklch(0.78 0.2 145)" : undefined }}
+                      style={{ color: online ? "oklch(var(--t78) 0.2 145)" : undefined }}
                     >
                       {lastSeenLabel(f.lastSeenAt)}
                     </span>
@@ -149,7 +149,7 @@ export function FriendsPanel() {
                   aria-label={isPicked ? `Don't train with ${f.username}` : `Train with ${f.username}`}
                   className={`w-11 h-11 rounded-xl flex items-center justify-center border shrink-0 transition-smooth ${
                     isPicked
-                      ? "bg-pulse text-background border-pulse"
+                      ? "bg-pulse text-primary-foreground border-pulse"
                       : "border-border/60 text-muted-foreground"
                   }`}
                   data-ocid="train-together.friend_pick"
@@ -313,10 +313,10 @@ export function FriendProfileSheet({
                       title={d.toLocaleDateString("en-US", { month: "short", day: "numeric" })}
                       style={{
                         background: trained.has(k)
-                          ? "oklch(var(--pulse))"
+                          ? "oklch(var(--pulse-fill))"
                           : k > today
                             ? "transparent"
-                            : "oklch(0.2 0.01 var(--neutral-hue))",
+                            : "oklch(var(--s20) 0.01 var(--neutral-hue))",
                       }}
                     />
                   );

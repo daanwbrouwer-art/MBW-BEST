@@ -52,14 +52,14 @@ export function PaywallModal({
         style={{
           background: "oklch(var(--background))",
           border: "1px solid oklch(var(--prestige) / 0.3)",
-          boxShadow: "0 20px 60px oklch(0 0 0 / 0.6)",
+          boxShadow: "0 20px 60px oklch(0 0 0 / calc(0.6 * var(--shade)))",
         }}
       >
         <div className="px-6 pt-8 pb-7">
-          <h2 className="font-display font-black text-2xl text-white text-center leading-tight mb-2">
+          <h2 className="font-display font-black text-2xl text-ink text-center leading-tight mb-2">
             {guest ? "You used your 10 free cards" : "Unlock your full potential 💪"}
           </h2>
-          <p className="text-sm text-white/70 font-body text-center mb-6">
+          <p className="text-sm text-ink/70 font-body text-center mb-6">
             {guest
               ? "Sign up free for 20 cards a week, or subscribe for unlimited workouts and all decks."
               : "Get unlimited workouts, all decks, achievements, and more."}
@@ -71,14 +71,14 @@ export function PaywallModal({
                 key={prop.text}
                 className="flex items-center gap-3 rounded-2xl px-4 py-3"
                 style={{
-                  background: "oklch(0.17 0.015 var(--prestige-h) / 0.25)",
+                  background: "oklch(var(--a17) 0.015 var(--prestige-h) / 0.25)",
                   border: "1px solid oklch(var(--prestige) / 0.2)",
                 }}
               >
                 <span className="text-xl shrink-0" aria-hidden="true">
                   {prop.emoji}
                 </span>
-                <p className="text-sm text-white/90 font-body leading-snug">
+                <p className="text-sm text-ink/90 font-body leading-snug">
                   {prop.text}
                 </p>
               </div>
@@ -89,7 +89,7 @@ export function PaywallModal({
             <button
               type="button"
               onClick={handleSignUp}
-              className="w-full h-14 rounded-full flex items-center justify-center font-display font-bold text-base tracking-wide bg-prestige text-background transition-smooth hover:opacity-90 active:scale-[0.98] mb-3"
+              className="w-full h-14 rounded-full flex items-center justify-center font-display font-bold text-base tracking-wide bg-prestige text-primary-foreground transition-smooth hover:opacity-90 active:scale-[0.98] mb-3"
               data-ocid="paywall.signup_button"
             >
               Sign up free for 20 cards
@@ -100,8 +100,8 @@ export function PaywallModal({
             onClick={handleSubscribe}
             className={
               guest
-                ? "w-full h-12 rounded-full flex items-center justify-center font-display font-bold text-sm tracking-wide border border-prestige/40 text-white transition-smooth hover:opacity-90 active:scale-[0.98] mb-3"
-                : "w-full h-14 rounded-full flex items-center justify-center font-display font-bold text-base tracking-wide bg-prestige text-background transition-smooth hover:opacity-90 active:scale-[0.98] mb-3"
+                ? "w-full h-12 rounded-full flex items-center justify-center font-display font-bold text-sm tracking-wide border border-prestige/40 text-ink transition-smooth hover:opacity-90 active:scale-[0.98] mb-3"
+                : "w-full h-14 rounded-full flex items-center justify-center font-display font-bold text-base tracking-wide bg-prestige text-primary-foreground transition-smooth hover:opacity-90 active:scale-[0.98] mb-3"
             }
             data-ocid="paywall.subscribe_button"
           >

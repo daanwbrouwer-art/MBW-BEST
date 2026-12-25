@@ -263,14 +263,14 @@ export default function ChatConversationPage() {
             <div
               className="rounded-2xl px-5 py-10 text-center"
               style={{
-                background: "oklch(0.16 0.01 var(--neutral-hue))",
-                border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.4)",
+                background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
+                border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.4)",
               }}
               data-ocid="chat-conversation.error_state"
             >
               <div
                 className="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4"
-                style={{ background: "oklch(var(--pulse) / 0.1)" }}
+                style={{ background: "oklch(var(--pulse-fill) / 0.1)" }}
               >
                 <WifiOff
                   className="w-7 h-7"
@@ -282,7 +282,7 @@ export default function ChatConversationPage() {
                   ? "Conversation not found"
                   : "Can't load this conversation"}
               </p>
-              <p className="text-white/70 font-body text-xs mb-5">
+              <p className="text-ink/70 font-body text-xs mb-5">
                 {threadNotFound
                   ? "This chat doesn't exist or is no longer available."
                   : "Check your connection and try again."}
@@ -290,7 +290,7 @@ export default function ChatConversationPage() {
               <button
                 type="button"
                 onClick={handleRetryLoad}
-                className="px-5 h-11 rounded-full font-display font-bold text-xs tracking-wide bg-pulse text-background transition-smooth hover:opacity-90 active:scale-[0.98]"
+                className="px-5 h-11 rounded-full font-display font-bold text-xs tracking-wide bg-pulse text-primary-foreground transition-smooth hover:opacity-90 active:scale-[0.98]"
                 data-ocid="chat-conversation.error_retry_button"
               >
                 Try again
@@ -312,13 +312,13 @@ export default function ChatConversationPage() {
                 style={{
                   alignSelf: isMe ? "flex-end" : "flex-start",
                   background: isMe
-                    ? "oklch(var(--pulse))"
-                    : "oklch(0.16 0.01 var(--neutral-hue))",
+                    ? "oklch(var(--pulse-fill))"
+                    : "oklch(var(--s16) 0.01 var(--neutral-hue))",
                   border: isMe
                     ? "none"
-                    : "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.5)",
+                    : "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.5)",
                   color: isMe
-                    ? "oklch(0.08 0.005 var(--neutral-hue))"
+                    ? "oklch(var(--t08) 0.005 var(--neutral-hue))"
                     : undefined,
                 }}
                 data-ocid="chat-conversation.message"
@@ -336,7 +336,7 @@ export default function ChatConversationPage() {
       <div
         className="relative z-10 px-5 pb-8 pt-3 shrink-0 flex items-center gap-2"
         style={{
-          borderTop: "1px solid oklch(0.22 0.01 var(--neutral-hue) / 0.5)",
+          borderTop: "1px solid oklch(var(--b22) 0.01 var(--neutral-hue) / 0.5)",
         }}
       >
         <input
@@ -347,10 +347,10 @@ export default function ChatConversationPage() {
             if (event.key === "Enter") handleSend();
           }}
           placeholder="Message…"
-          className="flex-1 h-12 rounded-full px-4 font-body text-sm text-white placeholder:text-white/25 outline-none"
+          className="flex-1 h-12 rounded-full px-4 font-body text-sm text-ink placeholder:text-ink/25 outline-none"
           style={{
-            background: "oklch(0.17 0.012 var(--neutral-hue))",
-            border: "1px solid oklch(0.28 0.01 var(--neutral-hue))",
+            background: "oklch(var(--s17) 0.012 var(--neutral-hue))",
+            border: "1px solid oklch(var(--b28) 0.01 var(--neutral-hue))",
           }}
           data-ocid="chat-conversation.composer_input"
         />
@@ -358,7 +358,7 @@ export default function ChatConversationPage() {
           type="button"
           onClick={handleSend}
           disabled={!draft.trim() || isSending}
-          className="w-12 h-12 rounded-full flex items-center justify-center bg-pulse text-background transition-smooth hover:opacity-90 active:scale-[0.96] disabled:opacity-40 shrink-0"
+          className="w-12 h-12 rounded-full flex items-center justify-center bg-pulse text-primary-foreground transition-smooth hover:opacity-90 active:scale-[0.96] disabled:opacity-40 shrink-0"
           aria-label="Send message"
           data-ocid="chat-conversation.send_button"
         >

@@ -74,11 +74,11 @@ export const ModifierOverlay: React.FC<ModifierOverlayProps> = ({
             damping: 26,
             duration: 0.4,
           }}
-          className="fixed inset-0 z-[9999] flex flex-col items-center justify-center cursor-pointer select-none outline-none"
+          className="dark text-foreground fixed inset-0 z-[9999] flex flex-col items-center justify-center cursor-pointer select-none outline-none"
           style={{
             background: isAce
-              ? "radial-gradient(ellipse 70% 60% at 50% 40%, oklch(var(--energy)) 0%, oklch(0.10 0.02 20) 45%, oklch(0.08 0.008 var(--neutral-hue)) 70%)"
-              : "radial-gradient(ellipse 70% 60% at 50% 40%, oklch(var(--pulse)) 0%, oklch(0.09 0.02 var(--neutral-hue)) 45%, oklch(0.08 0.008 var(--neutral-hue)) 70%)",
+              ? "radial-gradient(ellipse 70% 60% at 50% 40%, oklch(var(--energy-fill)) 0%, oklch(0.10 0.02 20) 45%, oklch(0.08 0.008 var(--neutral-hue)) 70%)"
+              : "radial-gradient(ellipse 70% 60% at 50% 40%, oklch(var(--pulse-fill)) 0%, oklch(0.09 0.02 var(--neutral-hue)) 45%, oklch(0.08 0.008 var(--neutral-hue)) 70%)",
           }}
           onClick={() => {
             if (timerRef.current) clearTimeout(timerRef.current);
@@ -103,14 +103,14 @@ export const ModifierOverlay: React.FC<ModifierOverlayProps> = ({
             className="absolute top-6 right-6 px-3 py-1.5 rounded-full text-sm font-black tracking-wider"
             style={{
               background: isAce
-                ? "linear-gradient(135deg, oklch(var(--prestige)), oklch(var(--prestige)))"
-                : "linear-gradient(135deg, oklch(var(--pulse)), oklch(0.78 0.04 var(--neutral-hue)))",
+                ? "linear-gradient(135deg, oklch(var(--prestige-fill)), oklch(var(--prestige-fill)))"
+                : "linear-gradient(135deg, oklch(var(--pulse-fill)), oklch(0.78 0.04 var(--neutral-hue)))",
               color: isAce
                 ? "oklch(0.12 0.015 var(--prestige-h))"
                 : "oklch(0.10 0.015 var(--neutral-hue))",
               boxShadow: isAce
-                ? "0 0 16px oklch(var(--prestige) / 0.5), 0 2px 8px oklch(0 0 0 / 0.4)"
-                : "0 0 16px oklch(var(--pulse) / 0.5), 0 2px 8px oklch(0 0 0 / 0.4)",
+                ? "0 0 16px oklch(var(--prestige-fill) / 0.5), 0 2px 8px oklch(0 0 0 / 0.4)"
+                : "0 0 16px oklch(var(--pulse-fill) / 0.5), 0 2px 8px oklch(0 0 0 / 0.4)",
             }}
           >
             {isAce ? "\u00d72" : "\u00f72"}
@@ -145,15 +145,15 @@ export const ModifierOverlay: React.FC<ModifierOverlayProps> = ({
               style={{
                 fontSize: "4.5rem",
                 background: isAce
-                  ? "linear-gradient(135deg, oklch(var(--prestige)) 0%, oklch(var(--energy)) 100%)"
-                  : "linear-gradient(135deg, oklch(var(--pulse)) 0%, oklch(0.78 0.04 var(--neutral-hue)) 100%)",
+                  ? "linear-gradient(135deg, oklch(var(--prestige-fill)) 0%, oklch(var(--energy-fill)) 100%)"
+                  : "linear-gradient(135deg, oklch(var(--pulse-fill)) 0%, oklch(0.78 0.04 var(--neutral-hue)) 100%)",
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
                 backgroundClip: "text",
                 textShadow: "none",
                 filter: isAce
-                  ? "drop-shadow(0 0 18px oklch(var(--prestige) / 0.55))"
-                  : "drop-shadow(0 0 18px oklch(var(--pulse) / 0.55))",
+                  ? "drop-shadow(0 0 18px oklch(var(--prestige-fill) / 0.55))"
+                  : "drop-shadow(0 0 18px oklch(var(--pulse-fill) / 0.55))",
               }}
             >
               {isAce ? "DOUBLED" : "HALVED"}
@@ -164,8 +164,8 @@ export const ModifierOverlay: React.FC<ModifierOverlayProps> = ({
               className="w-16 h-px my-1"
               style={{
                 background: isAce
-                  ? "linear-gradient(90deg, transparent, oklch(var(--prestige)), transparent)"
-                  : "linear-gradient(90deg, transparent, oklch(var(--pulse)), transparent)",
+                  ? "linear-gradient(90deg, transparent, oklch(var(--prestige-fill)), transparent)"
+                  : "linear-gradient(90deg, transparent, oklch(var(--pulse-fill)), transparent)",
               }}
             />
 

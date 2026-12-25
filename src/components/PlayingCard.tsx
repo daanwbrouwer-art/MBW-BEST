@@ -142,7 +142,7 @@ export function PlayingCard({
     <div className={cn("card-flip", className)}>
       <div
         className={cn(
-          "card-flip-inner relative",
+          "dark text-foreground card-flip-inner relative",
           size,
           (isFlipping || showBack) && "flipped",
         )}
@@ -155,7 +155,7 @@ export function PlayingCard({
             border: `1px solid ${TEAL_BORDER}`,
             borderRadius: "14px",
             boxShadow:
-              "0 0 24px oklch(var(--primary) / 0.18), 0 8px 32px oklch(0 0 0 / 0.6)",
+              "0 0 24px oklch(var(--primary-fill) / 0.18), 0 8px 32px oklch(0 0 0 / 0.6)",
           }}
         >
           {/* Top-left corner: suit symbol + value stacked */}
@@ -259,7 +259,7 @@ export function PlayingCard({
           style={{
             border: `1px solid ${TEAL_BORDER}`,
             boxShadow:
-              "0 0 40px oklch(var(--primary) / 0.2),0 8px 40px oklch(0 0 0/0.6)",
+              "0 0 40px oklch(var(--primary-fill) / 0.2),0 8px 40px oklch(0 0 0/0.6)",
           }}
         >
           {/* Card back image */}
@@ -295,8 +295,8 @@ export function PlayingCard({
               )}
               style={{
                 borderColor: "oklch(var(--primary) / 0.5)",
-                background: "oklch(var(--primary) / 0.08)",
-                boxShadow: "0 0 20px oklch(var(--primary) / 0.3)",
+                background: "oklch(var(--primary-fill) / 0.08)",
+                boxShadow: "0 0 20px oklch(var(--primary-fill) / 0.3)",
               }}
             >
               <span
@@ -306,7 +306,7 @@ export function PlayingCard({
                 )}
                 style={{
                   color: "oklch(var(--primary))",
-                  textShadow: "0 0 12px oklch(var(--primary) / 0.6)",
+                  textShadow: "0 0 12px oklch(var(--primary-fill) / 0.6)",
                 }}
               >
                 MBW

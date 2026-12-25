@@ -62,7 +62,7 @@ export default function GoogleCallbackPage() {
     >
       {error ? (
         <>
-          <p role="alert" className="font-body text-sm text-white/70">
+          <p role="alert" className="font-body text-sm text-ink/70">
             {error}
           </p>
           <Button
@@ -76,7 +76,7 @@ export default function GoogleCallbackPage() {
       ) : (
         <>
           <div className="w-8 h-8 rounded-full border-2 border-primary border-t-transparent animate-spin" />
-          <p role="status" className="font-body text-sm text-white/50">
+          <p role="status" className="font-body text-sm text-ink/50">
             Signing you in...
           </p>
         </>

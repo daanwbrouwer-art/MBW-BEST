@@ -91,7 +91,7 @@ function HowItWorksSheet({ onClose }: { onClose: () => void }) {
               <div
                 className="shrink-0 w-7 h-7 rounded-full flex items-center justify-center font-display font-black text-xs"
                 style={{
-                  background: "oklch(var(--pulse) / 0.15)",
+                  background: "oklch(var(--pulse-fill) / 0.15)",
                   color: "oklch(var(--pulse))",
                 }}
               >
@@ -112,7 +112,7 @@ function HowItWorksSheet({ onClose }: { onClose: () => void }) {
         <div
           className="rounded-2xl px-4 py-4 flex gap-3"
           style={{
-            background: "oklch(var(--pulse) / 0.1)",
+            background: "oklch(var(--pulse-fill) / 0.1)",
             border: "1px solid oklch(var(--pulse) / 0.3)",
           }}
           data-ocid="train-together.how_it_works_variety_note"
@@ -159,7 +159,7 @@ function TrainTogetherLocked({
       <div
         className="w-16 h-16 rounded-full flex items-center justify-center mb-5"
         style={{
-          background: "oklch(var(--pulse) / 0.15)",
+          background: "oklch(var(--pulse-fill) / 0.15)",
           border: "2px solid oklch(var(--pulse) / 0.4)",
         }}
       >
@@ -297,7 +297,7 @@ function PartySetupPanel({
               className={cn(
                 "flex-1 h-11 rounded-xl text-sm font-display font-bold uppercase tracking-wide transition-smooth border",
                 partySize === size
-                  ? "bg-pulse text-background border-pulse"
+                  ? "bg-pulse text-primary-foreground border-pulse"
                   : "bg-card text-muted-foreground border-border/50",
               )}
               data-ocid={`train-together.party_size.${size}`}
@@ -376,7 +376,7 @@ function PartySetupPanel({
               transition={{ ease: [0.16, 1, 0.3, 1], duration: 0.3 }}
               className="w-full max-w-[430px] rounded-t-3xl px-5 pt-5 pb-8 max-h-[70dvh] overflow-y-auto"
               style={{
-                background: "oklch(0.15 0.01 var(--neutral-hue))",
+                background: "oklch(var(--s15) 0.01 var(--neutral-hue))",
                 border: "1px solid oklch(var(--pulse) / 0.25)",
               }}
             >
@@ -513,7 +513,7 @@ function PendingInvites({ invites }: { invites: PendingPartyInvite[] }) {
                 }
                 className="w-8 h-8 rounded-full flex items-center justify-center"
                 style={{
-                  background: "oklch(var(--pulse) / 0.15)",
+                  background: "oklch(var(--pulse-fill) / 0.15)",
                   color: "oklch(var(--pulse))",
                 }}
                 data-ocid="train-together.accept_party_invite"
@@ -593,7 +593,7 @@ function FriendsSection({ friendships }: { friendships: FriendshipEntry[] }) {
                     }
                     className="w-8 h-8 rounded-full flex items-center justify-center"
                     style={{
-                      background: "oklch(var(--pulse) / 0.15)",
+                      background: "oklch(var(--pulse-fill) / 0.15)",
                       color: "oklch(var(--pulse))",
                     }}
                     data-ocid="train-together.accept_request"
@@ -729,7 +729,7 @@ export default function TrainTogetherHubPage() {
         className="pointer-events-none fixed inset-0 max-w-[430px] mx-auto"
         style={{
           background:
-            "radial-gradient(ellipse 80% 40% at 50% 0%, oklch(0.22 0.04 var(--pulse-h) / 0.2) 0%, transparent 65%)",
+            "radial-gradient(ellipse 80% 40% at 50% 0%, oklch(var(--a22) 0.04 var(--pulse-h) / 0.2) 0%, transparent 65%)",
         }}
       />
 

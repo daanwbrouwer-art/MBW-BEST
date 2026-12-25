@@ -210,14 +210,14 @@ export default function EmailSignUpPage() {
         className="min-h-dvh flex flex-col justify-center max-w-[430px] mx-auto px-6 bg-background text-center"
         data-ocid="email-signup.check_email"
       >
-        <h1 className="font-display font-black text-3xl uppercase tracking-widest-custom leading-none text-white mb-4">
+        <h1 className="font-display font-black text-3xl uppercase tracking-widest-custom leading-none text-ink mb-4">
           CHECK YOUR EMAIL
         </h1>
-        <p className="font-body text-sm text-white/70 leading-relaxed mb-2">
-          We sent a link to <span className="text-white font-semibold">{email}</span>.
+        <p className="font-body text-sm text-ink/70 leading-relaxed mb-2">
+          We sent a link to <span className="text-ink font-semibold">{email}</span>.
           Tap it, then come back here: you'll be signed in automatically.
         </p>
-        <p className="font-body text-sm text-white/50 leading-relaxed mb-8">
+        <p className="font-body text-sm text-ink/50 leading-relaxed mb-8">
           No email after a minute? Look in your spam or junk folder.
         </p>
         <Button
@@ -229,13 +229,13 @@ export default function EmailSignUpPage() {
           Send the email again
         </Button>
         {resent && (
-          <output className="block font-body text-xs text-white/60 mb-3">
+          <output className="block font-body text-xs text-ink/60 mb-3">
             {resent}
           </output>
         )}
         <button
           type="button"
-          className="font-body text-sm text-white/50 underline min-h-[44px]"
+          className="font-body text-sm text-ink/50 underline min-h-[44px]"
           onClick={() => navigate({ to: "/onboarding/auth" })}
           data-ocid="email-signup.go_signin"
         >
@@ -254,14 +254,14 @@ export default function EmailSignUpPage() {
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse 80% 40% at 50% 0%, oklch(0.22 0.04 var(--primary-h) / 0.2) 0%, transparent 55%)",
+            "radial-gradient(ellipse 80% 40% at 50% 0%, oklch(var(--a22) 0.04 var(--primary-h) / 0.2) 0%, transparent 55%)",
         }}
       />
 
       <header className="relative z-10 flex items-center justify-between px-5 pt-12 pb-2">
         <button
           type="button"
-          className="w-10 h-10 rounded-2xl bg-card/60 border border-border/40 flex items-center justify-center text-white/50 hover:text-white hover:border-primary/40 transition-smooth"
+          className="w-10 h-10 rounded-2xl bg-card/60 border border-border/40 flex items-center justify-center text-ink/50 hover:text-ink hover:border-primary/40 transition-smooth"
           onClick={() => navigate({ to: "/onboarding/create-account" })}
           data-ocid="email-signup.back_button"
           aria-label="Go back"
@@ -273,7 +273,7 @@ export default function EmailSignUpPage() {
           alt="MyBodyWeight"
           className="w-10 h-10 object-contain"
           style={{
-            filter: "drop-shadow(0 0 10px oklch(var(--primary) / 0.3))",
+            filter: "drop-shadow(0 0 10px oklch(var(--primary-fill) / 0.3))",
           }}
         />
         <div className="w-10" />
@@ -287,10 +287,10 @@ export default function EmailSignUpPage() {
           className="flex flex-col flex-1"
         >
           <div className="mb-8">
-            <h1 className="font-display font-black text-3xl uppercase tracking-widest-custom leading-none text-white mb-1">
+            <h1 className="font-display font-black text-3xl uppercase tracking-widest-custom leading-none text-ink mb-1">
               CREATE YOUR ACCOUNT
             </h1>
-            <p className="font-body text-sm text-white/45 leading-relaxed">
+            <p className="font-body text-sm text-ink/45 leading-relaxed">
               Join the movement. Start your journey.
             </p>
           </div>
@@ -299,15 +299,15 @@ export default function EmailSignUpPage() {
             <div className="mb-4">
               <label
                 htmlFor="create-username"
-                className="font-display text-xs font-bold uppercase tracking-widest text-white/50 mb-2 block"
+                className="font-display text-xs font-bold uppercase tracking-widest text-ink/50 mb-2 block"
               >
                 Username
               </label>
               <div
                 className="w-full h-14 rounded-2xl flex items-center px-4 gap-3 transition-smooth focus-within:border-primary/60"
                 style={{
-                  background: "oklch(0.17 0.012 var(--neutral-hue))",
-                  border: "1px solid oklch(0.28 0.01 var(--neutral-hue))",
+                  background: "oklch(var(--s17) 0.012 var(--neutral-hue))",
+                  border: "1px solid oklch(var(--b28) 0.01 var(--neutral-hue))",
                 }}
               >
                 <svg
@@ -318,7 +318,7 @@ export default function EmailSignUpPage() {
                   className="shrink-0"
                   role="img"
                   aria-hidden="true"
-                  style={{ color: "oklch(0.55 0.008 var(--neutral-hue))" }}
+                  style={{ color: "oklch(var(--t55) 0.008 var(--neutral-hue))" }}
                 >
                   <circle
                     cx="8"
@@ -340,7 +340,7 @@ export default function EmailSignUpPage() {
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   placeholder="athlete_name"
-                  className="flex-1 bg-transparent font-body text-sm text-white placeholder:text-white/25 outline-none"
+                  className="flex-1 bg-transparent font-body text-sm text-ink placeholder:text-ink/25 outline-none"
                   data-ocid="email-signup.username_input"
                   autoComplete="username"
                 />
@@ -350,15 +350,15 @@ export default function EmailSignUpPage() {
             <div className="mb-4">
               <label
                 htmlFor="create-email"
-                className="font-display text-xs font-bold uppercase tracking-widest text-white/50 mb-2 block"
+                className="font-display text-xs font-bold uppercase tracking-widest text-ink/50 mb-2 block"
               >
                 Email
               </label>
               <div
                 className="w-full h-14 rounded-2xl flex items-center px-4 gap-3 transition-smooth focus-within:border-primary/60"
                 style={{
-                  background: "oklch(0.17 0.012 var(--neutral-hue))",
-                  border: "1px solid oklch(0.28 0.01 var(--neutral-hue))",
+                  background: "oklch(var(--s17) 0.012 var(--neutral-hue))",
+                  border: "1px solid oklch(var(--b28) 0.01 var(--neutral-hue))",
                 }}
               >
                 <svg
@@ -369,7 +369,7 @@ export default function EmailSignUpPage() {
                   className="shrink-0"
                   role="img"
                   aria-hidden="true"
-                  style={{ color: "oklch(0.55 0.008 var(--neutral-hue))" }}
+                  style={{ color: "oklch(var(--t55) 0.008 var(--neutral-hue))" }}
                 >
                   <path
                     d="M1 1h16v12H1V1zm0 0l8 7 8-7"
@@ -385,7 +385,7 @@ export default function EmailSignUpPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="flex-1 bg-transparent font-body text-sm text-white placeholder:text-white/25 outline-none"
+                  className="flex-1 bg-transparent font-body text-sm text-ink placeholder:text-ink/25 outline-none"
                   data-ocid="email-signup.email_input"
                   autoComplete="email"
                 />
@@ -395,15 +395,15 @@ export default function EmailSignUpPage() {
             <div className="mb-4">
               <label
                 htmlFor="create-password"
-                className="font-display text-xs font-bold uppercase tracking-widest text-white/50 mb-2 block"
+                className="font-display text-xs font-bold uppercase tracking-widest text-ink/50 mb-2 block"
               >
                 Password
               </label>
               <div
                 className="w-full h-14 rounded-2xl flex items-center px-4 gap-3 transition-smooth focus-within:border-primary/60"
                 style={{
-                  background: "oklch(0.17 0.012 var(--neutral-hue))",
-                  border: "1px solid oklch(0.28 0.01 var(--neutral-hue))",
+                  background: "oklch(var(--s17) 0.012 var(--neutral-hue))",
+                  border: "1px solid oklch(var(--b28) 0.01 var(--neutral-hue))",
                 }}
               >
                 <svg
@@ -414,7 +414,7 @@ export default function EmailSignUpPage() {
                   className="shrink-0"
                   role="img"
                   aria-hidden="true"
-                  style={{ color: "oklch(0.55 0.008 var(--neutral-hue))" }}
+                  style={{ color: "oklch(var(--t55) 0.008 var(--neutral-hue))" }}
                 >
                   <rect
                     x="1"
@@ -438,14 +438,14 @@ export default function EmailSignUpPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="flex-1 bg-transparent font-body text-sm text-white placeholder:text-white/25 outline-none"
+                  className="flex-1 bg-transparent font-body text-sm text-ink placeholder:text-ink/25 outline-none"
                   data-ocid="email-signup.password_input"
                   autoComplete="new-password"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
-                  className="shrink-0 text-white/30 hover:text-white/60 transition-smooth"
+                  className="shrink-0 text-ink/30 hover:text-ink/60 transition-smooth"
                   aria-label={showPassword ? "Hide password" : "Show password"}
                 >
                   {showPassword ? (
@@ -460,15 +460,15 @@ export default function EmailSignUpPage() {
             <div className="mb-6">
               <label
                 htmlFor="create-confirm"
-                className="font-display text-xs font-bold uppercase tracking-widest text-white/50 mb-2 block"
+                className="font-display text-xs font-bold uppercase tracking-widest text-ink/50 mb-2 block"
               >
                 Confirm Password
               </label>
               <div
                 className="w-full h-14 rounded-2xl flex items-center px-4 gap-3 transition-smooth focus-within:border-primary/60"
                 style={{
-                  background: "oklch(0.17 0.012 var(--neutral-hue))",
-                  border: "1px solid oklch(0.28 0.01 var(--neutral-hue))",
+                  background: "oklch(var(--s17) 0.012 var(--neutral-hue))",
+                  border: "1px solid oklch(var(--b28) 0.01 var(--neutral-hue))",
                 }}
               >
                 <svg
@@ -479,7 +479,7 @@ export default function EmailSignUpPage() {
                   className="shrink-0"
                   role="img"
                   aria-hidden="true"
-                  style={{ color: "oklch(0.55 0.008 var(--neutral-hue))" }}
+                  style={{ color: "oklch(var(--t55) 0.008 var(--neutral-hue))" }}
                 >
                   <rect
                     x="1"
@@ -503,7 +503,7 @@ export default function EmailSignUpPage() {
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="flex-1 bg-transparent font-body text-sm text-white placeholder:text-white/25 outline-none"
+                  className="flex-1 bg-transparent font-body text-sm text-ink placeholder:text-ink/25 outline-none"
                   data-ocid="email-signup.confirm_password_input"
                   autoComplete="new-password"
                 />
@@ -513,15 +513,15 @@ export default function EmailSignUpPage() {
             <div className="mb-6">
               <label
                 htmlFor="create-dob"
-                className="font-display text-xs font-bold uppercase tracking-widest text-white/50 mb-2 block"
+                className="font-display text-xs font-bold uppercase tracking-widest text-ink/50 mb-2 block"
               >
                 Date of birth
               </label>
               <div
                 className="w-full h-14 rounded-2xl flex items-center px-4 gap-3 transition-smooth focus-within:border-primary/60"
                 style={{
-                  background: "oklch(0.17 0.012 260)",
-                  border: "1px solid oklch(0.28 0.01 260)",
+                  background: "oklch(var(--a17) 0.012 260)",
+                  border: "1px solid oklch(var(--b28) 0.01 260)",
                 }}
               >
                 <svg
@@ -532,7 +532,7 @@ export default function EmailSignUpPage() {
                   className="shrink-0"
                   role="img"
                   aria-hidden="true"
-                  style={{ color: "oklch(0.55 0.008 260)" }}
+                  style={{ color: "oklch(var(--t55) 0.008 260)" }}
                 >
                   <rect
                     x="1.5"
@@ -556,11 +556,11 @@ export default function EmailSignUpPage() {
                   value={birthDate}
                   onChange={(e) => setBirthDate(e.target.value)}
                   max={maxBirthDateFor16()}
-                  className="flex-1 bg-transparent font-body text-sm text-white outline-none [color-scheme:dark]"
+                  className="flex-1 bg-transparent font-body text-sm text-ink outline-none"
                   data-ocid="email-signup.birth_date_input"
                 />
               </div>
-              <p className="text-xs text-white/30 font-body mt-2">
+              <p className="text-xs text-ink/30 font-body mt-2">
                 You must be 16 or older to create an account.
               </p>
             </div>
@@ -568,15 +568,15 @@ export default function EmailSignUpPage() {
             <div className="mb-6">
               <label
                 htmlFor="create-referral"
-                className="font-display text-xs font-bold uppercase tracking-widest text-white/50 mb-2 block"
+                className="font-display text-xs font-bold uppercase tracking-widest text-ink/50 mb-2 block"
               >
                 Referral code (optional)
               </label>
               <div
                 className="w-full h-14 rounded-2xl flex items-center px-4 gap-3 transition-smooth focus-within:border-primary/60"
                 style={{
-                  background: "oklch(0.17 0.012 var(--neutral-hue))",
-                  border: "1px solid oklch(0.28 0.01 var(--neutral-hue))",
+                  background: "oklch(var(--s17) 0.012 var(--neutral-hue))",
+                  border: "1px solid oklch(var(--b28) 0.01 var(--neutral-hue))",
                 }}
               >
                 <input
@@ -585,11 +585,11 @@ export default function EmailSignUpPage() {
                   value={referralCode}
                   onChange={(e) => setReferralCode(e.target.value)}
                   placeholder="MBW-XXXXXX"
-                  className="flex-1 bg-transparent font-body text-sm text-white placeholder:text-white/25 outline-none uppercase"
+                  className="flex-1 bg-transparent font-body text-sm text-ink placeholder:text-ink/25 outline-none uppercase"
                   data-ocid="email-signup.referral_input"
                 />
               </div>
-              <p className="text-xs text-white/30 font-body mt-2">
+              <p className="text-xs text-ink/30 font-body mt-2">
                 Have a friend's code? Get 10% off your first payment.
               </p>
             </div>
@@ -613,7 +613,7 @@ export default function EmailSignUpPage() {
               />
               <label
                 htmlFor="create-terms-consent"
-                className="font-body text-xs text-white/50 leading-relaxed cursor-pointer"
+                className="font-body text-xs text-ink/50 leading-relaxed cursor-pointer"
               >
                 I agree to the{" "}
                 <button
@@ -622,7 +622,7 @@ export default function EmailSignUpPage() {
                     e.preventDefault();
                     openTermsOfUse();
                   }}
-                  className="underline text-white/70 hover:text-white transition-smooth"
+                  className="underline text-ink/70 hover:text-ink transition-smooth"
                   data-ocid="email-signup.terms_link"
                 >
                   Terms of Use
@@ -634,7 +634,7 @@ export default function EmailSignUpPage() {
                     e.preventDefault();
                     openPrivacyPolicy();
                   }}
-                  className="underline text-white/70 hover:text-white transition-smooth"
+                  className="underline text-ink/70 hover:text-ink transition-smooth"
                   data-ocid="email-signup.privacy_link"
                 >
                   Privacy Policy
@@ -649,14 +649,14 @@ export default function EmailSignUpPage() {
                 animate={{ opacity: 1, y: 0 }}
                 className="mb-5 px-4 py-3 rounded-xl text-center"
                 style={{
-                  background: "oklch(0.25 0.04 25 / 0.3)",
-                  border: "1px solid oklch(0.55 0.15 25 / 0.4)",
+                  background: "oklch(var(--a25) 0.04 25 / 0.3)",
+                  border: "1px solid oklch(var(--t55) 0.15 25 / 0.4)",
                 }}
                 data-ocid="email-signup.error_state"
               >
                 <p
                   className="font-body text-sm"
-                  style={{ color: "oklch(0.75 0.12 25)" }}
+                  style={{ color: "oklch(var(--t75) 0.12 25)" }}
                 >
                   {error}
                 </p>
@@ -668,7 +668,7 @@ export default function EmailSignUpPage() {
               className="w-full h-14 font-display font-black text-sm tracking-widest-custom rounded-full uppercase mb-4 mt-auto"
               style={{
                 boxShadow:
-                  "0 0 32px oklch(var(--primary) / 0.3), 0 4px 16px oklch(0 0 0 / 0.25)",
+                  "0 0 32px oklch(var(--primary-fill) / 0.3), 0 4px 16px oklch(0 0 0 / calc(0.25 * var(--shade)))",
               }}
               disabled={isLoading}
               data-ocid="email-signup.submit_button"
@@ -683,7 +683,7 @@ export default function EmailSignUpPage() {
               )}
             </Button>
 
-            <p className="font-body text-sm text-white/40 text-center">
+            <p className="font-body text-sm text-ink/40 text-center">
               Already have an account?{" "}
               <button
                 type="button"

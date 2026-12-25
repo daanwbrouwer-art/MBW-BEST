@@ -9,7 +9,7 @@ import { motion } from "motion/react";
 
 /** Difficulty badge color tokens. Beginner is GREEN per spec. */
 const DIFFICULTY_BADGE_COLOR: Record<DeckDifficulty, string> = {
-  Beginner: "oklch(0.72 0.19 145)",
+  Beginner: "oklch(var(--t72) 0.19 145)",
   Advanced: "oklch(var(--prestige))",
   Pro: "oklch(var(--energy))",
 };
@@ -58,8 +58,8 @@ export function DeckCard({
       className={cn(
         "relative overflow-hidden rounded-3xl border text-left flex flex-col gap-3 p-4 transition-smooth",
         selected
-          ? "border-primary/70 shadow-[0_0_36px_oklch(0.68_0.25_180/0.3),inset_0_1px_0_oklch(0.68_0.25_180/0.2)]"
-          : "border-border/50 bg-card hover:border-primary/45 hover:shadow-[0_0_20px_oklch(0.68_0.25_180/0.12)]",
+          ? "border-primary/70 shadow-[0_0_36px_oklch(var(--primary-fill)/0.3),inset_0_1px_0_oklch(var(--primary-fill)/0.2)]"
+          : "border-border/50 bg-card hover:border-primary/45 hover:shadow-[0_0_20px_oklch(var(--primary-fill)/0.12)]",
         className,
       )}
       style={{ minHeight: "9rem" }}
@@ -71,7 +71,7 @@ export function DeckCard({
           className="absolute inset-0 pointer-events-none rounded-3xl"
           style={{
             background:
-              "radial-gradient(ellipse at 20% 50%, oklch(var(--primary) / 0.12) 0%, transparent 65%)",
+              "radial-gradient(ellipse at 20% 50%, oklch(var(--primary-fill) / 0.12) 0%, transparent 65%)",
           }}
         />
       )}
@@ -81,7 +81,7 @@ export function DeckCard({
         className="absolute top-0 right-0 w-16 h-16 pointer-events-none"
         style={{
           background:
-            "radial-gradient(circle at 100% 0%, oklch(var(--primary) / 0.08) 0%, transparent 70%)",
+            "radial-gradient(circle at 100% 0%, oklch(var(--primary-fill) / 0.08) 0%, transparent 70%)",
         }}
       />
 
@@ -105,8 +105,8 @@ export function DeckCard({
         className="relative w-10 h-10 rounded-2xl flex items-center justify-center text-xl shrink-0"
         style={{
           background: selected
-            ? "oklch(0.18 0.02 var(--primary-h) / 0.6)"
-            : "oklch(0.18 0.015 var(--primary-h) / 0.4)",
+            ? "oklch(var(--a18) 0.02 var(--primary-h) / 0.6)"
+            : "oklch(var(--a18) 0.015 var(--primary-h) / 0.4)",
           border: selected
             ? "1px solid oklch(var(--primary) / 0.4)"
             : "1px solid oklch(var(--primary) / 0.2)",
@@ -122,8 +122,8 @@ export function DeckCard({
           className="font-display font-black text-base leading-tight"
           style={{
             color: selected
-              ? "oklch(0.96 0.02 var(--primary-h))"
-              : "oklch(0.94 0.01 var(--neutral-hue))",
+              ? "oklch(var(--t96) 0.02 var(--primary-h))"
+              : "oklch(var(--t94) 0.01 var(--neutral-hue))",
           }}
         >
           {DECK_CATEGORY_LABEL[category]}
@@ -142,7 +142,7 @@ export function DeckCard({
             style={{
               color: selected
                 ? "oklch(var(--primary) / 0.7)"
-                : "oklch(0.45 0.01 var(--neutral-hue))",
+                : "oklch(var(--t45) 0.01 var(--neutral-hue))",
             }}
           >
             {s}

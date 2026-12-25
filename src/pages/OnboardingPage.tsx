@@ -101,7 +101,7 @@ function deriveEquipmentProfile(tiers: string[]): EquipmentProfile {
 }
 
 const infoCardStyle = {
-  background: "oklch(0.17 0.04 var(--primary-h) / 0.35)",
+  background: "oklch(var(--a17) 0.04 var(--primary-h) / 0.35)",
   border: "1px solid oklch(var(--primary) / 0.25)",
 };
 
@@ -259,7 +259,7 @@ export default function OnboardingPage() {
         className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] rounded-full opacity-20"
         style={{
           background:
-            "radial-gradient(ellipse, oklch(var(--primary)) 0%, transparent 70%)",
+            "radial-gradient(ellipse, oklch(var(--primary-fill)) 0%, transparent 70%)",
         }}
       />
 
@@ -348,7 +348,7 @@ export default function OnboardingPage() {
           data-ocid="onboarding-flow.next_button"
           className={`w-full py-4 rounded-xl font-bold text-base tracking-wide transition-all duration-300 ${
             canProceed
-              ? "bg-primary text-background shadow-[0_4px_20px_oklch(0.68_0.25_180_/_0.4)] hover:shadow-[0_6px_28px_oklch(0.68_0.25_180_/_0.55)] active:scale-[0.98]"
+              ? "bg-primary text-primary-foreground shadow-[0_4px_20px_oklch(var(--primary-fill)_/_0.4)] hover:shadow-[0_6px_28px_oklch(var(--primary-fill)_/_0.55)] active:scale-[0.98]"
               : "bg-muted text-muted-foreground cursor-not-allowed opacity-40"
           }`}
         >
@@ -392,7 +392,7 @@ function GenderStep({
             aria-pressed={gender === g.id}
             className={`relative flex flex-col items-center justify-center gap-3 rounded-2xl p-6 border transition-all duration-300 ${
               gender === g.id
-                ? "border-primary bg-primary/10 shadow-[0_0_20px_oklch(0.68_0.25_180_/_0.25)]"
+                ? "border-primary bg-primary/10 shadow-[0_0_20px_oklch(var(--primary-fill)_/_0.25)]"
                 : "border-border bg-card hover:border-primary/40 hover:bg-card/80"
             }`}
           >
@@ -400,7 +400,7 @@ function GenderStep({
               <div className="absolute top-3 right-3 w-5 h-5 rounded-full bg-primary flex items-center justify-center">
                 <Check
                   className="w-3 h-3"
-                  style={{ color: "oklch(0.08 0.005 var(--neutral-hue))" }}
+                  style={{ color: "oklch(var(--t08) 0.005 var(--neutral-hue))" }}
                   strokeWidth={3}
                 />
               </div>
@@ -575,7 +575,7 @@ function GoalsStep({
               data-ocid={`onboarding-flow.goal_${g.id}`}
               className={`relative flex items-center gap-4 rounded-2xl p-4 border text-left transition-all duration-300 ${
                 selected
-                  ? "border-primary bg-primary/10 shadow-[0_0_20px_oklch(0.68_0.25_180_/_0.2)]"
+                  ? "border-primary bg-primary/10 shadow-[0_0_20px_oklch(var(--primary-fill)_/_0.2)]"
                   : dimmed
                     ? "border-border/40 bg-card/40 opacity-40 cursor-not-allowed"
                     : "border-border bg-card hover:border-primary/40"
@@ -586,7 +586,7 @@ function GoalsStep({
                 {g.id}
               </span>
               {selected && (
-                <span className="w-6 h-6 rounded-full bg-primary text-background flex items-center justify-center text-xs font-black shrink-0">
+                <span className="w-6 h-6 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-xs font-black shrink-0">
                   {idx + 1}
                 </span>
               )}
@@ -727,14 +727,14 @@ function EquipmentStep({
               data-ocid={`onboarding-flow.equipment_${eq.id}`}
               className={`relative flex items-center gap-4 rounded-2xl p-4 border text-left transition-all duration-300 ${
                 isSelected
-                  ? "border-primary bg-primary/10 shadow-[0_0_20px_oklch(0.68_0.25_180_/_0.2)]"
+                  ? "border-primary bg-primary/10 shadow-[0_0_20px_oklch(var(--primary-fill)_/_0.2)]"
                   : "border-border bg-card hover:border-primary/40"
               }`}
             >
               <div
                 className="w-11 h-11 rounded-xl flex items-center justify-center text-xl shrink-0"
                 style={{
-                  background: "oklch(0.18 0.015 var(--primary-h) / 0.5)",
+                  background: "oklch(var(--a18) 0.015 var(--primary-h) / 0.5)",
                 }}
               >
                 {eq.icon}
@@ -746,7 +746,7 @@ function EquipmentStep({
                 </p>
               </div>
               {isSelected && (
-                <span className="w-6 h-6 rounded-full bg-primary text-background flex items-center justify-center text-xs font-black shrink-0">
+                <span className="w-6 h-6 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-xs font-black shrink-0">
                   {idx + 1}
                 </span>
               )}
@@ -795,7 +795,7 @@ function SelfAssessmentStep({
               data-ocid="onboarding-flow.self_assessment_option"
               className={`rounded-2xl p-4 border text-left transition-all duration-300 ${
                 isSelected
-                  ? "border-primary bg-primary/10 shadow-[0_0_20px_oklch(0.68_0.25_180_/_0.2)]"
+                  ? "border-primary bg-primary/10 shadow-[0_0_20px_oklch(var(--primary-fill)_/_0.2)]"
                   : "border-border bg-card hover:border-primary/40"
               }`}
             >
@@ -878,7 +878,7 @@ function AiCoachStep({ onAutoAdvance }: { onAutoAdvance: () => void }) {
             y1="150"
             x2="20"
             y2="10"
-            stroke="oklch(0.32 0.01 var(--neutral-hue))"
+            stroke="oklch(var(--t32) 0.01 var(--neutral-hue))"
             strokeWidth="1"
           />
           <line
@@ -886,14 +886,14 @@ function AiCoachStep({ onAutoAdvance }: { onAutoAdvance: () => void }) {
             y1="150"
             x2="280"
             y2="150"
-            stroke="oklch(0.32 0.01 var(--neutral-hue))"
+            stroke="oklch(var(--t32) 0.01 var(--neutral-hue))"
             strokeWidth="1"
           />
           <text
             x="150"
             y="170"
             textAnchor="middle"
-            fill="oklch(0.55 0.008 var(--neutral-hue))"
+            fill="oklch(var(--t55) 0.008 var(--neutral-hue))"
             fontSize="9"
           >
             Time
@@ -903,7 +903,7 @@ function AiCoachStep({ onAutoAdvance }: { onAutoAdvance: () => void }) {
             y="80"
             textAnchor="middle"
             transform="rotate(-90 8 80)"
-            fill="oklch(0.55 0.008 var(--neutral-hue))"
+            fill="oklch(var(--t55) 0.008 var(--neutral-hue))"
             fontSize="9"
           >
             Fitness
@@ -914,14 +914,14 @@ function AiCoachStep({ onAutoAdvance }: { onAutoAdvance: () => void }) {
             y1="10"
             x2="280"
             y2="150"
-            stroke="oklch(0.4 0.01 var(--neutral-hue))"
+            stroke="oklch(var(--t40) 0.01 var(--neutral-hue))"
             strokeWidth="1"
             strokeDasharray="4 4"
           />
 
           <path
             d="M20,130 Q150,125 270,120"
-            stroke="oklch(0.45 0.008 var(--neutral-hue))"
+            stroke="oklch(var(--t45) 0.008 var(--neutral-hue))"
             strokeWidth="2"
             fill="none"
           />
@@ -929,13 +929,13 @@ function AiCoachStep({ onAutoAdvance }: { onAutoAdvance: () => void }) {
             cx="270"
             cy="120"
             r="4"
-            fill="oklch(0.45 0.008 var(--neutral-hue))"
+            fill="oklch(var(--t45) 0.008 var(--neutral-hue))"
           />
           <text
             x="30"
             y="145"
             fontSize="8"
-            fill="oklch(0.6 0.008 var(--neutral-hue))"
+            fill="oklch(var(--t60) 0.008 var(--neutral-hue))"
           >
             You without MyBodyWeight
           </text>
@@ -963,10 +963,10 @@ function AiCoachStep({ onAutoAdvance }: { onAutoAdvance: () => void }) {
             You with MyBodyWeight
           </text>
         </svg>
-        <p className="text-xs text-white/70 mt-2">
+        <p className="text-xs text-ink/70 mt-2">
           Train consistently and the curve bends your way.
         </p>
-        <p className="text-[10px] text-white/45 mt-1">Illustration, not a prediction.</p>
+        <p className="text-[10px] text-ink/45 mt-1">Illustration, not a prediction.</p>
       </div>
 
       <div className="flex gap-1.5">

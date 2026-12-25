@@ -89,7 +89,7 @@ export default function AchievementsPage() {
         className="absolute inset-0 pointer-events-none max-w-[430px] mx-auto"
         style={{
           background:
-            "radial-gradient(ellipse 80% 40% at 50% 0%, oklch(0.22 0.04 var(--prestige-h) / 0.22) 0%, transparent 55%)",
+            "radial-gradient(ellipse 80% 40% at 50% 0%, oklch(var(--a22) 0.04 var(--prestige-h) / 0.22) 0%, transparent 55%)",
         }}
       />
 
@@ -129,15 +129,15 @@ export default function AchievementsPage() {
         </p>
         <div
           className="w-full h-1.5 rounded-full overflow-hidden"
-          style={{ background: "oklch(0.22 0.012 var(--neutral-hue))" }}
+          style={{ background: "oklch(var(--s22) 0.012 var(--neutral-hue))" }}
           data-ocid="achievements.overall_progress_bar"
         >
           <div
             className="h-full rounded-full"
             style={{
               width: `${overallPct}%`,
-              background: TEAL,
-              boxShadow: `0 0 8px ${TEAL}`,
+              background: "oklch(var(--prestige-fill))",
+              boxShadow: `0 0 8px oklch(var(--prestige-fill))`,
             }}
           />
         </div>
@@ -150,7 +150,7 @@ export default function AchievementsPage() {
           animate={{ opacity: 1, y: 0 }}
           className="relative z-10 mx-5 mb-4 rounded-2xl px-4 py-3 flex items-center gap-3"
           style={{
-            background: "oklch(0.17 0.015 var(--prestige-h) / 0.25)",
+            background: "oklch(var(--a17) 0.015 var(--prestige-h) / 0.25)",
             border: "1px solid oklch(var(--prestige) / 0.3)",
           }}
         >
@@ -189,14 +189,14 @@ export default function AchievementsPage() {
                 className="flex-shrink-0 rounded-xl px-3 py-2 flex items-center gap-1.5 transition-smooth"
                 style={{
                   background: isActive
-                    ? "oklch(var(--prestige) / 0.15)"
-                    : "oklch(0.16 0.01 var(--neutral-hue))",
+                    ? "oklch(var(--prestige-fill) / 0.15)"
+                    : "oklch(var(--s16) 0.01 var(--neutral-hue))",
                   border: isActive
                     ? "1px solid oklch(var(--prestige) / 0.4)"
-                    : "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.5)",
+                    : "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.5)",
                   color: isActive
                     ? "oklch(var(--prestige))"
-                    : "oklch(0.78 0.008 var(--neutral-hue))",
+                    : "oklch(var(--t78) 0.008 var(--neutral-hue))",
                 }}
                 data-ocid={`achievements.filter.${cat}`}
               >

@@ -47,18 +47,18 @@ export function AchievementProgressCard({
         onClick={onTap}
         className={baseClass}
         style={{
-          background: "#1a1a1a",
-          border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.5)",
+          background: "var(--tile)",
+          border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.5)",
         }}
         data-ocid={`achievement.card.${achievement.id}`}
       >
         <span
           className="text-4xl leading-none"
-          style={{ color: "oklch(0.4 0.01 var(--neutral-hue))" }}
+          style={{ color: "oklch(var(--t40) 0.01 var(--neutral-hue))" }}
         >
           ?
         </span>
-        <span className="font-display font-bold text-sm text-white">???</span>
+        <span className="font-display font-bold text-sm text-ink">???</span>
         <span className="font-body text-xs italic" style={{ color: TEAL }}>
           Secret achievement
         </span>
@@ -72,7 +72,7 @@ export function AchievementProgressCard({
         type="button"
         onClick={onTap}
         className={`${baseClass} overflow-hidden justify-between`}
-        style={{ background: "#1a1a1a", border: `1px solid ${GOLD}66` }}
+        style={{ background: "var(--tile)", border: `1px solid ${GOLD}66` }}
         data-ocid={`achievement.card.${achievement.id}`}
       >
         <div className="flex-1 flex items-center justify-center">
@@ -83,25 +83,25 @@ export function AchievementProgressCard({
             {emoji}
           </span>
         </div>
-        <span className="font-display font-bold text-xs text-white leading-tight">
+        <span className="font-display font-bold text-xs text-ink leading-tight">
           {name}
         </span>
         <div
           className="w-full h-1.5 rounded-full overflow-hidden mt-1.5"
-          style={{ background: "oklch(0.22 0.012 var(--neutral-hue))" }}
+          style={{ background: "oklch(var(--s22) 0.012 var(--neutral-hue))" }}
         >
           <div
             className="h-full rounded-full"
             style={{
               width: "100%",
-              background: GOLD,
-              boxShadow: `0 0 8px ${GOLD}`,
+              background: "oklch(var(--prestige-fill))",
+              boxShadow: "0 0 8px oklch(var(--prestige-fill))",
             }}
           />
         </div>
         <div
           className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 px-2"
-          style={{ background: "oklch(0.08 0.005 var(--neutral-hue) / 0.72)" }}
+          style={{ background: "oklch(var(--s08) 0.005 var(--neutral-hue) / 0.72)" }}
         >
           <Lock className="w-5 h-5" style={{ color: GOLD }} />
           <span
@@ -122,30 +122,30 @@ export function AchievementProgressCard({
         onClick={onTap}
         className={baseClass}
         style={{
-          background: "#1a1a1a",
+          background: "var(--tile)",
           border: hidden
             ? "1px solid oklch(var(--prestige) / 0.60)"
             : `1px solid oklch(var(--prestige) / 0.56)`,
           boxShadow: hidden
-            ? "0 0 16px oklch(var(--prestige) / 0.20)"
-            : `0 0 16px oklch(var(--prestige) / 0.13)`,
+            ? "0 0 16px oklch(var(--prestige-fill) / 0.20)"
+            : `0 0 16px oklch(var(--prestige-fill) / 0.13)`,
         }}
         data-ocid={`achievement.card.${achievement.id}`}
       >
         <span
           className="absolute top-2 right-2 text-[8px] font-display font-black uppercase tracking-wide px-1.5 py-0.5 rounded-full"
-          style={{ background: `oklch(var(--prestige) / 0.13)`, color: TEAL }}
+          style={{ background: `oklch(var(--prestige-fill) / 0.13)`, color: TEAL }}
         >
           Unlocked
         </span>
         <span className="text-4xl leading-none">{emoji}</span>
-        <span className="font-display font-bold text-xs text-white leading-tight">
+        <span className="font-display font-bold text-xs text-ink leading-tight">
           {name}
         </span>
         {unlockedAt && (
           <span
             className="text-xs font-body"
-            style={{ color: "oklch(0.55 0.008 var(--neutral-hue))" }}
+            style={{ color: "oklch(var(--t55) 0.008 var(--neutral-hue))" }}
           >
             Unlocked {formatUnlockedDate(unlockedAt)}
           </span>
@@ -160,8 +160,8 @@ export function AchievementProgressCard({
       onClick={onTap}
       className={baseClass}
       style={{
-        background: "#1a1a1a",
-        border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.5)",
+        background: "var(--tile)",
+        border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.5)",
       }}
       data-ocid={`achievement.card.${achievement.id}`}
     >
@@ -171,32 +171,32 @@ export function AchievementProgressCard({
       >
         {emoji}
       </span>
-      <span className="font-display font-bold text-xs text-white leading-tight">
+      <span className="font-display font-bold text-xs text-ink leading-tight">
         {name}
       </span>
       {isBinary ? (
         <Lock
           className="w-4 h-4 mt-1"
-          style={{ color: "oklch(0.45 0.008 var(--neutral-hue))" }}
+          style={{ color: "oklch(var(--t45) 0.008 var(--neutral-hue))" }}
         />
       ) : (
         <div className="w-full flex flex-col items-center gap-1 mt-1">
           <div
             className="w-full h-1.5 rounded-full overflow-hidden"
-            style={{ background: "oklch(0.22 0.012 var(--neutral-hue))" }}
+            style={{ background: "oklch(var(--s22) 0.012 var(--neutral-hue))" }}
           >
             <div
               className="h-full rounded-full"
               style={{
                 width: `${pct}%`,
-                background: TEAL,
-                boxShadow: `0 0 6px ${TEAL}`,
+                background: "oklch(var(--prestige-fill))",
+                boxShadow: "0 0 6px oklch(var(--prestige-fill))",
               }}
             />
           </div>
           <span
             className="text-xs font-body tabular-nums"
-            style={{ color: "oklch(0.6 0.008 var(--neutral-hue))" }}
+            style={{ color: "oklch(var(--t60) 0.008 var(--neutral-hue))" }}
             data-ocid={`achievement.card.${achievement.id}.progress_text`}
           >
             {progress.toLocaleString("en-US")}/{target.toLocaleString("en-US")}

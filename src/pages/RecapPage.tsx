@@ -70,8 +70,8 @@ export default function RecapPage() {
         className="absolute inset-0 pointer-events-none max-w-[430px] mx-auto"
         style={{
           background: isYear
-            ? "radial-gradient(ellipse 90% 45% at 50% 0%, oklch(var(--prestige) / 0.28) 0%, transparent 65%)"
-            : "radial-gradient(ellipse 80% 40% at 50% 0%, oklch(var(--primary) / 0.18) 0%, transparent 60%)",
+            ? "radial-gradient(ellipse 90% 45% at 50% 0%, oklch(var(--prestige-fill) / 0.28) 0%, transparent 65%)"
+            : "radial-gradient(ellipse 80% 40% at 50% 0%, oklch(var(--primary-fill) / 0.18) 0%, transparent 60%)",
         }}
       />
 
@@ -106,8 +106,8 @@ export default function RecapPage() {
               style={
                 period.kind === k
                   ? {
-                      background: k === "year" ? "oklch(var(--prestige))" : "oklch(var(--primary))",
-                      color: "oklch(0.1 0.01 var(--neutral-hue))",
+                      background: k === "year" ? "oklch(var(--prestige-fill))" : "oklch(var(--primary-fill))",
+                      color: "oklch(var(--t10) 0.01 var(--neutral-hue))",
                     }
                   : { color: "oklch(var(--muted-foreground))" }
               }
@@ -206,8 +206,8 @@ function RecapBody({ stats, period }: { stats: RecapStats; period: RecapPeriod }
         className="rounded-3xl p-5 text-center"
         style={{
           background: isYear
-            ? "linear-gradient(135deg, oklch(var(--prestige) / 0.3), oklch(var(--primary) / 0.18))"
-            : "oklch(var(--primary) / 0.1)",
+            ? "linear-gradient(135deg, oklch(var(--prestige-fill) / 0.3), oklch(var(--primary-fill) / 0.18))"
+            : "oklch(var(--primary-fill) / 0.1)",
           border: `1px solid ${isYear ? "oklch(var(--prestige) / 0.5)" : "oklch(var(--primary) / 0.3)"}`,
         }}
       >
@@ -267,7 +267,7 @@ function RecapBody({ stats, period }: { stats: RecapStats; period: RecapPeriod }
                     style={{
                       height: `${Math.max(4, (n / max) * 88)}px`,
                       background:
-                        n === max && n > 0 ? "oklch(var(--prestige))" : "oklch(var(--primary) / 0.45)",
+                        n === max && n > 0 ? "oklch(var(--prestige-fill))" : "oklch(var(--primary-fill) / 0.45)",
                     }}
                   />
                   <span className="text-[9px] text-muted-foreground font-body">

@@ -100,9 +100,9 @@ export default function WarmUpPage() {
                 style={{
                   borderColor: active
                     ? "oklch(var(--primary))"
-                    : "oklch(0.30 0.01 var(--neutral-hue) / 0.6)",
+                    : "oklch(var(--b30) 0.01 var(--neutral-hue) / 0.6)",
                   background: active
-                    ? "oklch(var(--primary) / 0.12)"
+                    ? "oklch(var(--primary-fill) / 0.12)"
                     : "oklch(var(--card))",
                 }}
                 aria-pressed={active}
@@ -198,8 +198,8 @@ export default function WarmUpPage() {
                 <span
                   className="absolute top-2 left-2 w-7 h-7 rounded-full flex items-center justify-center font-display font-black text-xs"
                   style={{
-                    background: "oklch(var(--primary))",
-                    color: "oklch(0.08 0.005 var(--neutral-hue))",
+                    background: "oklch(var(--primary-fill))",
+                    color: "oklch(var(--t08) 0.005 var(--neutral-hue))",
                   }}
                 >
                   {i + 1}

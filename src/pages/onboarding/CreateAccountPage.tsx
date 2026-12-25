@@ -23,6 +23,7 @@ function SocialButton({
       className="w-full h-14 rounded-full flex items-center justify-center gap-3 font-display font-bold text-sm tracking-wide transition-smooth hover:opacity-90 active:scale-[0.98]"
       style={{
         background: "oklch(0.96 0.002 var(--neutral-hue))",
+        border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.5)",
         color: "oklch(0.16 0.01 var(--neutral-hue))",
       }}
       data-ocid={ocid}
@@ -47,14 +48,14 @@ export default function CreateAccountPage() {
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse 80% 40% at 50% 0%, oklch(0.22 0.04 var(--primary-h) / 0.2) 0%, transparent 55%)",
+            "radial-gradient(ellipse 80% 40% at 50% 0%, oklch(var(--a22) 0.04 var(--primary-h) / 0.2) 0%, transparent 55%)",
         }}
       />
 
       <header className="relative z-10 flex items-center justify-between px-5 pt-12 pb-2">
         <button
           type="button"
-          className="w-10 h-10 rounded-2xl bg-card/60 border border-border/40 flex items-center justify-center text-white/50 hover:text-white hover:border-primary/40 transition-smooth"
+          className="w-10 h-10 rounded-2xl bg-card/60 border border-border/40 flex items-center justify-center text-ink/50 hover:text-ink hover:border-primary/40 transition-smooth"
           onClick={() => navigate({ to: "/onboarding/welcome" })}
           data-ocid="create-account.back_button"
           aria-label="Go back"
@@ -66,7 +67,7 @@ export default function CreateAccountPage() {
           alt="MyBodyWeight"
           className="w-10 h-10 object-contain"
           style={{
-            filter: "drop-shadow(0 0 10px oklch(var(--primary) / 0.3))",
+            filter: "drop-shadow(0 0 10px oklch(var(--primary-fill) / 0.3))",
           }}
         />
         <div className="w-10" />
@@ -80,10 +81,10 @@ export default function CreateAccountPage() {
           className="flex flex-col flex-1"
         >
           <div className="mb-10 text-center">
-            <h1 className="font-display font-black text-3xl uppercase tracking-widest-custom leading-none text-white mb-3">
+            <h1 className="font-display font-black text-3xl uppercase tracking-widest-custom leading-none text-ink mb-3">
               Almost there!
             </h1>
-            <p className="font-body text-sm text-white/45 leading-relaxed max-w-[300px] mx-auto">
+            <p className="font-body text-sm text-ink/45 leading-relaxed max-w-[300px] mx-auto">
               Create an account to save your progress and unlock more workouts
             </p>
           </div>
@@ -100,12 +101,12 @@ export default function CreateAccountPage() {
             <GoogleSignInButton ocid="create-account.google_button" />
           </div>
 
-          <p className="font-body text-xs text-white/30 text-center mt-4">
+          <p className="font-body text-xs text-ink/30 text-center mt-4">
             Nothing is shared without your permission.
           </p>
 
           <div className="flex-1 flex items-center justify-center">
-            <p className="font-body text-sm text-white/40 text-center">
+            <p className="font-body text-sm text-ink/40 text-center">
               <button
                 type="button"
                 onClick={() => navigate({ to: "/onboarding/auth" })}
@@ -117,12 +118,12 @@ export default function CreateAccountPage() {
             </p>
           </div>
 
-          <p className="font-body text-xs text-white/30 text-center leading-relaxed">
+          <p className="font-body text-xs text-ink/30 text-center leading-relaxed">
             By creating an account, I agree to the MyBodyWeight{" "}
             <button
               type="button"
               onClick={openTermsOfUse}
-              className="underline text-white/45 hover:text-white/70 transition-smooth"
+              className="underline text-ink/45 hover:text-ink/70 transition-smooth"
               data-ocid="create-account.terms_link"
             >
               Terms of Use
@@ -131,7 +132,7 @@ export default function CreateAccountPage() {
             <button
               type="button"
               onClick={openPrivacyPolicy}
-              className="underline text-white/45 hover:text-white/70 transition-smooth"
+              className="underline text-ink/45 hover:text-ink/70 transition-smooth"
               data-ocid="create-account.privacy_link"
             >
               Privacy Policy

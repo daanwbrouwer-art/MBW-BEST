@@ -70,7 +70,7 @@ export default function VerifyEmailConfirmationPage() {
     >
       {failed ? (
         <>
-          <p role="alert" className="font-body text-sm text-white/70">
+          <p role="alert" className="font-body text-sm text-ink/70">
             This link was already used or has expired. If you confirmed your
             email before, just sign in.
           </p>
@@ -85,7 +85,7 @@ export default function VerifyEmailConfirmationPage() {
       ) : (
         <>
           <div className="w-8 h-8 rounded-full border-2 border-primary border-t-transparent animate-spin" />
-          <output className="font-body text-sm text-white/50">
+          <output className="font-body text-sm text-ink/50">
             Email confirmed. Signing you in...
           </output>
         </>

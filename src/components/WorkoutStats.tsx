@@ -25,21 +25,21 @@ export function WorkoutStats({
         icon={<Clock className="w-3.5 h-3.5" />}
         value={elapsed}
         label="Time"
-        glowColor="oklch(var(--primary) / 0.25)"
+        glowColor="oklch(var(--primary-fill) / 0.25)"
       />
       <StatPill
         icon={<Flame className="w-3.5 h-3.5" />}
         value={String(calories)}
         label="kcal"
         accent="amber"
-        glowColor="oklch(var(--prestige) / 0.3)"
+        glowColor="oklch(var(--prestige-fill) / 0.3)"
       />
       <StatPill
         icon={<CheckCircle2 className="w-3.5 h-3.5" />}
         value={`${completedCards}/${totalCards}`}
         label="Done"
         accent="green"
-        glowColor="oklch(0.72 0.19 145 / 0.25)"
+        glowColor="oklch(var(--t72) 0.19 145 / 0.25)"
       />
     </div>
   );
@@ -55,7 +55,7 @@ interface StatPillProps {
 
 const ACCENT_ICON_COLOR: Record<string, string> = {
   amber: "oklch(var(--prestige))",
-  green: "oklch(0.72 0.19 145)",
+  green: "oklch(var(--t72) 0.19 145)",
   cyan: "oklch(var(--primary))",
 };
 
@@ -68,10 +68,10 @@ function StatPill({ icon, value, label, accent, glowColor }: StatPillProps) {
     <div
       className="flex flex-1 items-center gap-2 rounded-2xl px-3 py-2.5 border backdrop-blur-sm"
       style={{
-        background: "oklch(0.16 0.01 var(--neutral-hue) / 0.85)",
+        background: "oklch(var(--s16) 0.01 var(--neutral-hue) / 0.85)",
         borderColor: glowColor
           ? glowColor.replace("0.25)", "0.25)").replace("0.3)", "0.3)")
-          : "oklch(0.26 0.01 var(--neutral-hue))",
+          : "oklch(var(--b26) 0.01 var(--neutral-hue))",
         boxShadow: glowColor ? `0 0 16px ${glowColor}` : undefined,
       }}
     >

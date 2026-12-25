@@ -26,7 +26,7 @@ export const PARK_ICON = L.divIcon({
   className: "",
   html: `<div style="
     width: 30px; height: 30px; border-radius: 9999px;
-    background: oklch(var(--pulse)); border: 2px solid oklch(0.08 0.005 var(--neutral-hue));
+    background: oklch(var(--pulse-fill)); border: 2px solid oklch(0.08 0.005 var(--neutral-hue));
     box-shadow: 0 2px 10px oklch(0 0 0 / 0.4);
     display: flex; align-items: center; justify-content: center;
   "><div style="width: 8px; height: 8px; border-radius: 9999px; background: oklch(0.08 0.005 var(--neutral-hue));"></div></div>`,
@@ -57,7 +57,7 @@ export const USER_LOCATION_ICON = L.divIcon({
     <div style="position: absolute; left: 4px; top: 32px; width: 36px; height: 36px; transform: scaleY(0.42);">
       <div class="user-location-pulse-ring" style="
         position: absolute; inset: 0; border-radius: 9999px;
-        background: oklch(var(--pulse) / 0.45);
+        background: oklch(var(--pulse-fill) / 0.45);
       "></div>
     </div>
     <div style="

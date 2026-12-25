@@ -196,7 +196,7 @@ export function AddParkSheet({
           background: "oklch(var(--background))",
           border: "1px solid oklch(var(--pulse) / 0.3)",
           borderBottom: "none",
-          boxShadow: "0 -20px 60px oklch(0 0 0 / 0.6)",
+          boxShadow: "0 -20px 60px oklch(0 0 0 / calc(0.6 * var(--shade)))",
           maxHeight: "88vh",
         }}
         onClick={(event) => event.stopPropagation()}
@@ -204,12 +204,12 @@ export function AddParkSheet({
         <div className="pt-3 pb-3 shrink-0" {...handle}>
           <div
             className="w-10 h-1 rounded-full mx-auto"
-            style={{ background: "oklch(0.4 0.01 var(--neutral-hue))" }}
+            style={{ background: "oklch(var(--s40) 0.01 var(--neutral-hue))" }}
           />
         </div>
 
         <div className="px-5 pb-6 overflow-y-auto">
-          <h2 className="font-display font-black text-lg text-white mt-2 mb-1">
+          <h2 className="font-display font-black text-lg text-ink mt-2 mb-1">
             Add a park
           </h2>
           <p className="text-xs text-muted-foreground font-body mb-4 leading-relaxed">
@@ -221,7 +221,7 @@ export function AddParkSheet({
             className="rounded-2xl overflow-hidden mb-1"
             style={{
               height: 200,
-              border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.6)",
+              border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.6)",
             }}
           >
             <MapContainer center={position} zoom={15} className="w-full h-full">
@@ -245,15 +245,15 @@ export function AddParkSheet({
           <div className="mb-4">
             <label
               htmlFor="add-park-name"
-              className="font-display text-xs font-bold uppercase tracking-widest text-white/50 mb-2 block"
+              className="font-display text-xs font-bold uppercase tracking-widest text-ink/50 mb-2 block"
             >
               Name
             </label>
             <div
               className="w-full h-14 rounded-2xl flex items-center px-4 transition-smooth focus-within:border-pulse/60"
               style={{
-                background: "oklch(0.17 0.012 var(--neutral-hue))",
-                border: "1px solid oklch(0.28 0.01 var(--neutral-hue))",
+                background: "oklch(var(--s17) 0.012 var(--neutral-hue))",
+                border: "1px solid oklch(var(--b28) 0.01 var(--neutral-hue))",
               }}
             >
               <input
@@ -262,14 +262,14 @@ export function AddParkSheet({
                 value={name}
                 onChange={(event) => setName(event.target.value)}
                 placeholder="e.g. Riverside Calisthenics Park"
-                className="flex-1 bg-transparent font-body text-sm text-white placeholder:text-white/25 outline-none"
+                className="flex-1 bg-transparent font-body text-sm text-ink placeholder:text-ink/25 outline-none"
                 data-ocid="add-park.name_input"
               />
             </div>
           </div>
 
           <div className="mb-4">
-            <p className="font-display text-xs font-bold uppercase tracking-widest text-white/50 mb-2">
+            <p className="font-display text-xs font-bold uppercase tracking-widest text-ink/50 mb-2">
               Equipment
             </p>
             <div className="flex flex-wrap gap-2">
@@ -284,15 +284,15 @@ export function AddParkSheet({
                     style={
                       selected
                         ? {
-                            background: "oklch(var(--pulse) / 0.18)",
+                            background: "oklch(var(--pulse-fill) / 0.18)",
                             color: "oklch(var(--pulse))",
                             border: "1px solid oklch(var(--pulse) / 0.5)",
                           }
                         : {
-                            background: "oklch(0.17 0.012 var(--neutral-hue))",
-                            color: "oklch(0.62 0.008 var(--neutral-hue))",
+                            background: "oklch(var(--s17) 0.012 var(--neutral-hue))",
+                            color: "oklch(var(--t62) 0.008 var(--neutral-hue))",
                             border:
-                              "1px solid oklch(0.28 0.01 var(--neutral-hue))",
+                              "1px solid oklch(var(--b28) 0.01 var(--neutral-hue))",
                           }
                     }
                     data-ocid={`add-park.equipment.${item.toLowerCase().replace(/\s+/g, "-")}`}
@@ -305,7 +305,7 @@ export function AddParkSheet({
           </div>
 
           <div className="mb-6">
-            <p className="font-display text-xs font-bold uppercase tracking-widest text-white/50 mb-2">
+            <p className="font-display text-xs font-bold uppercase tracking-widest text-ink/50 mb-2">
               Photos
             </p>
             <div className="flex flex-wrap gap-2 mb-3">
@@ -324,11 +324,11 @@ export function AddParkSheet({
                     onClick={() => removePhoto(photo.id)}
                     className="absolute top-0.5 right-0.5 w-5 h-5 rounded-full flex items-center justify-center"
                     style={{
-                      background: "oklch(0.08 0.005 var(--neutral-hue) / 0.8)",
+                      background: "oklch(var(--s08) 0.005 var(--neutral-hue) / 0.8)",
                     }}
                     aria-label="Remove photo"
                   >
-                    <X className="w-3 h-3 text-white" />
+                    <X className="w-3 h-3 text-ink" />
                   </button>
                 </div>
               ))}
@@ -343,9 +343,9 @@ export function AddParkSheet({
                   photos.length >= MAX_PHOTOS && "opacity-40",
                 )}
                 style={{
-                  background: "oklch(0.17 0.012 var(--neutral-hue))",
-                  border: "1px dashed oklch(0.32 0.01 var(--neutral-hue))",
-                  color: "oklch(0.75 0.01 var(--neutral-hue))",
+                  background: "oklch(var(--s17) 0.012 var(--neutral-hue))",
+                  border: "1px dashed oklch(var(--b32) 0.01 var(--neutral-hue))",
+                  color: "oklch(var(--t75) 0.01 var(--neutral-hue))",
                 }}
                 data-ocid="add-park.take_photo_button"
               >
@@ -360,9 +360,9 @@ export function AddParkSheet({
                   photos.length >= MAX_PHOTOS && "opacity-40",
                 )}
                 style={{
-                  background: "oklch(0.17 0.012 var(--neutral-hue))",
-                  border: "1px dashed oklch(0.32 0.01 var(--neutral-hue))",
-                  color: "oklch(0.75 0.01 var(--neutral-hue))",
+                  background: "oklch(var(--s17) 0.012 var(--neutral-hue))",
+                  border: "1px dashed oklch(var(--b32) 0.01 var(--neutral-hue))",
+                  color: "oklch(var(--t75) 0.01 var(--neutral-hue))",
                 }}
                 data-ocid="add-park.choose_library_button"
               >
@@ -392,7 +392,7 @@ export function AddParkSheet({
               type="button"
               onClick={handleSubmit}
               disabled={isSubmitting || !name.trim()}
-              className="w-full h-14 rounded-full flex items-center justify-center font-display font-bold text-sm tracking-wide bg-pulse text-background transition-smooth hover:opacity-90 active:scale-[0.98] disabled:opacity-60"
+              className="w-full h-14 rounded-full flex items-center justify-center font-display font-bold text-sm tracking-wide bg-pulse text-primary-foreground transition-smooth hover:opacity-90 active:scale-[0.98] disabled:opacity-60"
               data-ocid="add-park.submit_button"
             >
               {isSubmitting ? (

@@ -82,10 +82,10 @@ function clusterIcon(cluster: L.MarkerCluster) {
     className: "",
     html: `<div style="
       width: 38px; height: 38px; border-radius: 9999px;
-      background: oklch(var(--pulse) / 0.92); border: 2px solid oklch(0.08 0.005 var(--neutral-hue));
-      box-shadow: 0 2px 12px oklch(0 0 0 / 0.45);
+      background: oklch(var(--pulse-fill) / 0.92); border: 2px solid oklch(var(--b08) 0.005 var(--neutral-hue));
+      box-shadow: 0 2px 12px oklch(0 0 0 / calc(0.45 * var(--shade)));
       display: flex; align-items: center; justify-content: center;
-      font-family: inherit; font-weight: 800; font-size: 13px; color: oklch(0.08 0.005 var(--neutral-hue));
+      font-family: inherit; font-weight: 800; font-size: 13px; color: oklch(var(--t08) 0.005 var(--neutral-hue));
     ">${count}<span class="sr-only"> parks here, zoom in</span></div>`,
     iconSize: [38, 38],
   });
@@ -478,7 +478,7 @@ export default function MapPage() {
         className="absolute inset-0 pointer-events-none max-w-[430px] mx-auto"
         style={{
           background:
-            "radial-gradient(ellipse 80% 40% at 50% 0%, oklch(0.22 0.04 var(--pulse-h) / 0.22) 0%, transparent 60%)",
+            "radial-gradient(ellipse 80% 40% at 50% 0%, oklch(var(--a22) 0.04 var(--pulse-h) / 0.22) 0%, transparent 60%)",
         }}
       />
 
@@ -534,8 +534,8 @@ export default function MapPage() {
           <div
             className="w-full h-11 rounded-xl flex items-center px-3 gap-2 transition-smooth focus-within:border-pulse/60"
             style={{
-              background: "oklch(0.17 0.012 var(--neutral-hue))",
-              border: "1px solid oklch(0.28 0.01 var(--neutral-hue))",
+              background: "oklch(var(--s17) 0.012 var(--neutral-hue))",
+              border: "1px solid oklch(var(--b28) 0.01 var(--neutral-hue))",
             }}
           >
             <button
@@ -556,14 +556,14 @@ export default function MapPage() {
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
               placeholder="Search a city, town, or country…"
-              className="flex-1 min-w-0 bg-transparent font-body text-sm text-white placeholder:text-white/30 outline-none"
+              className="flex-1 min-w-0 bg-transparent font-body text-sm text-ink placeholder:text-ink/30 outline-none"
               data-ocid="map.search_input"
             />
           </div>
           {searchError && (
             <p
               className="text-xs mt-1.5 px-1 font-body"
-              style={{ color: "oklch(0.65 0.2 25)" }}
+              style={{ color: "oklch(var(--t65) 0.2 25)" }}
               data-ocid="map.search_error"
             >
               {searchError}
@@ -575,7 +575,7 @@ export default function MapPage() {
           className="relative flex-1 rounded-2xl overflow-hidden"
           style={{
             minHeight: 420,
-            border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.6)",
+            border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.6)",
             background: "oklch(var(--background))",
           }}
           data-ocid="map.container"
@@ -687,9 +687,9 @@ export default function MapPage() {
             <div
               className="absolute inset-x-3 bottom-3 rounded-xl px-3 py-2.5 text-center text-xs font-body z-[500]"
               style={{
-                background: "oklch(0.1 0.008 var(--neutral-hue) / 0.92)",
-                border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.6)",
-                color: "oklch(0.7 0.01 var(--neutral-hue))",
+                background: "oklch(var(--s10) 0.008 var(--neutral-hue) / 0.92)",
+                border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.6)",
+                color: "oklch(var(--t70) 0.01 var(--neutral-hue))",
               }}
               data-ocid="map.unconfigured_notice"
             >
@@ -700,9 +700,9 @@ export default function MapPage() {
             <div
               className="absolute inset-x-3 bottom-3 rounded-xl px-3 py-2.5 text-center text-xs font-body z-[500]"
               style={{
-                background: "oklch(0.1 0.008 var(--neutral-hue) / 0.92)",
-                border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.6)",
-                color: "oklch(0.7 0.01 var(--neutral-hue))",
+                background: "oklch(var(--s10) 0.008 var(--neutral-hue) / 0.92)",
+                border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.6)",
+                color: "oklch(var(--t70) 0.01 var(--neutral-hue))",
               }}
               data-ocid="map.error_notice"
             >
@@ -721,10 +721,10 @@ export default function MapPage() {
               onClick={handleEnableLocationTap}
               className="absolute top-3 inset-x-3 rounded-xl px-3 py-2.5 text-center text-xs font-body font-medium transition-smooth hover:opacity-90 z-[500]"
               style={{
-                background: "oklch(0.1 0.008 var(--neutral-hue) / 0.92)",
+                background: "oklch(var(--s10) 0.008 var(--neutral-hue) / 0.92)",
                 border: "1px solid oklch(var(--prestige) / 0.5)",
                 color: "oklch(var(--prestige))",
-                boxShadow: "0 4px 16px oklch(0 0 0 / 0.4)",
+                boxShadow: "0 4px 16px oklch(0 0 0 / calc(0.4 * var(--shade)))",
               }}
               data-ocid="map.location_denied_banner"
             >
@@ -738,10 +738,10 @@ export default function MapPage() {
               onClick={handleEnableLocationTap}
               className="absolute top-3 inset-x-3 rounded-xl px-3 py-2.5 text-center text-xs font-body font-medium transition-smooth hover:opacity-90 z-[500]"
               style={{
-                background: "oklch(0.1 0.008 var(--neutral-hue) / 0.92)",
+                background: "oklch(var(--s10) 0.008 var(--neutral-hue) / 0.92)",
                 border: "1px solid oklch(var(--prestige) / 0.5)",
                 color: "oklch(var(--prestige))",
-                boxShadow: "0 4px 16px oklch(0 0 0 / 0.4)",
+                boxShadow: "0 4px 16px oklch(0 0 0 / calc(0.4 * var(--shade)))",
               }}
               data-ocid="map.location_approximate_banner"
             >
@@ -754,8 +754,8 @@ export default function MapPage() {
             <div
               className="absolute inset-x-6 top-1/2 -translate-y-1/2 rounded-xl px-4 py-3 text-center text-xs font-body z-[500]"
               style={{
-                background: "oklch(0.1 0.008 var(--neutral-hue) / 0.95)",
-                border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.6)",
+                background: "oklch(var(--s10) 0.008 var(--neutral-hue) / 0.95)",
+                border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.6)",
               }}
               data-ocid="map.tiles_failed"
             >
@@ -771,8 +771,8 @@ export default function MapPage() {
                 }}
                 className="rounded-full px-4 py-1.5 font-display font-bold"
                 style={{
-                  background: "oklch(var(--pulse))",
-                  color: "oklch(0.08 0.005 var(--neutral-hue))",
+                  background: "oklch(var(--pulse-fill))",
+                  color: "oklch(var(--t08) 0.005 var(--neutral-hue))",
                 }}
               >
                 Retry
@@ -794,7 +794,7 @@ export default function MapPage() {
                 background: "oklch(var(--background) / 0.95)",
                 color: "oklch(var(--pulse))",
                 border: "1px solid oklch(var(--pulse) / 0.4)",
-                boxShadow: "0 4px 16px oklch(0 0 0 / 0.4)",
+                boxShadow: "0 4px 16px oklch(0 0 0 / calc(0.4 * var(--shade)))",
               }}
               data-ocid="map.search_area_button"
             >
@@ -808,9 +808,9 @@ export default function MapPage() {
             onClick={handleLocateButtonTap}
             className="absolute bottom-4 left-4 w-12 h-12 rounded-full flex items-center justify-center transition-smooth hover:opacity-90 active:scale-[0.96] z-[500]"
             style={{
-              background: "oklch(0.18 0.012 var(--neutral-hue) / 0.92)",
+              background: "oklch(var(--s18) 0.012 var(--neutral-hue) / 0.92)",
               color: "oklch(var(--pulse))",
-              border: "1px solid oklch(0.28 0.01 var(--neutral-hue))",
+              border: "1px solid oklch(var(--b28) 0.01 var(--neutral-hue))",
             }}
             data-ocid="map.locate_button"
             aria-label="Center on my location"
@@ -823,9 +823,9 @@ export default function MapPage() {
             onClick={handleAddParkTap}
             className="absolute bottom-4 right-4 w-14 h-14 rounded-full flex items-center justify-center transition-smooth hover:opacity-90 active:scale-[0.96] z-[500]"
             style={{
-              background: "oklch(var(--pulse))",
-              color: "oklch(0.08 0.005 var(--neutral-hue))",
-              boxShadow: "0 4px 20px oklch(var(--pulse) / 0.4)",
+              background: "oklch(var(--pulse-fill))",
+              color: "oklch(var(--t08) 0.005 var(--neutral-hue))",
+              boxShadow: "0 4px 20px oklch(var(--pulse-fill) / 0.4)",
             }}
             data-ocid="map.add_park_button"
             aria-label="Add a park"

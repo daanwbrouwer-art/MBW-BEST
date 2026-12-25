@@ -7,8 +7,8 @@ import { useMemo, useState } from "react";
 
 const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const panel = {
-  background: "oklch(0.16 0.01 var(--neutral-hue))",
-  border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.5)",
+  background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
+  border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.5)",
 };
 
 /** Monday-first grid cells for a month: null = padding before day 1. */
@@ -100,15 +100,15 @@ export function SessionCalendar({ sessions }: { sessions: PastSession[] }) {
                 className="h-9 rounded-xl flex items-center justify-center text-sm font-display font-bold transition-smooth"
                 style={{
                   background: isSel
-                    ? "oklch(var(--primary))"
+                    ? "oklch(var(--primary-fill))"
                     : trained
-                      ? "oklch(var(--primary) / 0.18)"
+                      ? "oklch(var(--primary-fill) / 0.18)"
                       : "transparent",
                   color: isSel
-                    ? "oklch(0.1 0.005 var(--neutral-hue))"
+                    ? "oklch(var(--t10) 0.005 var(--neutral-hue))"
                     : trained
                       ? "oklch(var(--primary))"
-                      : "oklch(0.55 0.008 var(--neutral-hue))",
+                      : "oklch(var(--t55) 0.008 var(--neutral-hue))",
                   outline: k === todayKey ? "1px solid oklch(var(--primary) / 0.6)" : undefined,
                 }}
               >
@@ -137,7 +137,7 @@ export function SessionCalendar({ sessions }: { sessions: PastSession[] }) {
               key={s.id}
               style={{
                 borderBottom:
-                  i < list.length - 1 ? "1px solid oklch(0.22 0.01 var(--neutral-hue) / 0.5)" : "none",
+                  i < list.length - 1 ? "1px solid oklch(var(--b22) 0.01 var(--neutral-hue) / 0.5)" : "none",
               }}
               data-ocid={`profile.history.item.${i + 1}`}
             >

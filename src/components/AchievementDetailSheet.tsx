@@ -46,8 +46,8 @@ export function AchievementDetailSheet({
         side="bottom"
         className="rounded-t-3xl border-t max-w-[430px] mx-auto"
         style={{
-          background: "oklch(0.12 0.01 var(--neutral-hue))",
-          borderColor: "oklch(0.26 0.01 var(--neutral-hue) / 0.6)",
+          background: "oklch(var(--s12) 0.01 var(--neutral-hue))",
+          borderColor: "oklch(var(--b26) 0.01 var(--neutral-hue) / 0.6)",
         }}
         data-ocid="achievement.detail_sheet"
       >
@@ -55,17 +55,17 @@ export function AchievementDetailSheet({
           <div className="flex flex-col items-center text-center gap-3 py-6 px-4">
             <span
               className="text-5xl leading-none"
-              style={{ color: "oklch(0.4 0.01 var(--neutral-hue))" }}
+              style={{ color: "oklch(var(--t40) 0.01 var(--neutral-hue))" }}
             >
               ?
             </span>
             <SheetHeader className="items-center p-0 gap-2">
-              <SheetTitle className="font-display font-black text-xl text-white">
+              <SheetTitle className="font-display font-black text-xl text-ink">
                 ???
               </SheetTitle>
               <SheetDescription
                 className="font-body text-sm"
-                style={{ color: "oklch(0.7 0.008 var(--neutral-hue))" }}
+                style={{ color: "oklch(var(--t70) 0.008 var(--neutral-hue))" }}
               >
                 This achievement is a secret. Keep playing to discover it.
               </SheetDescription>
@@ -75,12 +75,12 @@ export function AchievementDetailSheet({
           <div className="flex flex-col items-center text-center gap-3 py-6 px-4">
             <span className="text-5xl leading-none">{emoji}</span>
             <SheetHeader className="items-center p-0 gap-2">
-              <SheetTitle className="font-display font-black text-xl text-white">
+              <SheetTitle className="font-display font-black text-xl text-ink">
                 {achievement.name}
               </SheetTitle>
               <SheetDescription
                 className="font-body text-sm"
-                style={{ color: "oklch(0.75 0.008 var(--neutral-hue))" }}
+                style={{ color: "oklch(var(--t75) 0.008 var(--neutral-hue))" }}
               >
                 {achievement.description}
               </SheetDescription>
@@ -123,17 +123,17 @@ export function AchievementDetailSheet({
                   <div
                     className="w-full h-2 rounded-full overflow-hidden"
                     style={{
-                      background: "oklch(0.22 0.012 var(--neutral-hue))",
+                      background: "oklch(var(--s22) 0.012 var(--neutral-hue))",
                     }}
                   >
                     <div
                       className="h-full rounded-full"
-                      style={{ width: `${pct}%`, background: TEAL }}
+                      style={{ width: `${pct}%`, background: "oklch(var(--prestige-fill))" }}
                     />
                   </div>
                   <p
                     className="font-body text-xs"
-                    style={{ color: "oklch(0.65 0.008 var(--neutral-hue))" }}
+                    style={{ color: "oklch(var(--t65) 0.008 var(--neutral-hue))" }}
                   >
                     {achievement.progress.toLocaleString("en-US")} /{" "}
                     {achievement.target.toLocaleString("en-US")}
@@ -148,11 +148,11 @@ export function AchievementDetailSheet({
                 <div className="flex items-center gap-2 mt-1">
                   <Lock
                     className="w-4 h-4"
-                    style={{ color: "oklch(0.5 0.008 var(--neutral-hue))" }}
+                    style={{ color: "oklch(var(--t50) 0.008 var(--neutral-hue))" }}
                   />
                   <span
                     className="font-body text-xs"
-                    style={{ color: "oklch(0.6 0.008 var(--neutral-hue))" }}
+                    style={{ color: "oklch(var(--t60) 0.008 var(--neutral-hue))" }}
                   >
                     Not yet unlocked
                   </span>

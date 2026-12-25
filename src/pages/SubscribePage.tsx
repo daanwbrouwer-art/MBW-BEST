@@ -128,7 +128,7 @@ export default function SubscribePage() {
         className="pointer-events-none fixed inset-0 max-w-[430px] mx-auto"
         style={{
           background:
-            "radial-gradient(ellipse 80% 40% at 50% 0%, oklch(0.22 0.04 var(--prestige-h) / 0.22) 0%, transparent 65%)",
+            "radial-gradient(ellipse 80% 40% at 50% 0%, oklch(var(--a22) 0.04 var(--prestige-h) / 0.22) 0%, transparent 65%)",
         }}
       />
 
@@ -179,8 +179,8 @@ export default function SubscribePage() {
           animate={{ opacity: 1, y: 0 }}
           className="rounded-2xl p-4 mb-5"
           style={{
-            background: "oklch(0.16 0.01 var(--neutral-hue))",
-            border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.5)",
+            background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
+            border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.5)",
           }}
           data-ocid="subscribe.summary"
         >
@@ -201,7 +201,7 @@ export default function SubscribePage() {
               className="text-xs font-body mt-2 pt-2"
               style={{
                 borderTop:
-                  "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.5)",
+                  "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.5)",
                 color: TEAL,
               }}
               data-ocid="subscribe.summary.intro_price"
@@ -219,7 +219,7 @@ export default function SubscribePage() {
           animate={{ opacity: 1, y: 0 }}
           onClick={handlePurchase}
           disabled={isPurchasing}
-          className="w-full h-14 rounded-full flex items-center justify-center font-display font-bold text-sm tracking-wide bg-prestige text-background transition-smooth hover:opacity-90 active:scale-[0.98] disabled:opacity-60 mb-3"
+          className="w-full h-14 rounded-full flex items-center justify-center font-display font-bold text-sm tracking-wide bg-prestige text-primary-foreground transition-smooth hover:opacity-90 active:scale-[0.98] disabled:opacity-60 mb-3"
           data-ocid="subscribe.purchase_button"
         >
           {isPurchasing ? (
@@ -240,7 +240,7 @@ export default function SubscribePage() {
           </p>
         )}
 
-        <p className="text-center text-xs text-muted-foreground/70 font-body leading-relaxed">
+        <p className="text-center text-xs text-muted-foreground font-body leading-relaxed">
           Payment will be charged to your {storeAccountLabel} at confirmation of
           purchase. Subscriptions automatically renew unless auto-renew is
           turned off at least 24 hours before the end of the current period, your account will be charged for renewal within 24 hours prior to the
@@ -323,19 +323,19 @@ function PlanCard({
       className="relative w-full rounded-3xl border text-left transition-smooth overflow-hidden"
       style={{
         background: isAnnual
-          ? "oklch(0.17 0.03 var(--prestige-h) / 0.4)"
-          : "oklch(0.16 0.012 var(--neutral-hue))",
+          ? "oklch(var(--a17) 0.03 var(--prestige-h) / 0.4)"
+          : "oklch(var(--s16) 0.012 var(--neutral-hue))",
         borderColor: selected
           ? isAnnual
             ? "oklch(var(--prestige) / 0.85)"
             : "oklch(var(--prestige) / 0.5)"
-          : "oklch(0.26 0.01 var(--neutral-hue) / 0.5)",
+          : "oklch(var(--b26) 0.01 var(--neutral-hue) / 0.5)",
         boxShadow: isAnnual
           ? selected
-            ? "0 0 32px oklch(var(--prestige) / 0.4), 0 4px 20px oklch(0 0 0 / 0.3)"
-            : "0 0 20px oklch(var(--prestige) / 0.18)"
+            ? "0 0 32px oklch(var(--prestige-fill) / 0.4), 0 4px 20px oklch(0 0 0 / calc(0.3 * var(--shade)))"
+            : "0 0 20px oklch(var(--prestige-fill) / 0.18)"
           : selected
-            ? "0 0 16px oklch(var(--prestige) / 0.18)"
+            ? "0 0 16px oklch(var(--prestige-fill) / 0.18)"
             : "none",
       }}
       data-ocid={`subscribe.plan_card.${tier.id}`}
@@ -343,7 +343,7 @@ function PlanCard({
       {isAnnual && (
         <div
           className="px-4 py-1.5 flex items-center justify-between"
-          style={{ background: "oklch(var(--prestige) / 0.18)" }}
+          style={{ background: "oklch(var(--prestige-fill) / 0.18)" }}
         >
           <span
             className="text-xs font-display font-black uppercase tracking-widest"
@@ -354,8 +354,8 @@ function PlanCard({
           <span
             className="text-xs font-display font-black uppercase tracking-widest px-2 py-0.5 rounded-full"
             style={{
-              background: TEAL,
-              color: "oklch(0.1 0.01 var(--neutral-hue))",
+              background: "oklch(var(--prestige-fill))",
+              color: "oklch(var(--t10) 0.01 var(--neutral-hue))",
             }}
           >
             Save {tier.savingsVsMonthlyPct}%
@@ -368,16 +368,16 @@ function PlanCard({
         <div
           className="w-5 h-5 rounded-full flex items-center justify-center shrink-0"
           style={{
-            background: selected ? TEAL : "transparent",
+            background: selected ? "oklch(var(--prestige-fill))" : "transparent",
             border: selected
               ? "none"
-              : "1.5px solid oklch(0.4 0.01 var(--neutral-hue))",
+              : "1.5px solid oklch(var(--b40) 0.01 var(--neutral-hue))",
           }}
         >
           {selected && (
             <Check
               className="w-3 h-3"
-              style={{ color: "oklch(0.08 0.005 var(--neutral-hue))" }}
+              style={{ color: "oklch(var(--t08) 0.005 var(--neutral-hue))" }}
               strokeWidth={3}
             />
           )}
@@ -385,14 +385,14 @@ function PlanCard({
 
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 mb-0.5">
-            <h3 className="font-display font-black text-base text-white">
+            <h3 className="font-display font-black text-base text-ink">
               {tier.label}
             </h3>
             {!isAnnual && tier.savingsVsMonthlyPct > 0 && (
               <span
                 className="text-xs font-display font-black uppercase tracking-wide px-1.5 py-0.5 rounded-full"
                 style={{
-                  background: "oklch(var(--prestige) / 0.15)",
+                  background: "oklch(var(--prestige-fill) / 0.15)",
                   color: TEAL,
                 }}
               >
@@ -403,7 +403,7 @@ function PlanCard({
               <span
                 className="text-xs font-display font-black uppercase tracking-wide px-1.5 py-0.5 rounded-full"
                 style={{
-                  background: "oklch(var(--prestige) / 0.18)",
+                  background: "oklch(var(--prestige-fill) / 0.18)",
                   color: "oklch(var(--prestige))",
                 }}
               >
@@ -418,7 +418,7 @@ function PlanCard({
                 {formatEUR(monthlyEquivalentTotal(tier))}
               </span>
             )}
-            <span className="font-display font-black text-lg text-white">
+            <span className="font-display font-black text-lg text-ink">
               {storePrice?.price ?? formatEUR(tier.price)}
             </span>
             <span className="text-xs text-muted-foreground font-body">

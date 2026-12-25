@@ -125,7 +125,7 @@ export function ParkDetailSheet({ parkId, onClose }: ParkDetailSheetProps) {
           background: "oklch(var(--background))",
           border: "1px solid oklch(var(--pulse) / 0.3)",
           borderBottom: "none",
-          boxShadow: "0 -20px 60px oklch(0 0 0 / 0.6)",
+          boxShadow: "0 -20px 60px oklch(0 0 0 / calc(0.6 * var(--shade)))",
         }}
         onClick={(event) => event.stopPropagation()}
         role="dialog"
@@ -136,7 +136,7 @@ export function ParkDetailSheet({ parkId, onClose }: ParkDetailSheetProps) {
           <div className="-mt-3 pt-3 pb-4" {...handle}>
             <div
               className="w-10 h-1 rounded-full mx-auto"
-              style={{ background: "oklch(0.4 0.01 var(--neutral-hue))" }}
+              style={{ background: "oklch(var(--s40) 0.01 var(--neutral-hue))" }}
             />
           </div>
 
@@ -149,7 +149,7 @@ export function ParkDetailSheet({ parkId, onClose }: ParkDetailSheetProps) {
                       <div
                         className="w-full aspect-[4/3] rounded-2xl overflow-hidden"
                         style={{
-                          background: "oklch(0.16 0.01 var(--neutral-hue))",
+                          background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
                         }}
                       >
                         <img
@@ -166,8 +166,8 @@ export function ParkDetailSheet({ parkId, onClose }: ParkDetailSheetProps) {
               <div
                 className="w-full aspect-[4/3] rounded-2xl flex flex-col items-center justify-center gap-2"
                 style={{
-                  background: "oklch(0.16 0.01 var(--neutral-hue))",
-                  border: "1px dashed oklch(0.32 0.01 var(--neutral-hue))",
+                  background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
+                  border: "1px dashed oklch(var(--b32) 0.01 var(--neutral-hue))",
                 }}
                 data-ocid="park-detail.no_photos"
               >
@@ -183,12 +183,12 @@ export function ParkDetailSheet({ parkId, onClose }: ParkDetailSheetProps) {
               onClick={onClose}
               className="absolute top-2 right-2 w-8 h-8 rounded-full flex items-center justify-center"
               style={{
-                background: "oklch(0.08 0.005 var(--neutral-hue) / 0.7)",
+                background: "oklch(var(--s08) 0.005 var(--neutral-hue) / 0.7)",
               }}
               data-ocid="park-detail.close_button"
               aria-label="Close"
             >
-              <X className="w-4 h-4 text-white" />
+              <X className="w-4 h-4 text-ink" />
             </button>
           </div>
 
@@ -203,7 +203,7 @@ export function ParkDetailSheet({ parkId, onClose }: ParkDetailSheetProps) {
             )}
             <h2
               id="park-detail-title"
-              className="font-display font-black text-lg text-white mb-2"
+              className="font-display font-black text-lg text-ink mb-2"
             >
               {title}
             </h2>
@@ -214,7 +214,7 @@ export function ParkDetailSheet({ parkId, onClose }: ParkDetailSheetProps) {
                     key={tag}
                     className="text-xs font-display font-bold px-3 py-1 rounded-full"
                     style={{
-                      background: "oklch(var(--pulse) / 0.12)",
+                      background: "oklch(var(--pulse-fill) / 0.12)",
                       color: "oklch(var(--pulse))",
                       border: "1px solid oklch(var(--pulse) / 0.25)",
                     }}
@@ -236,8 +236,8 @@ export function ParkDetailSheet({ parkId, onClose }: ParkDetailSheetProps) {
             disabled={!park}
             className="w-full h-12 rounded-xl flex items-center justify-center gap-2 mt-4 text-sm font-display font-bold transition-smooth hover:opacity-90 active:scale-[0.98] disabled:opacity-50"
             style={{
-              background: "oklch(var(--pulse))",
-              color: "oklch(0.08 0.005 var(--neutral-hue))",
+              background: "oklch(var(--pulse-fill))",
+              color: "oklch(var(--t08) 0.005 var(--neutral-hue))",
             }}
             data-ocid="park-detail.navigate_button"
             aria-label="Get directions to this park"

@@ -84,16 +84,19 @@ import {
   MessageCircle,
   Palette,
   Mail,
+  Moon,
   RotateCcw,
   Scale,
   Sparkles,
+  Sun,
   Timer,
   Trash2,
   Trophy,
   User,
   Users,
 } from "lucide-react";
-import { formatHeld } from "@/lib/utils";
+import { cn, formatHeld } from "@/lib/utils";
+import { applyMode, getStoredMode } from "@/theme/mode";
 import { SessionCalendar } from "@/components/SessionCalendar";
 import { buildPastSessions } from "@/lib/pastSessions";
 import { readSessions } from "@/lib/achievementSessionLog";
@@ -231,6 +234,7 @@ export default function ProfilePage() {
     isLoading: tierLoading,
     refreshSubscription,
   } = useTier();
+  const [themeMode, setThemeMode] = useState(getStoredMode);
   const [isRestoring, setIsRestoring] = useState(false);
 
   // Deep link from the FAQ page's "reinstalled the app" answer — scrolls
@@ -429,7 +433,7 @@ export default function ProfilePage() {
         className="absolute inset-0 pointer-events-none max-w-[430px] mx-auto"
         style={{
           background:
-            "radial-gradient(ellipse 80% 40% at 50% 0%, oklch(0.22 0.04 var(--primary-h) / 0.22) 0%, transparent 60%)",
+            "radial-gradient(ellipse 80% 40% at 50% 0%, oklch(var(--a22) 0.04 var(--primary-h) / 0.22) 0%, transparent 60%)",
         }}
       />
 
@@ -472,9 +476,9 @@ export default function ProfilePage() {
           <div
             className="w-20 h-20 rounded-full flex items-center justify-center mb-4"
             style={{
-              background: "oklch(0.17 0.015 var(--primary-h) / 0.3)",
+              background: "oklch(var(--a17) 0.015 var(--primary-h) / 0.3)",
               border: "2px solid oklch(var(--primary) / 0.4)",
-              boxShadow: "0 0 40px oklch(var(--primary) / 0.18)",
+              boxShadow: "0 0 40px oklch(var(--primary-fill) / 0.18)",
             }}
           >
             <User
@@ -489,14 +493,14 @@ export default function ProfilePage() {
             className="text-xs font-display font-bold px-3 py-1 rounded-full"
             style={{
               background: isLoggedIn
-                ? "oklch(var(--primary) / 0.12)"
-                : "oklch(0.28 0.01 var(--neutral-hue) / 0.6)",
+                ? "oklch(var(--primary-fill) / 0.12)"
+                : "oklch(var(--s28) 0.01 var(--neutral-hue) / 0.6)",
               color: isLoggedIn
                 ? "oklch(var(--primary))"
-                : "oklch(0.62 0.008 var(--neutral-hue))",
+                : "oklch(var(--t62) 0.008 var(--neutral-hue))",
               border: isLoggedIn
                 ? "1px solid oklch(var(--primary) / 0.25)"
-                : "1px solid oklch(0.32 0.01 var(--neutral-hue) / 0.5)",
+                : "1px solid oklch(var(--b32) 0.01 var(--neutral-hue) / 0.5)",
             }}
           >
             {isLoggedIn ? "REGISTERED" : "GUEST MODE"}
@@ -536,8 +540,8 @@ export default function ProfilePage() {
               key={stat.label}
               className="rounded-2xl p-3.5 flex flex-col items-center gap-1.5 text-center"
               style={{
-                background: "oklch(0.16 0.01 var(--neutral-hue))",
-                border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.6)",
+                background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
+                border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.6)",
               }}
               data-ocid={`profile.stat.item.${i + 1}`}
             >
@@ -557,7 +561,7 @@ export default function ProfilePage() {
             onClick={() => navigate({ to: "/recap" })}
             className="col-span-2 rounded-2xl px-4 py-3 flex items-center justify-between text-sm font-display font-bold text-foreground transition-smooth active:scale-[0.99]"
             style={{
-              background: "oklch(var(--primary) / 0.1)",
+              background: "oklch(var(--primary-fill) / 0.1)",
               border: "1px solid oklch(var(--primary) / 0.3)",
             }}
             data-ocid="profile.recaps_button"
@@ -602,14 +606,14 @@ export default function ProfilePage() {
                   style={
                     selected
                       ? {
-                          background: "oklch(var(--primary) / 0.14)",
+                          background: "oklch(var(--primary-fill) / 0.14)",
                           border: "1px solid oklch(var(--primary) / 0.6)",
-                          boxShadow: "0 0 16px oklch(var(--primary) / 0.18)",
+                          boxShadow: "0 0 16px oklch(var(--primary-fill) / 0.18)",
                         }
                       : {
-                          background: "oklch(0.16 0.01 var(--neutral-hue))",
+                          background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
                           border:
-                            "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.6)",
+                            "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.6)",
                         }
                   }
                   data-ocid={`profile.equipment_tier.option_${option.value}`}
@@ -619,7 +623,7 @@ export default function ProfilePage() {
                     style={{
                       color: selected
                         ? "oklch(var(--primary))"
-                        : "oklch(0.92 0.01 var(--neutral-hue))",
+                        : "oklch(var(--t92) 0.01 var(--neutral-hue))",
                     }}
                   >
                     {option.label}
@@ -657,8 +661,8 @@ export default function ProfilePage() {
           <div
             className="rounded-2xl overflow-hidden"
             style={{
-              background: "oklch(0.16 0.01 var(--neutral-hue))",
-              border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.5)",
+              background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
+              border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.5)",
             }}
           >
             {EQUIPMENT_ITEMS.map((item, i) => (
@@ -668,7 +672,7 @@ export default function ProfilePage() {
                 style={{
                   borderBottom:
                     i < EQUIPMENT_ITEMS.length - 1
-                      ? "1px solid oklch(0.22 0.01 var(--neutral-hue) / 0.5)"
+                      ? "1px solid oklch(var(--b22) 0.01 var(--neutral-hue) / 0.5)"
                       : "none",
                 }}
                 data-ocid={`profile.equipment.item.${i + 1}`}
@@ -713,8 +717,8 @@ export default function ProfilePage() {
           <div
             className="rounded-2xl p-4 flex flex-col gap-6"
             style={{
-              background: "oklch(0.16 0.01 var(--neutral-hue))",
-              border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.5)",
+              background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
+              border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.5)",
             }}
             data-ocid="profile.body_metrics_card"
           >
@@ -782,7 +786,7 @@ export default function ProfilePage() {
             <div
               className="rounded-xl px-4 py-3 flex items-center justify-between"
               style={{
-                background: "oklch(0.17 0.04 var(--primary-h) / 0.35)",
+                background: "oklch(var(--a17) 0.04 var(--primary-h) / 0.35)",
                 border: "1px solid oklch(var(--primary) / 0.25)",
               }}
               data-ocid="profile.body_metrics.bmi_readout"
@@ -817,8 +821,8 @@ export default function ProfilePage() {
           <div
             className="rounded-2xl overflow-hidden"
             style={{
-              background: "oklch(0.16 0.01 var(--neutral-hue))",
-              border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.5)",
+              background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
+              border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.5)",
             }}
           >
             {NOTIFICATION_ITEMS.map((item, i) => (
@@ -828,7 +832,7 @@ export default function ProfilePage() {
                 style={{
                   borderBottom:
                     i < NOTIFICATION_ITEMS.length - 1
-                      ? "1px solid oklch(0.22 0.01 var(--neutral-hue) / 0.5)"
+                      ? "1px solid oklch(var(--b22) 0.01 var(--neutral-hue) / 0.5)"
                       : "none",
                 }}
                 data-ocid={`profile.notifications.item.${i + 1}`}
@@ -877,8 +881,8 @@ export default function ProfilePage() {
             <div
               className="rounded-2xl overflow-hidden"
               style={{
-                background: "oklch(0.16 0.01 var(--neutral-hue))",
-                border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.5)",
+                background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
+                border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.5)",
               }}
             >
               <div className="flex items-center justify-between gap-3 px-5 py-3.5">
@@ -904,7 +908,7 @@ export default function ProfilePage() {
                 className="w-full flex items-center justify-between gap-3 px-5 py-3.5 transition-smooth hover:opacity-80"
                 style={{
                   borderTop:
-                    "1px solid oklch(0.22 0.01 var(--neutral-hue) / 0.5)",
+                    "1px solid oklch(var(--b22) 0.01 var(--neutral-hue) / 0.5)",
                 }}
                 data-ocid="profile.view_nearby_button"
               >
@@ -935,8 +939,8 @@ export default function ProfilePage() {
             <div
               className="rounded-2xl overflow-hidden"
               style={{
-                background: "oklch(0.16 0.01 var(--neutral-hue))",
-                border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.5)",
+                background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
+                border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.5)",
               }}
             >
               <div className="px-5 py-3.5">
@@ -966,16 +970,16 @@ export default function ProfilePage() {
                         style={
                           selected
                             ? {
-                                background: "oklch(var(--primary) / 0.18)",
+                                background: "oklch(var(--primary-fill) / 0.18)",
                                 color: "oklch(var(--primary))",
                                 border: "1px solid oklch(var(--primary) / 0.5)",
                               }
                             : {
                                 background:
-                                  "oklch(0.17 0.012 var(--neutral-hue))",
-                                color: "oklch(0.62 0.008 var(--neutral-hue))",
+                                  "oklch(var(--s17) 0.012 var(--neutral-hue))",
+                                color: "oklch(var(--t62) 0.008 var(--neutral-hue))",
                                 border:
-                                  "1px solid oklch(0.28 0.01 var(--neutral-hue))",
+                                  "1px solid oklch(var(--b28) 0.01 var(--neutral-hue))",
                               }
                         }
                         data-ocid={`profile.messaging_preference.${option.value}`}
@@ -992,7 +996,7 @@ export default function ProfilePage() {
                 className="w-full flex items-center justify-between gap-3 px-5 py-3.5 transition-smooth hover:opacity-80"
                 style={{
                   borderTop:
-                    "1px solid oklch(0.22 0.01 var(--neutral-hue) / 0.5)",
+                    "1px solid oklch(var(--b22) 0.01 var(--neutral-hue) / 0.5)",
                 }}
                 data-ocid="profile.view_chats_button"
               >
@@ -1023,8 +1027,8 @@ export default function ProfilePage() {
             <div
               className="rounded-2xl overflow-hidden flex items-center justify-between gap-3 px-5 py-3.5"
               style={{
-                background: "oklch(0.16 0.01 260)",
-                border: "1px solid oklch(0.26 0.01 260 / 0.5)",
+                background: "oklch(var(--a16) 0.01 260)",
+                border: "1px solid oklch(var(--b26) 0.01 260 / 0.5)",
               }}
             >
               <div className="min-w-0">
@@ -1063,8 +1067,8 @@ export default function ProfilePage() {
           <div
             className="rounded-2xl p-4"
             style={{
-              background: "oklch(0.16 0.01 var(--neutral-hue))",
-              border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.5)",
+              background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
+              border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.5)",
             }}
           >
             <p className="text-xs text-muted-foreground font-body mb-3 leading-snug">
@@ -1101,26 +1105,26 @@ export default function ProfilePage() {
               <div
                 className="rounded-2xl px-5 py-4 flex items-center gap-3 animate-pulse"
                 style={{
-                  background: "oklch(0.16 0.01 var(--neutral-hue))",
-                  border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.5)",
+                  background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
+                  border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.5)",
                 }}
                 data-ocid="profile.challenges.loading"
               >
                 <div
                   className="w-4 h-4 rounded-full shrink-0"
-                  style={{ background: "oklch(0.26 0.01 var(--neutral-hue))" }}
+                  style={{ background: "oklch(var(--s26) 0.01 var(--neutral-hue))" }}
                 />
                 <div
                   className="h-3.5 w-40 rounded-full"
-                  style={{ background: "oklch(0.24 0.01 var(--neutral-hue))" }}
+                  style={{ background: "oklch(var(--s24) 0.01 var(--neutral-hue))" }}
                 />
               </div>
             ) : effectiveTier === "subscriber" ? (
               <div
                 className="rounded-2xl overflow-hidden"
                 style={{
-                  background: "oklch(0.16 0.01 var(--neutral-hue))",
-                  border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.5)",
+                  background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
+                  border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.5)",
                 }}
               >
                 <div
@@ -1128,7 +1132,7 @@ export default function ProfilePage() {
                   style={{
                     borderBottom:
                       challengeHistory.length > 0
-                        ? "1px solid oklch(0.22 0.01 var(--neutral-hue) / 0.5)"
+                        ? "1px solid oklch(var(--b22) 0.01 var(--neutral-hue) / 0.5)"
                         : "none",
                   }}
                   data-ocid="profile.challenges.won_counter"
@@ -1162,7 +1166,7 @@ export default function ProfilePage() {
                         style={{
                           borderBottom:
                             i < arr.length - 1
-                              ? "1px solid oklch(0.22 0.01 var(--neutral-hue) / 0.5)"
+                              ? "1px solid oklch(var(--b22) 0.01 var(--neutral-hue) / 0.5)"
                               : "none",
                         }}
                         data-ocid={`profile.challenges.history.item.${i + 1}`}
@@ -1193,8 +1197,8 @@ export default function ProfilePage() {
               <div
                 className="rounded-2xl px-5 py-4 flex items-center gap-3"
                 style={{
-                  background: "oklch(0.16 0.01 var(--neutral-hue))",
-                  border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.5)",
+                  background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
+                  border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.5)",
                 }}
                 data-ocid="profile.challenges.locked_note"
               >
@@ -1229,24 +1233,24 @@ export default function ProfilePage() {
             <div
               className="rounded-2xl p-4 flex items-center justify-between gap-3 animate-pulse"
               style={{
-                background: "oklch(0.16 0.01 var(--neutral-hue))",
-                border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.5)",
+                background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
+                border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.5)",
               }}
               data-ocid="profile.membership.loading"
             >
               <div className="min-w-0 flex flex-col gap-2">
                 <div
                   className="h-3.5 w-24 rounded-full"
-                  style={{ background: "oklch(0.24 0.01 var(--neutral-hue))" }}
+                  style={{ background: "oklch(var(--s24) 0.01 var(--neutral-hue))" }}
                 />
                 <div
                   className="h-3 w-36 rounded-full"
-                  style={{ background: "oklch(0.2 0.01 var(--neutral-hue))" }}
+                  style={{ background: "oklch(var(--s20) 0.01 var(--neutral-hue))" }}
                 />
               </div>
               <div
                 className="shrink-0 w-20 h-9 rounded-full"
-                style={{ background: "oklch(0.22 0.01 var(--neutral-hue))" }}
+                style={{ background: "oklch(var(--s22) 0.01 var(--neutral-hue))" }}
               />
             </div>
           ) : (
@@ -1254,11 +1258,11 @@ export default function ProfilePage() {
               className="rounded-2xl p-4 flex items-center justify-between gap-3"
               style={{
                 background: subscription
-                  ? "oklch(0.17 0.04 var(--primary-h) / 0.3)"
-                  : "oklch(0.16 0.01 var(--neutral-hue))",
+                  ? "oklch(var(--a17) 0.04 var(--primary-h) / 0.3)"
+                  : "oklch(var(--s16) 0.01 var(--neutral-hue))",
                 border: subscription
                   ? "1px solid oklch(var(--primary) / 0.35)"
-                  : "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.5)",
+                  : "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.5)",
               }}
             >
               <div className="min-w-0">
@@ -1287,8 +1291,8 @@ export default function ProfilePage() {
                         color: "oklch(var(--primary))",
                       }
                     : {
-                        background: "oklch(var(--primary))",
-                        color: "oklch(0.08 0.005 var(--neutral-hue))",
+                        background: "oklch(var(--primary-fill))",
+                        color: "oklch(var(--t08) 0.005 var(--neutral-hue))",
                       }
                 }
                 data-ocid="profile.membership.manage_button"
@@ -1338,8 +1342,8 @@ export default function ProfilePage() {
             <div
               className="rounded-2xl p-4"
               style={{
-                background: "oklch(0.16 0.01 var(--neutral-hue))",
-                border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.5)",
+                background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
+                border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.5)",
               }}
             >
               <p className="text-xs text-muted-foreground font-body mb-3 leading-snug">
@@ -1351,12 +1355,12 @@ export default function ProfilePage() {
                 onClick={handleCopyReferralCode}
                 className="w-full h-12 rounded-xl flex items-center justify-between px-4 mb-3 transition-smooth hover:opacity-90"
                 style={{
-                  background: "oklch(0.13 0.008 var(--neutral-hue))",
+                  background: "oklch(var(--s13) 0.008 var(--neutral-hue))",
                   border: "1px dashed oklch(var(--primary) / 0.4)",
                 }}
                 data-ocid="profile.referral.copy_button"
               >
-                <span className="font-display font-black text-sm tracking-widest text-white">
+                <span className="font-display font-black text-sm tracking-widest text-ink">
                   {referralCode}
                 </span>
                 <span className="text-primary">
@@ -1405,8 +1409,8 @@ export default function ProfilePage() {
             <div
               className="rounded-2xl px-5 py-8 text-center"
               style={{
-                background: "oklch(0.16 0.01 var(--neutral-hue))",
-                border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.4)",
+                background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
+                border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.4)",
               }}
               data-ocid="profile.history.empty_state"
             >
@@ -1435,13 +1439,49 @@ export default function ProfilePage() {
               Appearance
             </p>
           </div>
+          <div
+            className="mb-2 grid grid-cols-2 gap-1 rounded-2xl p-1"
+            style={{
+              background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
+              border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.5)",
+            }}
+            role="group"
+            aria-label="Theme"
+          >
+            {(
+              [
+                ["dark", "Dark", Moon],
+                ["light", "Bright", Sun],
+              ] as const
+            ).map(([mode, label, Icon]) => (
+              <button
+                key={mode}
+                type="button"
+                aria-pressed={themeMode === mode}
+                onClick={() => {
+                  applyMode(mode);
+                  setThemeMode(mode);
+                }}
+                className={cn(
+                  "flex h-11 items-center justify-center gap-2 rounded-xl font-display font-bold text-sm transition-smooth",
+                  themeMode === mode
+                    ? "bg-primary text-primary-foreground"
+                    : "text-muted-foreground hover:opacity-80",
+                )}
+                data-ocid={`profile.theme_${mode}`}
+              >
+                <Icon className="h-4 w-4" aria-hidden="true" />
+                {label}
+              </button>
+            ))}
+          </div>
           <button
             type="button"
             onClick={() => navigate({ to: "/palette-lab" })}
             className="w-full rounded-2xl flex items-center justify-between gap-3 px-5 py-3.5 transition-smooth hover:opacity-80"
             style={{
-              background: "oklch(0.16 0.01 var(--neutral-hue))",
-              border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.5)",
+              background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
+              border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.5)",
             }}
             data-ocid="profile.palette_link"
           >
@@ -1459,12 +1499,12 @@ export default function ProfilePage() {
                   <span
                     key={role}
                     className="w-4 h-4 rounded-full ring-2 ring-background"
-                    style={{ background: `oklch(var(--${role}))` }}
+                    style={{ background: `oklch(var(--${role}-fill))` }}
                   />
                 ))}
               </span>
               <span className="font-display font-bold text-sm text-foreground">
-                Theme
+                Colours
               </span>
             </span>
             <ChevronRight className="w-4 h-4 text-muted-foreground/60" />
@@ -1489,8 +1529,8 @@ export default function ProfilePage() {
             onClick={() => navigate({ to: "/faq" })}
             className="w-full rounded-2xl flex items-center justify-between gap-3 px-5 py-3.5 transition-smooth hover:opacity-80"
             style={{
-              background: "oklch(0.16 0.01 var(--neutral-hue))",
-              border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.5)",
+              background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
+              border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.5)",
             }}
             data-ocid="profile.faq_link"
           >
@@ -1506,8 +1546,8 @@ export default function ProfilePage() {
             }
             className="w-full mt-2 rounded-2xl flex items-center justify-between gap-3 px-5 py-3.5 transition-smooth hover:opacity-80"
             style={{
-              background: "oklch(0.16 0.01 var(--neutral-hue))",
-              border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.5)",
+              background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
+              border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.5)",
             }}
             data-ocid="profile.app_tour_link"
           >
@@ -1520,8 +1560,8 @@ export default function ProfilePage() {
             href="mailto:mybodyweight@outlook.com?subject=MyBodyWeight%20problem%20report"
             className="w-full mt-2 rounded-2xl flex items-center justify-between gap-3 px-5 py-3.5 transition-smooth hover:opacity-80"
             style={{
-              background: "oklch(0.16 0.01 var(--neutral-hue))",
-              border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.5)",
+              background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
+              border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.5)",
             }}
             data-ocid="profile.report_problem_link"
           >
@@ -1549,8 +1589,8 @@ export default function ProfilePage() {
           <div
             className="rounded-2xl overflow-hidden"
             style={{
-              background: "oklch(0.16 0.01 var(--neutral-hue))",
-              border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.5)",
+              background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
+              border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.5)",
             }}
           >
             <button
@@ -1570,7 +1610,7 @@ export default function ProfilePage() {
               className="w-full flex items-center justify-between gap-3 px-5 py-3.5 transition-smooth hover:opacity-80"
               style={{
                 borderTop:
-                  "1px solid oklch(0.22 0.01 var(--neutral-hue) / 0.5)",
+                  "1px solid oklch(var(--b22) 0.01 var(--neutral-hue) / 0.5)",
               }}
               data-ocid="profile.privacy_link"
             >
@@ -1585,7 +1625,7 @@ export default function ProfilePage() {
               className="w-full flex items-center justify-between gap-3 px-5 py-3.5 transition-smooth hover:opacity-80"
               style={{
                 borderTop:
-                  "1px solid oklch(0.22 0.01 var(--neutral-hue) / 0.5)",
+                  "1px solid oklch(var(--b22) 0.01 var(--neutral-hue) / 0.5)",
               }}
               data-ocid="profile.subscription_terms_link"
             >
@@ -1601,7 +1641,7 @@ export default function ProfilePage() {
                 className="w-full flex items-center justify-between gap-3 px-5 py-3.5 transition-smooth hover:opacity-80"
                 style={{
                   borderTop:
-                    "1px solid oklch(0.22 0.01 var(--neutral-hue) / 0.5)",
+                    "1px solid oklch(var(--b22) 0.01 var(--neutral-hue) / 0.5)",
                 }}
                 data-ocid="profile.delete_account_button"
               >
@@ -1625,7 +1665,7 @@ export default function ProfilePage() {
               className="w-full h-14 font-display font-black text-base tracking-wider rounded-2xl"
               style={{
                 boxShadow:
-                  "0 0 32px oklch(var(--primary) / 0.28), 0 4px 16px oklch(0 0 0 / 0.25)",
+                  "0 0 32px oklch(var(--primary-fill) / 0.28), 0 4px 16px oklch(0 0 0 / calc(0.25 * var(--shade)))",
               }}
               onClick={() => navigate({ to: "/onboarding/auth" })}
               data-ocid="profile.sign_in_button"
@@ -1644,15 +1684,15 @@ export default function ProfilePage() {
             transition={{ delay: 0.35 }}
             className="w-full rounded-2xl px-5 py-4 flex items-center gap-3 hover:border-primary/40 transition-smooth"
             style={{
-              background: "oklch(0.16 0.01 var(--neutral-hue))",
-              border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.5)",
+              background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
+              border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.5)",
             }}
             onClick={() => navigate({ to: "/decks" })}
             data-ocid="profile.start_workout_button"
           >
             <div
               className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
-              style={{ background: "oklch(var(--primary) / 0.12)" }}
+              style={{ background: "oklch(var(--primary-fill) / 0.12)" }}
             >
               <Dumbbell
                 className="w-4 h-4"

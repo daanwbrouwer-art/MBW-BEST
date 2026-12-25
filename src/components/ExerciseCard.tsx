@@ -379,7 +379,7 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
       <button
         type="button"
         ref={buttonRef}
-        className={`${className} ${getFlipAnimationClass()}`}
+        className={`dark text-foreground ${className} ${getFlipAnimationClass()}`}
         style={{
           ...cardWrapper,
           cursor: "pointer",
@@ -421,14 +421,14 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
     return (
       <div
         ref={divRef}
-        className={`${className} ${getFlipAnimationClass()}`}
+        className={`dark text-foreground ${className} ${getFlipAnimationClass()}`}
         style={{
           ...cardWrapper,
           background:
             "linear-gradient(160deg, oklch(0.08 0.02 var(--neutral-hue)) 0%, oklch(0.10 0.025 var(--neutral-hue)) 50%, oklch(0.08 0.025 var(--neutral-hue)) 100%)",
           border: `1.5px solid ${jokerAccent.replace(")", " / 0.5)").replace("oklch(", "oklch(")}`,
           boxShadow:
-            "0 0 40px oklch(var(--primary) / 0.4), 0 0 80px oklch(var(--primary) / 0.15), 0 8px 32px oklch(0 0 0 / 0.8)",
+            "0 0 40px oklch(var(--primary-fill) / 0.4), 0 0 80px oklch(var(--primary-fill) / 0.15), 0 8px 32px oklch(0 0 0 / 0.8)",
         }}
         data-ocid="exercise-card"
       >
@@ -469,7 +469,7 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
               fontSize: "26px",
               fontWeight: "900",
               color: jokerAccent,
-              textShadow: "0 0 12px oklch(var(--primary) / 0.9)",
+              textShadow: "0 0 12px oklch(var(--primary-fill) / 0.9)",
             }}
           >
             {"\u2605"}
@@ -490,7 +490,7 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
               fontSize: "26px",
               fontWeight: "900",
               color: jokerAccent,
-              textShadow: "0 0 12px oklch(var(--primary) / 0.9)",
+              textShadow: "0 0 12px oklch(var(--primary-fill) / 0.9)",
             }}
           >
             {"★"}
@@ -503,7 +503,7 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
               fontWeight: "900",
               letterSpacing: "6px",
               color: jokerAccent,
-              textShadow: "0 0 20px oklch(var(--primary) / 0.9)",
+              textShadow: "0 0 20px oklch(var(--primary-fill) / 0.9)",
             }}
           >
             JOKER
@@ -514,7 +514,7 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
             margin: "0 16px",
             borderRadius: "10px",
             overflow: "hidden",
-            background: "oklch(var(--primary) / 0.04)",
+            background: "oklch(var(--primary-fill) / 0.04)",
             border: "1px solid oklch(var(--primary) / 0.2)",
             flex: 1,
             minHeight: 0,
@@ -613,7 +613,7 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
       ? "oklch(0.78 0.04 var(--neutral-hue))"
       : suitCfg.accent;
   const glowColor = isAce
-    ? "oklch(var(--prestige) / 0.4)"
+    ? "oklch(var(--prestige-fill) / 0.4)"
     : isKing
       ? "oklch(0.78 0.04 var(--neutral-hue) / 0.3)"
       : suitCfg.glowColor;
@@ -621,7 +621,7 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
   return (
     <div
       ref={divRef}
-      className={`${className} ${getFlipAnimationClass()}`}
+      className={`dark text-foreground ${className} ${getFlipAnimationClass()}`}
       style={{
         ...cardWrapper,
         background: `linear-gradient(160deg, ${suitCfg.gradientFrom} 0%, ${suitCfg.gradientTo} 100%)`,
@@ -638,7 +638,7 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
             position: "absolute",
             inset: 0,
             background:
-              "radial-gradient(ellipse at center 30%, oklch(var(--prestige) / 0.12) 0%, transparent 70%)",
+              "radial-gradient(ellipse at center 30%, oklch(var(--prestige-fill) / 0.12) 0%, transparent 70%)",
             pointerEvents: "none",
             zIndex: 0,
           }}
@@ -788,7 +788,7 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
               letterSpacing: "2px",
               color: "oklch(var(--prestige))",
               fontWeight: "700",
-              background: "oklch(var(--prestige) / 0.12)",
+              background: "oklch(var(--prestige-fill) / 0.12)",
               border: "1px solid oklch(var(--prestige) / 0.3)",
               borderRadius: "3px",
               display: "inline-block",
@@ -905,7 +905,7 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
                 letterSpacing: "1px",
                 textTransform: "uppercase",
                 marginTop: "2px",
-                background: "oklch(var(--prestige) / 0.12)",
+                background: "oklch(var(--prestige-fill) / 0.12)",
                 border: "1px solid oklch(var(--prestige) / 0.3)",
                 borderRadius: "3px",
                 display: "inline-block",

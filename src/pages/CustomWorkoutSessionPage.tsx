@@ -132,7 +132,7 @@ export default function CustomWorkoutSessionPage() {
           transition={{ type: "spring", stiffness: 200, damping: 15 }}
           className="w-20 h-20 rounded-full flex items-center justify-center mb-6"
           style={{
-            background: "oklch(var(--primary) / 0.15)",
+            background: "oklch(var(--primary-fill) / 0.15)",
             border: "2px solid oklch(var(--primary) / 0.4)",
           }}
         >
@@ -167,7 +167,7 @@ export default function CustomWorkoutSessionPage() {
         className="pointer-events-none fixed inset-0 max-w-[430px] mx-auto"
         style={{
           background:
-            "radial-gradient(ellipse 80% 40% at 50% 0%, oklch(0.22 0.04 var(--primary-h) / 0.2) 0%, transparent 65%)",
+            "radial-gradient(ellipse 80% 40% at 50% 0%, oklch(var(--a22) 0.04 var(--primary-h) / 0.2) 0%, transparent 65%)",
         }}
       />
 
@@ -228,12 +228,12 @@ export default function CustomWorkoutSessionPage() {
               className="relative w-full rounded-3xl overflow-hidden mb-4"
               style={{
                 aspectRatio: "1 / 1",
-                background: "oklch(0.16 0.01 var(--neutral-hue))",
+                background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
                 border: current.modifier
-                  ? `1.5px solid ${current.modifier === "double" ? "oklch(var(--prestige) / 0.4)" : "oklch(0.78 0.04 var(--neutral-hue) / 0.35)"}`
+                  ? `1.5px solid ${current.modifier === "double" ? "oklch(var(--prestige) / 0.4)" : "oklch(var(--t78) 0.04 var(--neutral-hue) / 0.35)"}`
                   : "1px solid oklch(var(--primary) / 0.2)",
                 boxShadow: current.modifier
-                  ? `0 0 24px ${current.modifier === "double" ? "oklch(var(--prestige) / 0.25)" : "oklch(0.78 0.04 var(--neutral-hue) / 0.2)"}`
+                  ? `0 0 24px ${current.modifier === "double" ? "oklch(var(--prestige-fill) / 0.25)" : "oklch(0.78 0.04 var(--neutral-hue) / 0.2)"}`
                   : undefined,
               }}
             >
@@ -248,9 +248,9 @@ export default function CustomWorkoutSessionPage() {
                   style={{
                     background:
                       current.modifier === "double"
-                        ? "oklch(var(--prestige) / 0.9)"
+                        ? "oklch(var(--prestige-fill) / 0.9)"
                         : "oklch(0.78 0.04 var(--neutral-hue) / 0.85)",
-                    color: "oklch(0.08 0.005 var(--neutral-hue))",
+                    color: "oklch(var(--t08) 0.005 var(--neutral-hue))",
                   }}
                   data-ocid="custom-workout.modifier_banner"
                 >
@@ -263,7 +263,7 @@ export default function CustomWorkoutSessionPage() {
 
             <div className="flex items-end justify-between mb-2">
               <div className="min-w-0 flex-1 mr-4">
-                <p className="text-xs font-body text-white/60 uppercase tracking-widest mb-1">
+                <p className="text-xs font-body text-ink/60 uppercase tracking-widest mb-1">
                   STEP {index + 1} OF {total}
                 </p>
                 <h2 className="font-display font-bold text-2xl text-foreground uppercase tracking-wide leading-tight">
@@ -282,7 +282,7 @@ export default function CustomWorkoutSessionPage() {
                       color:
                         current.modifier === "double"
                           ? "oklch(var(--prestige))"
-                          : "oklch(0.78 0.04 var(--neutral-hue))",
+                          : "oklch(var(--t78) 0.04 var(--neutral-hue))",
                     }}
                   >
                     {current.modifier === "double"
@@ -302,7 +302,7 @@ export default function CustomWorkoutSessionPage() {
                       <div className="font-display font-black text-5xl text-primary leading-none text-shadow-glow tabular-nums">
                         {holdCountdown}
                       </div>
-                      <div className="text-xs font-body text-white/60 uppercase tracking-widest mt-1">
+                      <div className="text-xs font-body text-ink/60 uppercase tracking-widest mt-1">
                         SECONDS
                       </div>
                     </>
@@ -312,7 +312,7 @@ export default function CustomWorkoutSessionPage() {
                     <div className="font-display font-black text-5xl text-primary leading-none text-shadow-glow tabular-nums">
                       {current.value}
                     </div>
-                    <div className="text-xs font-body text-white/60 uppercase tracking-widest mt-1">
+                    <div className="text-xs font-body text-ink/60 uppercase tracking-widest mt-1">
                       REPS
                     </div>
                   </>
@@ -326,7 +326,7 @@ export default function CustomWorkoutSessionPage() {
       <div className="px-5 pt-1 pb-6 flex flex-col gap-2">
         <motion.div whileTap={{ scale: 0.97 }} whileHover={{ scale: 1.01 }}>
           <Button
-            className="w-full h-14 font-display font-black text-xl tracking-[0.15em] rounded-2xl uppercase shadow-[0_0_40px_oklch(0.68_0.25_180/0.35)]"
+            className="w-full h-14 font-display font-black text-xl tracking-[0.15em] rounded-2xl uppercase shadow-[0_0_40px_oklch(var(--primary-fill)/0.35)]"
             onClick={handleNext}
             data-ocid="custom-workout.next_button"
           >

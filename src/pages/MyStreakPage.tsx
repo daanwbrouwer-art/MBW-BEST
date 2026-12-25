@@ -40,18 +40,18 @@ function LockedSection({
       </div>
       <div
         className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-center px-8"
-        style={{ background: "oklch(0.08 0.005 var(--neutral-hue) / 0.6)" }}
+        style={{ background: "oklch(var(--s08) 0.005 var(--neutral-hue) / 0.6)" }}
       >
         <div
           className="w-11 h-11 rounded-full flex items-center justify-center"
           style={{
-            background: "oklch(var(--energy) / 0.15)",
+            background: "oklch(var(--energy-fill) / 0.15)",
             border: "1px solid oklch(var(--energy) / 0.35)",
           }}
         >
           <Lock className="w-5 h-5" style={{ color: "oklch(var(--energy))" }} />
         </div>
-        <p className="font-display font-bold text-sm text-white leading-snug max-w-[220px]">
+        <p className="font-display font-bold text-sm text-ink leading-snug max-w-[220px]">
           {showTrialNudge
             ? "Your full history is saved. Subscribe to see it again →"
             : "Subscribe to see your full streak history."}
@@ -59,7 +59,7 @@ function LockedSection({
         <button
           type="button"
           onClick={onSubscribe}
-          className="px-5 h-10 rounded-full font-display font-bold text-xs tracking-wide bg-energy text-background transition-smooth hover:opacity-90 active:scale-[0.98]"
+          className="px-5 h-10 rounded-full font-display font-bold text-xs tracking-wide bg-energy text-primary-foreground transition-smooth hover:opacity-90 active:scale-[0.98]"
           data-ocid="my-streak.subscribe_button"
         >
           Subscribe
@@ -120,7 +120,7 @@ export default function MyStreakPage() {
         className="absolute inset-0 pointer-events-none max-w-[430px] mx-auto"
         style={{
           background:
-            "radial-gradient(ellipse 80% 40% at 50% 0%, oklch(0.22 0.04 var(--energy-h) / 0.22) 0%, transparent 60%)",
+            "radial-gradient(ellipse 80% 40% at 50% 0%, oklch(var(--a22) 0.04 var(--energy-h) / 0.22) 0%, transparent 60%)",
         }}
       />
 
@@ -188,8 +188,8 @@ export default function MyStreakPage() {
           <div
             className="rounded-2xl p-3.5 text-center"
             style={{
-              background: "oklch(0.16 0.01 var(--neutral-hue))",
-              border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.6)",
+              background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
+              border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.6)",
             }}
             data-ocid="my-streak.stat.year_days"
           >
@@ -203,8 +203,8 @@ export default function MyStreakPage() {
           <div
             className="rounded-2xl p-3.5 text-center"
             style={{
-              background: "oklch(0.16 0.01 var(--neutral-hue))",
-              border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.6)",
+              background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
+              border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.6)",
             }}
             data-ocid="my-streak.stat.best_exercise"
           >
@@ -237,8 +237,8 @@ export default function MyStreakPage() {
             <div
               className="rounded-2xl p-3.5 text-center mb-4"
               style={{
-                background: "oklch(0.16 0.01 var(--neutral-hue))",
-                border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.6)",
+                background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
+                border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.6)",
               }}
               data-ocid="my-streak.stat.longest"
             >
@@ -274,7 +274,7 @@ export default function MyStreakPage() {
                   >
                     <ChevronLeft className="w-3.5 h-3.5" />
                   </button>
-                  <span className="text-xs font-display font-bold text-white/70 w-24 text-center">
+                  <span className="text-xs font-display font-bold text-ink/70 w-24 text-center">
                     {monthLabel}
                   </span>
                   <button
@@ -291,8 +291,8 @@ export default function MyStreakPage() {
               <div
                 className="rounded-2xl p-3"
                 style={{
-                  background: "oklch(0.16 0.01 var(--neutral-hue))",
-                  border: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.5)",
+                  background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
+                  border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.5)",
                 }}
               >
                 <div className="grid grid-cols-7 gap-1.5 mb-1.5">
@@ -314,14 +314,14 @@ export default function MyStreakPage() {
                         background: !day.inMonth
                           ? "transparent"
                           : day.intensity === "full"
-                            ? "oklch(var(--energy))"
+                            ? "oklch(var(--energy-fill))"
                             : day.intensity === "light"
                               ? "oklch(var(--energy) / 0.35)"
-                              : "oklch(0.2 0.012 var(--neutral-hue))",
+                              : "oklch(var(--s20) 0.012 var(--neutral-hue))",
                         color:
                           day.inMonth && day.intensity === "full"
-                            ? "oklch(0.08 0.005 var(--neutral-hue))"
-                            : "oklch(0.55 0.008 var(--neutral-hue))",
+                            ? "oklch(var(--t08) 0.005 var(--neutral-hue))"
+                            : "oklch(var(--t55) 0.008 var(--neutral-hue))",
                         opacity: day.inMonth ? 1 : 0.12,
                       }}
                     >
@@ -333,14 +333,14 @@ export default function MyStreakPage() {
                   <span className="flex items-center gap-1 text-xs text-muted-foreground">
                     <span
                       className="w-2.5 h-2.5 rounded-sm inline-block"
-                      style={{ background: "oklch(var(--energy) / 0.35)" }}
+                      style={{ background: "oklch(var(--energy-fill) / 0.35)" }}
                     />
                     short
                   </span>
                   <span className="flex items-center gap-1 text-xs text-muted-foreground">
                     <span
                       className="w-2.5 h-2.5 rounded-sm inline-block"
-                      style={{ background: "oklch(var(--energy))" }}
+                      style={{ background: "oklch(var(--energy-fill))" }}
                     />
                     long
                   </span>
@@ -357,9 +357,9 @@ export default function MyStreakPage() {
                 <div
                   className="rounded-2xl overflow-hidden"
                   style={{
-                    background: "oklch(0.16 0.01 var(--neutral-hue))",
+                    background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
                     border:
-                      "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.5)",
+                      "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.5)",
                   }}
                 >
                   {weeklyLog.map((w, i) => (
@@ -369,7 +369,7 @@ export default function MyStreakPage() {
                       style={{
                         borderBottom:
                           i < weeklyLog.length - 1
-                            ? "1px solid oklch(0.22 0.01 var(--neutral-hue) / 0.5)"
+                            ? "1px solid oklch(var(--b22) 0.01 var(--neutral-hue) / 0.5)"
                             : "none",
                       }}
                       data-ocid={`my-streak.weekly_log.item.${i + 1}`}
@@ -392,7 +392,7 @@ export default function MyStreakPage() {
                         style={{
                           color: w.goalMet
                             ? "oklch(var(--success))"
-                            : "oklch(0.55 0.008 var(--neutral-hue))",
+                            : "oklch(var(--t55) 0.008 var(--neutral-hue))",
                         }}
                       >
                         {w.daysTrained}/{streak.weeklyGoal}{" "}
@@ -405,9 +405,9 @@ export default function MyStreakPage() {
                 <div
                   className="rounded-2xl px-5 py-8 text-center"
                   style={{
-                    background: "oklch(0.16 0.01 var(--neutral-hue))",
+                    background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
                     border:
-                      "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.4)",
+                      "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.4)",
                   }}
                 >
                   <p className="text-xs text-muted-foreground font-body">

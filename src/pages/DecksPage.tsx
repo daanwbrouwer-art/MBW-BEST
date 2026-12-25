@@ -27,7 +27,7 @@ const DIFFICULTIES: DeckDifficulty[] = ["Beginner", "Advanced", "Pro"];
 
 /** GREEN accent for the Beginner badge per spec. */
 const DIFFICULTY_COLOR: Record<DeckDifficulty, string> = {
-  Beginner: "oklch(0.72 0.19 145)",
+  Beginner: "oklch(var(--t72) 0.19 145)",
   Advanced: "oklch(var(--prestige))",
   Pro: "oklch(var(--energy))",
 };
@@ -95,7 +95,7 @@ export default function DecksPage() {
         className="pointer-events-none fixed inset-0 max-w-[430px] mx-auto"
         style={{
           background:
-            "radial-gradient(ellipse 80% 40% at 50% 0%, oklch(0.22 0.04 var(--primary-h) / 0.18) 0%, transparent 65%)",
+            "radial-gradient(ellipse 80% 40% at 50% 0%, oklch(var(--a22) 0.04 var(--primary-h) / 0.18) 0%, transparent 65%)",
         }}
       />
 
@@ -143,7 +143,7 @@ export default function DecksPage() {
           <div className="flex items-center gap-2 mb-4">
             <Zap
               className="w-3.5 h-3.5"
-              style={{ color: "oklch(0.72 0.19 145)" }}
+              style={{ color: "oklch(var(--t72) 0.19 145)" }}
             />
             <h2 className="font-display font-bold text-sm text-foreground uppercase tracking-widest">
               Difficulty
@@ -266,14 +266,14 @@ function DifficultyCard({
       className="relative w-full overflow-hidden rounded-3xl border text-left transition-smooth"
       style={{
         background: proPreviewLocked
-          ? "#141414"
+          ? "oklch(var(--s19) 0 0)"
           : effectiveLocked
-            ? "oklch(0.14 0.01 var(--neutral-hue))"
-            : "oklch(0.16 0.012 var(--neutral-hue))",
+            ? "oklch(var(--s14) 0.01 var(--neutral-hue))"
+            : "oklch(var(--s16) 0.012 var(--neutral-hue))",
         borderColor: proPreviewLocked
           ? "oklch(var(--primary) / 0.22)"
           : effectiveLocked
-            ? "oklch(0.28 0.01 var(--neutral-hue) / 0.5)"
+            ? "oklch(var(--b28) 0.01 var(--neutral-hue) / 0.5)"
             : borderWithOpacity,
         boxShadow: effectiveLocked ? "none" : `0 4px 24px ${glowWithOpacity}`,
       }}
@@ -283,13 +283,13 @@ function DifficultyCard({
         <>
           <div
             className="absolute inset-0 z-10 rounded-3xl pointer-events-none"
-            style={{ background: "oklch(0.08 0.005 var(--neutral-hue) / 0.4)" }}
+            style={{ background: "oklch(var(--s08) 0.005 var(--neutral-hue) / 0.4)" }}
           />
           <div
             className="absolute top-3 right-3 z-20 w-7 h-7 rounded-full flex items-center justify-center"
             style={{
-              background: "oklch(0.3 0.01 var(--neutral-hue) / 0.6)",
-              border: "1px solid oklch(0.4 0.01 var(--neutral-hue) / 0.6)",
+              background: "oklch(var(--s30) 0.01 var(--neutral-hue) / 0.6)",
+              border: "1px solid oklch(var(--b40) 0.01 var(--neutral-hue) / 0.6)",
             }}
             data-ocid="decks.difficulty.locked_icon"
           >
@@ -306,13 +306,13 @@ function DifficultyCard({
             className="absolute inset-0 z-10 pointer-events-none"
             style={{
               background:
-                "linear-gradient(to bottom, transparent 40%, oklch(0 0 0 / 0.5) 100%)",
+                "linear-gradient(to bottom, transparent 40%, oklch(0 0 0 / calc(0.5 * var(--shade))) 100%)",
             }}
           />
           <div
             className="absolute top-3 right-3 z-20 w-7 h-7 rounded-full flex items-center justify-center"
             style={{
-              background: "oklch(var(--primary) / 0.15)",
+              background: "oklch(var(--primary-fill) / 0.15)",
               border: "1px solid oklch(var(--primary) / 0.35)",
             }}
             data-ocid="decks.difficulty.pro_lock_icon"
@@ -330,7 +330,7 @@ function DifficultyCard({
           className="w-1 self-stretch rounded-full shrink-0"
           style={{
             background: effectiveLocked
-              ? "oklch(0.28 0.01 var(--neutral-hue))"
+              ? "oklch(var(--s28) 0.01 var(--neutral-hue))"
               : accentColor,
           }}
         />
@@ -341,8 +341,8 @@ function DifficultyCard({
               className="font-display font-black text-lg leading-tight"
               style={{
                 color: effectiveLocked
-                  ? "oklch(0.5 0.01 var(--neutral-hue))"
-                  : "oklch(0.96 0.01 var(--neutral-hue))",
+                  ? "oklch(var(--t50) 0.01 var(--neutral-hue))"
+                  : "oklch(var(--t96) 0.01 var(--neutral-hue))",
               }}
             >
               {DECK_DIFFICULTY_LABEL[difficulty]}
@@ -352,7 +352,7 @@ function DifficultyCard({
               <span
                 className="px-2 py-0.5 rounded-full text-xs font-display font-black tracking-widest uppercase"
                 style={{
-                  background: "oklch(var(--highlight) / 0.15)",
+                  background: "oklch(var(--highlight-fill) / 0.15)",
                   color: "oklch(var(--highlight))",
                   border: "1px solid oklch(var(--highlight) / 0.35)",
                 }}
@@ -374,7 +374,7 @@ function DifficultyCard({
           {effectiveLocked && (
             <p
               className="text-xs font-display font-bold uppercase tracking-wide mb-1"
-              style={{ color: "oklch(0.55 0.008 var(--neutral-hue))" }}
+              style={{ color: "oklch(var(--t55) 0.008 var(--neutral-hue))" }}
               data-ocid="decks.difficulty.locked_label"
             >
               {comingSoon ? "Coming soon" : "Register free to unlock"}
@@ -384,8 +384,8 @@ function DifficultyCard({
             className="text-sm font-body"
             style={{
               color: effectiveLocked
-                ? "oklch(0.4 0.008 var(--neutral-hue))"
-                : "oklch(0.6 0.01 var(--neutral-hue))",
+                ? "oklch(var(--t40) 0.008 var(--neutral-hue))"
+                : "oklch(var(--t60) 0.01 var(--neutral-hue))",
             }}
           >
             {comingSoon
@@ -395,7 +395,7 @@ function DifficultyCard({
           {!comingSoon && equipment && (
             <p
               className="text-xs font-body mt-1.5"
-              style={{ color: "oklch(0.7 0.01 var(--neutral-hue))" }}
+              style={{ color: "oklch(var(--t70) 0.01 var(--neutral-hue))" }}
               data-ocid="decks.difficulty.equipment"
             >
               {equipment.length
@@ -406,7 +406,7 @@ function DifficultyCard({
           {difficulty === "Advanced" && !effectiveLocked && (
             <p
               className="text-xs font-body italic mt-1.5"
-              style={{ color: "oklch(0.55 0.01 var(--neutral-hue))" }}
+              style={{ color: "oklch(var(--t55) 0.01 var(--neutral-hue))" }}
               data-ocid="decks.difficulty.path_to_pro"
             >
               Master this deck and you'll be ready for Pro.
@@ -480,17 +480,17 @@ function UpgradeModal({
         onClick={(e) => e.stopPropagation()}
         className="w-full max-w-[420px] rounded-3xl overflow-hidden"
         style={{
-          background: "oklch(0.14 0.012 var(--neutral-hue))",
+          background: "oklch(var(--s14) 0.012 var(--neutral-hue))",
           border: "1px solid oklch(var(--prestige) / 0.25)",
           boxShadow:
-            "0 -4px 60px oklch(var(--prestige) / 0.12), 0 20px 60px oklch(0 0 0 / 0.6)",
+            "0 -4px 60px oklch(var(--prestige-fill) / 0.12), 0 20px 60px oklch(0 0 0 / calc(0.6 * var(--shade)))",
         }}
       >
         <div
           className="h-1 w-full"
           style={{
             background:
-              "linear-gradient(90deg, transparent, oklch(var(--prestige)), oklch(var(--primary)), transparent)",
+              "linear-gradient(90deg, transparent, oklch(var(--prestige-fill)), oklch(var(--primary-fill)), transparent)",
           }}
         />
         <div className="px-6 pt-6 pb-7">
@@ -500,7 +500,7 @@ function UpgradeModal({
                 className="w-10 h-10 rounded-2xl flex items-center justify-center"
                 style={{
                   background:
-                    "linear-gradient(135deg, oklch(var(--prestige) / 0.2), oklch(var(--prestige) / 0.1))",
+                    "linear-gradient(135deg, oklch(var(--prestige-fill) / 0.2), oklch(var(--prestige-fill) / 0.1))",
                   border: "1px solid oklch(var(--prestige) / 0.3)",
                 }}
               >
@@ -530,9 +530,9 @@ function UpgradeModal({
               className="w-full h-12 rounded-2xl font-display font-black text-sm tracking-widest uppercase transition-smooth"
               style={{
                 background:
-                  "linear-gradient(135deg, oklch(var(--prestige)), oklch(var(--prestige)))",
-                color: "oklch(0.12 0.01 60)",
-                boxShadow: "0 4px 20px oklch(var(--prestige) / 0.3)",
+                  "linear-gradient(135deg, oklch(var(--prestige-fill)), oklch(var(--prestige-fill)))",
+                color: "oklch(var(--t12) 0.01 60)",
+                boxShadow: "0 4px 20px oklch(var(--prestige-fill) / 0.3)",
               }}
               data-ocid="decks.upgrade.confirm_button"
             >

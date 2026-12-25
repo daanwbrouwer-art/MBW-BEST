@@ -83,6 +83,7 @@ export function GoogleSignInButton({ ocid }: { ocid: string }) {
         className="w-full h-14 rounded-full flex items-center justify-center gap-3 font-display font-bold text-sm tracking-wide transition-smooth hover:opacity-90 active:scale-[0.98]"
         style={{
           background: "oklch(0.96 0.002 var(--neutral-hue))",
+        border: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.5)",
           color: "oklch(0.16 0.01 var(--neutral-hue))",
         }}
         data-ocid={ocid}

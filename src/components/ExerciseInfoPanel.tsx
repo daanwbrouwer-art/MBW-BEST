@@ -3786,11 +3786,11 @@ export function ExerciseInfoPanel({
 
   const difficultyColor =
     effective?.difficulty === "Beginner"
-      ? "oklch(0.75 0.18 145)"
+      ? "oklch(var(--t75) 0.18 145)"
       : effective?.difficulty === "Intermediate"
         ? "oklch(var(--prestige))"
         : effective?.difficulty === "Advanced"
-          ? "oklch(0.68 0.24 25)"
+          ? "oklch(var(--t68) 0.24 25)"
           : "oklch(var(--primary))";
 
   return (
@@ -3825,9 +3825,9 @@ export function ExerciseInfoPanel({
               "md:w-[340px] md:max-w-[340px] md:right-0 md:inset-y-0",
             )}
             style={{
-              background: "oklch(0.11 0.015 var(--neutral-hue))",
-              borderLeft: "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.6)",
-              boxShadow: "-16px 0 60px oklch(0 0 0 / 0.55)",
+              background: "oklch(var(--s11) 0.015 var(--neutral-hue))",
+              borderLeft: "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.6)",
+              boxShadow: "-16px 0 60px oklch(0 0 0 / calc(0.55 * var(--shade)))",
             }}
             data-ocid="workout-session.exercise_info_panel"
           >
@@ -3836,7 +3836,7 @@ export function ExerciseInfoPanel({
               className="flex items-start justify-between px-5 pt-12 pb-4"
               style={{
                 borderBottom:
-                  "1px solid oklch(0.22 0.01 var(--neutral-hue) / 0.5)",
+                  "1px solid oklch(var(--b22) 0.01 var(--neutral-hue) / 0.5)",
               }}
             >
               <div className="flex-1 min-w-0 pr-3">
@@ -3853,10 +3853,10 @@ export function ExerciseInfoPanel({
               <button
                 type="button"
                 onClick={onClose}
-                className="w-9 h-9 shrink-0 rounded-xl flex items-center justify-center text-white/60 hover:text-white transition-colors duration-200"
+                className="w-9 h-9 shrink-0 rounded-xl flex items-center justify-center text-ink/60 hover:text-ink transition-colors duration-200"
                 style={{
-                  background: "oklch(0.18 0.01 var(--neutral-hue))",
-                  border: "1px solid oklch(0.28 0.01 var(--neutral-hue) / 0.5)",
+                  background: "oklch(var(--s18) 0.01 var(--neutral-hue))",
+                  border: "1px solid oklch(var(--b28) 0.01 var(--neutral-hue) / 0.5)",
                 }}
                 aria-label="Close exercise info"
                 data-ocid="workout-session.exercise_info_close_button"
@@ -3879,7 +3879,7 @@ export function ExerciseInfoPanel({
                       borderTopColor: "transparent",
                     }}
                   />
-                  <p className="text-xs text-white/50 font-body uppercase tracking-widest">
+                  <p className="text-xs text-ink/50 font-body uppercase tracking-widest">
                     Loading...
                   </p>
                 </div>
@@ -3890,7 +3890,7 @@ export function ExerciseInfoPanel({
                   className="flex flex-col items-center justify-center gap-3 py-12 text-center"
                   data-ocid="workout-session.exercise_info_empty_state"
                 >
-                  <p className="text-sm text-white/50 font-body">
+                  <p className="text-sm text-ink/50 font-body">
                     No description available for this exercise yet.
                   </p>
                 </div>
@@ -3914,7 +3914,7 @@ export function ExerciseInfoPanel({
                           key={muscle}
                           className="text-xs font-display font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg"
                           style={{
-                            background: "oklch(var(--primary) / 0.12)",
+                            background: "oklch(var(--primary-fill) / 0.12)",
                             border: "1px solid oklch(var(--primary) / 0.3)",
                             color: "oklch(var(--primary))",
                           }}
@@ -3941,9 +3941,9 @@ export function ExerciseInfoPanel({
                   <div
                     className="rounded-2xl p-4"
                     style={{
-                      background: "oklch(0.16 0.01 var(--neutral-hue))",
+                      background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
                       border:
-                        "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.5)",
+                        "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.5)",
                     }}
                   >
                     <p
@@ -3952,7 +3952,7 @@ export function ExerciseInfoPanel({
                     >
                       How to perform
                     </p>
-                    <p className="text-sm font-body text-white/80 leading-relaxed">
+                    <p className="text-sm font-body text-ink/80 leading-relaxed">
                       {effective.description}
                     </p>
                   </div>
@@ -3962,9 +3962,9 @@ export function ExerciseInfoPanel({
                     <div
                       className="rounded-2xl p-4"
                       style={{
-                        background: "oklch(0.16 0.01 var(--neutral-hue))",
+                        background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
                         border:
-                          "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.5)",
+                          "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.5)",
                       }}
                     >
                       <p
@@ -3979,13 +3979,13 @@ export function ExerciseInfoPanel({
                             <span
                               className="shrink-0 w-5 h-5 rounded-full flex items-center justify-center text-xs font-display font-black mt-0.5"
                               style={{
-                                background: "oklch(var(--primary) / 0.15)",
+                                background: "oklch(var(--primary-fill) / 0.15)",
                                 color: "oklch(var(--primary))",
                               }}
                             >
                               {i + 1}
                             </span>
-                            <span className="text-sm font-body text-white/80 leading-snug">
+                            <span className="text-sm font-body text-ink/80 leading-snug">
                               {point}
                             </span>
                           </li>
@@ -3998,26 +3998,26 @@ export function ExerciseInfoPanel({
                   <div
                     className="rounded-2xl p-4 flex items-center gap-3"
                     style={{
-                      background: "oklch(0.16 0.01 var(--neutral-hue))",
+                      background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
                       border:
-                        "1px solid oklch(0.26 0.01 var(--neutral-hue) / 0.5)",
+                        "1px solid oklch(var(--b26) 0.01 var(--neutral-hue) / 0.5)",
                     }}
                   >
                     <div
                       className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
                       style={{
-                        background: "oklch(0.20 0.015 var(--neutral-hue))",
+                        background: "oklch(var(--s20) 0.015 var(--neutral-hue))",
                         border:
-                          "1px solid oklch(0.30 0.01 var(--neutral-hue) / 0.5)",
+                          "1px solid oklch(var(--b30) 0.01 var(--neutral-hue) / 0.5)",
                       }}
                     >
-                      <Video className="w-4 h-4 text-white/40" />
+                      <Video className="w-4 h-4 text-ink/40" />
                     </div>
                     <div>
-                      <p className="text-sm font-display font-bold text-white/50 uppercase tracking-wide">
+                      <p className="text-sm font-display font-bold text-ink/50 uppercase tracking-wide">
                         Video Tutorial
                       </p>
-                      <p className="text-xs font-body text-white/35 mt-0.5">
+                      <p className="text-xs font-body text-ink/35 mt-0.5">
                         Coming soon
                       </p>
                     </div>
