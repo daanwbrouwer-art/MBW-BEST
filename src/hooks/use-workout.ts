@@ -8079,7 +8079,7 @@ const DECK_EXERCISES: Record<
           imagePath: "/assets/exercises/mbw_logo.webp",
           comboList: [
             { reps: 3, exerciseName: "Muscle-Up Attempt", imagePath: "/assets/exercises/decks/female_fb_pro_muscle_up.webp", eachLeg: false },
-            { reps: 3, exerciseName: "Clapping Push-up", eachLeg: false },
+            { reps: 3, exerciseName: "Clapping Push-up", imagePath: "/assets/exercises/decks/female_fb_pro_clapping_push_up.webp", eachLeg: false },
             { reps: 3, exerciseName: "Pistol Squat", imagePath: "/assets/exercises/decks/female_fb_pro_pistol_squat.webp", eachLeg: true },
             { reps: 3, exerciseName: "Handstand Push-up", imagePath: "/assets/exercises/decks/female_ub_adv_handstand_push_up.webp", eachLeg: false },
           ],

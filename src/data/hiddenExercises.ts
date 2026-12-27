@@ -41,7 +41,6 @@ export const HIDDEN_EXERCISES: Record<Gender, ReadonlySet<string>> = {
     "Lateral Shuffle",
     "Spider-Man Push-up",
     "Explosive Pull-up",
-    "Clapping Push-up",
     "Plyometric Push-up",
     "Archer Plyometric Push-up",
     "Max Clapping Push-ups",

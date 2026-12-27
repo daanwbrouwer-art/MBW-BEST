@@ -566,7 +566,7 @@ export const FEMALE_FULL_BODY_PRO_ASSETS = {
   burpeeChinUp: "/assets/exercises/burpee chin up pro.webp",
   explosivePullUp: COMING_SOON_ILLUSTRATION,
   muscleUp: "/assets/exercises/muscle up.webp",
-  clappingPushUp: COMING_SOON_ILLUSTRATION,
+  clappingPushUp: "/assets/exercises/decks/female_fb_pro_clapping_push_up.webp",
   plyoPushUp: COMING_SOON_ILLUSTRATION,
   archerPushUp: COMING_SOON_ILLUSTRATION,
   pistolSquat: "/assets/exercises/pistol squat pro fullbody.webp",
