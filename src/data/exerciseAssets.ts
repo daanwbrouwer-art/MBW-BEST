@@ -220,7 +220,7 @@ export const FEMALE_LOWER_BODY_BEGINNER_ASSETS = {
   // No dedicated female art delivered yet for these three — was silently
   // reusing a male-illustrated generic asset before, now honest about it.
   normalSquat: COMING_SOON_ILLUSTRATION,
-  reverseLunge: "/assets/exercises/female lunge.webp",
+  reverseLunge: "/assets/exercises/decks/female_lb_beg_reverse_lunge.webp",
   forwardLunge: "/assets/exercises/female lunge.webp",
   sumoSquat: "/assets/exercises/female sumo squat.webp",
   narrowSquat: "/assets/exercises/narrow squat.webp",
@@ -475,24 +475,25 @@ export const FEMALE_CORE_ADVANCED_ASSETS = {
  */
 export const FEMALE_CORE_PRO_ASSETS = {
   // Dragon flag family
-  dragonFlagNegative: COMING_SOON_ILLUSTRATION,
-  dragonFlag: COMING_SOON_ILLUSTRATION,
-  tuckDragonFlag: COMING_SOON_ILLUSTRATION,
+  dragonFlagNegative: "/assets/exercises/decks/female_core_pro_dragon_flag_negative.webp",
+  dragonFlag: "/assets/exercises/decks/female_core_pro_dragon_flag.webp",
+  tuckDragonFlag: "/assets/exercises/decks/female_core_pro_tuck_dragon_flag.webp",
   // Front lever & windshield wipers
-  frontLever: COMING_SOON_ILLUSTRATION,
-  windshieldWipers: COMING_SOON_ILLUSTRATION,
+  frontLever: "/assets/exercises/decks/female_core_pro_front_lever.webp",
+  windshieldWipersTuck: "/assets/exercises/decks/female_core_pro_wipers_tuck.webp",
+  windshieldWipers: "/assets/exercises/decks/female_core_pro_wipers_straight.webp",
   toesToBar: "/assets/exercises/toes to bar.webp",
   // Planche family
-  plancheLean: COMING_SOON_ILLUSTRATION,
-  tuckPlanche: COMING_SOON_ILLUSTRATION,
-  straddlePlanche: COMING_SOON_ILLUSTRATION,
-  hangingLHold: COMING_SOON_ILLUSTRATION,
+  plancheLean: "/assets/exercises/decks/female_core_pro_planche_lean.webp",
+  tuckPlanche: "/assets/exercises/decks/female_core_pro_tuck_planche.webp",
+  straddlePlanche: "/assets/exercises/decks/female_core_pro_straddle_planche.webp",
+  hangingLHold: "/assets/exercises/decks/female_core_pro_hanging_l_hold.webp",
   // Side plank & copenhagen
-  hollowBodyPlancheRock: COMING_SOON_ILLUSTRATION,
-  sidePlankHipDip: COMING_SOON_ILLUSTRATION,
-  copenhagenPlank: COMING_SOON_ILLUSTRATION,
-  humanFlagAttempt: COMING_SOON_ILLUSTRATION,
-  starSidePlank: COMING_SOON_ILLUSTRATION,
+  hollowBodyPlancheRock: "/assets/exercises/decks/female_core_pro_planche_rock.webp",
+  sidePlankHipDip: "/assets/exercises/decks/female_core_pro_side_plank_hip_dip.webp",
+  copenhagenPlank: "/assets/exercises/decks/female_core_pro_copenhagen_plank.webp",
+  humanFlagAttempt: "/assets/exercises/decks/female_core_pro_human_flag.webp",
+  starSidePlank: "/assets/exercises/decks/female_core_pro_star_side_plank.webp",
   // Joker combo
   jokerCombo: COMING_SOON_ILLUSTRATION,
   // Face cards (shared global images)
@@ -1131,6 +1132,18 @@ const EXERCISE_ILLUSTRATION_MAP: Array<[string[], string]> = [
  * Body entries fall back to the same shared assets as the male map.
  */
 const FEMALE_EXERCISE_ILLUSTRATION_MAP: Array<[string[], string]> = [
+  // Names that contain a shorter name further down, so they must come first.
+  [["tuck dragon flag"], FEMALE_CORE_PRO_ASSETS.tuckDragonFlag],
+  [["windshield wipers tuck"], FEMALE_CORE_PRO_ASSETS.windshieldWipersTuck],
+  [["straddle planche"], FEMALE_CORE_PRO_ASSETS.straddlePlanche],
+  [["hollow body planche rock"], FEMALE_CORE_PRO_ASSETS.hollowBodyPlancheRock],
+  [["hanging lhold", "hanging l hold"], FEMALE_CORE_PRO_ASSETS.hangingLHold],
+  [["star side plank"], FEMALE_CORE_PRO_ASSETS.starSidePlank],
+  [["side plank with hip dip"], FEMALE_CORE_PRO_ASSETS.sidePlankHipDip],
+  [["reverse lunge"], "/assets/exercises/decks/female_lb_beg_reverse_lunge.webp"],
+  [["hollow body rock"], "/assets/exercises/decks/female_core_adv_hollow_body_rock.webp"],
+  [["bear crawl hold"], "/assets/exercises/decks/female_core_beg_bear_crawl_hold.webp"],
+  [["burpee hold"], "/assets/exercises/decks/female_fb_beg_burpee_hold.webp"],
   // ── Upper Body — Pro (female-specific assets) ───────────────────────────────
   // Most-specific Pro names are listed FIRST so they win over the
   // advanced/beginner/generic push-up, dip, pull-up, and handstand fallbacks
@@ -2295,6 +2308,7 @@ const FEMALE_EXERCISE_ILLUSTRATION_MAP: Array<[string[], string]> = [
  * Anything not covered here falls through to EXERCISE_ILLUSTRATION_MAP.
  */
 const MALE_EXERCISE_ILLUSTRATION_MAP: Array<[string[], string]> = [
+  [["close grip pull"], "/assets/exercises/decks/male_ub_pro_close_grip_pull_up.webp"],
   // ── Core — Beginner (male-specific assets) ──────────────────────────────────
   // Joker Combo (Core Beginner Male) — before generic joker/combo
   [

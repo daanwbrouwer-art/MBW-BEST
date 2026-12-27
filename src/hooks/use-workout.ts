@@ -2630,19 +2630,19 @@ const DECK_EXERCISES: Record<
               },
               10: {
                 exerciseName: "Reverse Lunge",
-                imagePath: "/assets/exercises/female lunge.webp",
+                imagePath: "/assets/exercises/decks/female_lb_beg_reverse_lunge.webp",
                 eachLeg: true,
                 specialInstruction: "Slow and deep",
               },
               11: {
                 exerciseName: "Reverse Lunge",
-                imagePath: "/assets/exercises/female lunge.webp",
+                imagePath: "/assets/exercises/decks/female_lb_beg_reverse_lunge.webp",
                 eachLeg: true,
                 specialInstruction: "Slow and deep",
               },
               12: {
                 exerciseName: "Reverse Lunge",
-                imagePath: "/assets/exercises/female lunge.webp",
+                imagePath: "/assets/exercises/decks/female_lb_beg_reverse_lunge.webp",
                 eachLeg: true,
                 specialInstruction: "Slow and deep",
               },
@@ -2732,22 +2732,22 @@ const DECK_EXERCISES: Record<
             cardMap: {
               2: {
                 exerciseName: "Reverse Lunge",
-                imagePath: "/assets/exercises/female lunge.webp",
+                imagePath: "/assets/exercises/decks/female_lb_beg_reverse_lunge.webp",
                 eachLeg: true,
               },
               3: {
                 exerciseName: "Reverse Lunge",
-                imagePath: "/assets/exercises/female lunge.webp",
+                imagePath: "/assets/exercises/decks/female_lb_beg_reverse_lunge.webp",
                 eachLeg: true,
               },
               4: {
                 exerciseName: "Reverse Lunge",
-                imagePath: "/assets/exercises/female lunge.webp",
+                imagePath: "/assets/exercises/decks/female_lb_beg_reverse_lunge.webp",
                 eachLeg: true,
               },
               5: {
                 exerciseName: "Reverse Lunge",
-                imagePath: "/assets/exercises/female lunge.webp",
+                imagePath: "/assets/exercises/decks/female_lb_beg_reverse_lunge.webp",
                 eachLeg: true,
               },
               6: {
@@ -2875,7 +2875,7 @@ const DECK_EXERCISES: Record<
               exerciseName: "Single-Leg Glute Bridge", imagePath: "/assets/exercises/decks/female_lb_beg_single_leg_glute_bridge.webp",
               eachSide: true,
             },
-            { reps: 10, exerciseName: "Reverse Lunge", imagePath: "/assets/exercises/female lunge.webp", eachSide: true },
+            { reps: 10, exerciseName: "Reverse Lunge", imagePath: "/assets/exercises/decks/female_lb_beg_reverse_lunge.webp", eachSide: true },
             { reps: 10, exerciseName: "Step-Up", imagePath: "/assets/exercises/decks/female_lb_beg_step_up.webp", eachSide: true },
           ],
         },
@@ -3179,42 +3179,42 @@ const DECK_EXERCISES: Record<
           Spades: {
             cardMap: {
               2: {
-                exerciseName: "Bulgarian Split Squat",
+                exerciseName: "Split Squat",
                 imagePath: "/assets/exercises/decks/female_lb_adv_bulgarian_split_squat.webp",
                 eachLeg: true,
               },
               3: {
-                exerciseName: "Bulgarian Split Squat",
+                exerciseName: "Split Squat",
                 imagePath: "/assets/exercises/decks/female_lb_adv_bulgarian_split_squat.webp",
                 eachLeg: true,
               },
               4: {
-                exerciseName: "Bulgarian Split Squat",
+                exerciseName: "Split Squat",
                 imagePath: "/assets/exercises/decks/female_lb_adv_bulgarian_split_squat.webp",
                 eachLeg: true,
               },
               5: {
-                exerciseName: "Bulgarian Split Squat",
+                exerciseName: "Split Squat",
                 imagePath: "/assets/exercises/decks/female_lb_adv_bulgarian_split_squat.webp",
                 eachLeg: true,
               },
               6: {
-                exerciseName: "Elevated Bulgarian Split Squat",
+                exerciseName: "Bulgarian Split Squat",
                 imagePath: "/assets/exercises/decks/female_lb_adv_elevated_bg_split_squat.webp",
                 eachLeg: true,
               },
               7: {
-                exerciseName: "Elevated Bulgarian Split Squat",
+                exerciseName: "Bulgarian Split Squat",
                 imagePath: "/assets/exercises/decks/female_lb_adv_elevated_bg_split_squat.webp",
                 eachLeg: true,
               },
               8: {
-                exerciseName: "Elevated Bulgarian Split Squat",
+                exerciseName: "Bulgarian Split Squat",
                 imagePath: "/assets/exercises/decks/female_lb_adv_elevated_bg_split_squat.webp",
                 eachLeg: true,
               },
               9: {
-                exerciseName: "Elevated Bulgarian Split Squat",
+                exerciseName: "Bulgarian Split Squat",
                 imagePath: "/assets/exercises/decks/female_lb_adv_elevated_bg_split_squat.webp",
                 eachLeg: true,
               },
@@ -3463,7 +3463,7 @@ const DECK_EXERCISES: Record<
           comboList: [
             {
               reps: 6,
-              exerciseName: "Bulgarian Split Squat", imagePath: "/assets/exercises/decks/female_lb_adv_bulgarian_split_squat.webp",
+              exerciseName: "Split Squat", imagePath: "/assets/exercises/decks/female_lb_adv_bulgarian_split_squat.webp",
               eachSide: true,
             },
             {
@@ -3947,22 +3947,22 @@ const DECK_EXERCISES: Record<
             cardMap: {
               2: {
                 exerciseName: "Assisted Shrimp Squat",
-                imagePath: "/assets/exercises/decks/female_lb_pro_shrimp_squat.webp",
+                imagePath: "/assets/exercises/decks/female_lb_pro_assisted_shrimp_squat.webp",
                 eachLeg: true,
               },
               3: {
                 exerciseName: "Assisted Shrimp Squat",
-                imagePath: "/assets/exercises/decks/female_lb_pro_shrimp_squat.webp",
+                imagePath: "/assets/exercises/decks/female_lb_pro_assisted_shrimp_squat.webp",
                 eachLeg: true,
               },
               4: {
                 exerciseName: "Assisted Shrimp Squat",
-                imagePath: "/assets/exercises/decks/female_lb_pro_shrimp_squat.webp",
+                imagePath: "/assets/exercises/decks/female_lb_pro_assisted_shrimp_squat.webp",
                 eachLeg: true,
               },
               5: {
                 exerciseName: "Assisted Shrimp Squat",
-                imagePath: "/assets/exercises/decks/female_lb_pro_shrimp_squat.webp",
+                imagePath: "/assets/exercises/decks/female_lb_pro_assisted_shrimp_squat.webp",
                 eachLeg: true,
               },
               6: {
@@ -4705,7 +4705,7 @@ const DECK_EXERCISES: Record<
             },
             queen: {
               exerciseName: "Bear Crawl Hold",
-              imagePath: "/assets/exercises/decks/female_fb_beg_bear_crawl.webp",
+              imagePath: "/assets/exercises/decks/female_core_beg_bear_crawl_hold.webp",
               isIsometric: true,
               holdSeconds: 30,
               specialInstruction:
@@ -5205,28 +5205,28 @@ const DECK_EXERCISES: Record<
               },
               6: {
                 exerciseName: "Hollow Body Rock",
-                imagePath: "/assets/exercises/decks/female_core_adv_hollow_body_hold.webp",
+                imagePath: "/assets/exercises/decks/female_core_adv_hollow_body_rock.webp",
                 reps: 10,
                 specialInstruction:
                   "rock body back and forth, arms and legs extended",
               },
               7: {
                 exerciseName: "Hollow Body Rock",
-                imagePath: "/assets/exercises/decks/female_core_adv_hollow_body_hold.webp",
+                imagePath: "/assets/exercises/decks/female_core_adv_hollow_body_rock.webp",
                 reps: 12,
                 specialInstruction:
                   "rock body back and forth, arms and legs extended",
               },
               8: {
                 exerciseName: "Hollow Body Rock",
-                imagePath: "/assets/exercises/decks/female_core_adv_hollow_body_hold.webp",
+                imagePath: "/assets/exercises/decks/female_core_adv_hollow_body_rock.webp",
                 reps: 14,
                 specialInstruction:
                   "rock body back and forth, arms and legs extended",
               },
               9: {
                 exerciseName: "Hollow Body Rock",
-                imagePath: "/assets/exercises/decks/female_core_adv_hollow_body_hold.webp",
+                imagePath: "/assets/exercises/decks/female_core_adv_hollow_body_rock.webp",
                 reps: 16,
                 specialInstruction:
                   "rock body back and forth, arms and legs extended",
@@ -5890,91 +5890,91 @@ const DECK_EXERCISES: Record<
             cardMap: {
               2: {
                 exerciseName: "Dragon Flag Negative",
-                imagePath: "/assets/exercises/dragon flag negative.webp",
+                imagePath: "/assets/exercises/decks/female_core_pro_dragon_flag_negative.webp",
                 reps: 3,
                 specialInstruction: "5-second descent",
               },
               3: {
                 exerciseName: "Dragon Flag Negative",
-                imagePath: "/assets/exercises/dragon flag negative.webp",
+                imagePath: "/assets/exercises/decks/female_core_pro_dragon_flag_negative.webp",
                 reps: 4,
                 specialInstruction: "5-second descent",
               },
               4: {
                 exerciseName: "Dragon Flag Negative",
-                imagePath: "/assets/exercises/dragon flag negative.webp",
+                imagePath: "/assets/exercises/decks/female_core_pro_dragon_flag_negative.webp",
                 reps: 5,
                 specialInstruction: "5-second descent",
               },
               5: {
                 exerciseName: "Dragon Flag Negative",
-                imagePath: "/assets/exercises/dragon flag negative.webp",
+                imagePath: "/assets/exercises/decks/female_core_pro_dragon_flag_negative.webp",
                 reps: 6,
                 specialInstruction: "5-second descent",
               },
               6: {
                 exerciseName: "Tuck Dragon Flag",
-                imagePath: "/assets/exercises/dragon flag.webp",
+                imagePath: "/assets/exercises/decks/female_core_pro_tuck_dragon_flag.webp",
                 reps: 4,
                 specialInstruction:
                   "knees tucked to chest, hold briefly at top",
               },
               7: {
                 exerciseName: "Tuck Dragon Flag",
-                imagePath: "/assets/exercises/dragon flag.webp",
+                imagePath: "/assets/exercises/decks/female_core_pro_tuck_dragon_flag.webp",
                 reps: 5,
                 specialInstruction:
                   "knees tucked to chest, hold briefly at top",
               },
               8: {
                 exerciseName: "Tuck Dragon Flag",
-                imagePath: "/assets/exercises/dragon flag.webp",
+                imagePath: "/assets/exercises/decks/female_core_pro_tuck_dragon_flag.webp",
                 reps: 6,
                 specialInstruction:
                   "knees tucked to chest, hold briefly at top",
               },
               9: {
                 exerciseName: "Tuck Dragon Flag",
-                imagePath: "/assets/exercises/dragon flag.webp",
+                imagePath: "/assets/exercises/decks/female_core_pro_tuck_dragon_flag.webp",
                 reps: 7,
                 specialInstruction:
                   "knees tucked to chest, hold briefly at top",
               },
               10: {
                 exerciseName: "Full Dragon Flag",
-                imagePath: "/assets/exercises/dragon flag.webp",
+                imagePath: "/assets/exercises/decks/female_core_pro_dragon_flag.webp",
                 reps: 3,
                 specialInstruction: "straight body, lower under control",
               },
               11: {
                 exerciseName: "Full Dragon Flag",
-                imagePath: "/assets/exercises/dragon flag.webp",
+                imagePath: "/assets/exercises/decks/female_core_pro_dragon_flag.webp",
                 reps: 4,
                 specialInstruction: "straight body, lower under control",
               },
               12: {
                 exerciseName: "Full Dragon Flag",
-                imagePath: "/assets/exercises/dragon flag.webp",
+                imagePath: "/assets/exercises/decks/female_core_pro_dragon_flag.webp",
                 reps: 5,
                 specialInstruction: "straight body, lower under control",
               },
             },
             queen: {
               exerciseName: "Front Lever Hold",
-              imagePath: "/assets/exercises/front lever.webp",
+              imagePath: "/assets/exercises/decks/female_core_pro_front_lever.webp",
               isIsometric: true,
               holdSeconds: 5,
               specialInstruction:
                 "Front Lever Hold, 5-second hold, tuck version acceptable.",
             },
-            defaultImagePath: "/assets/exercises/dragon flag.webp",
+            defaultImagePath: "/assets/exercises/decks/female_core_pro_dragon_flag.webp",
           },
           // Hearts — Windshield Wipers (pull-up bar)
           Hearts: {
             cardMap: {
               2: {
                 exerciseName: "Windshield Wipers Tuck",
-                imagePath: "/assets/exercises/windshield wipers.webp",
+                imagePath: "/assets/exercises/decks/female_core_pro_wipers_tuck.webp",
                 reps: 5,
                 eachSide: true,
                 specialInstruction:
@@ -5982,7 +5982,7 @@ const DECK_EXERCISES: Record<
               },
               3: {
                 exerciseName: "Windshield Wipers Tuck",
-                imagePath: "/assets/exercises/windshield wipers.webp",
+                imagePath: "/assets/exercises/decks/female_core_pro_wipers_tuck.webp",
                 reps: 6,
                 eachSide: true,
                 specialInstruction:
@@ -5990,7 +5990,7 @@ const DECK_EXERCISES: Record<
               },
               4: {
                 exerciseName: "Windshield Wipers Tuck",
-                imagePath: "/assets/exercises/windshield wipers.webp",
+                imagePath: "/assets/exercises/decks/female_core_pro_wipers_tuck.webp",
                 reps: 7,
                 eachSide: true,
                 specialInstruction:
@@ -5998,7 +5998,7 @@ const DECK_EXERCISES: Record<
               },
               5: {
                 exerciseName: "Windshield Wipers Tuck",
-                imagePath: "/assets/exercises/windshield wipers.webp",
+                imagePath: "/assets/exercises/decks/female_core_pro_wipers_tuck.webp",
                 reps: 8,
                 eachSide: true,
                 specialInstruction:
@@ -6006,7 +6006,7 @@ const DECK_EXERCISES: Record<
               },
               6: {
                 exerciseName: "Windshield Wipers Straight",
-                imagePath: "/assets/exercises/windshield wipers.webp",
+                imagePath: "/assets/exercises/decks/female_core_pro_wipers_straight.webp",
                 reps: 4,
                 eachSide: true,
                 specialInstruction:
@@ -6014,7 +6014,7 @@ const DECK_EXERCISES: Record<
               },
               7: {
                 exerciseName: "Windshield Wipers Straight",
-                imagePath: "/assets/exercises/windshield wipers.webp",
+                imagePath: "/assets/exercises/decks/female_core_pro_wipers_straight.webp",
                 reps: 5,
                 eachSide: true,
                 specialInstruction:
@@ -6022,7 +6022,7 @@ const DECK_EXERCISES: Record<
               },
               8: {
                 exerciseName: "Windshield Wipers Straight",
-                imagePath: "/assets/exercises/windshield wipers.webp",
+                imagePath: "/assets/exercises/decks/female_core_pro_wipers_straight.webp",
                 reps: 6,
                 eachSide: true,
                 specialInstruction:
@@ -6030,7 +6030,7 @@ const DECK_EXERCISES: Record<
               },
               9: {
                 exerciseName: "Windshield Wipers Straight",
-                imagePath: "/assets/exercises/windshield wipers.webp",
+                imagePath: "/assets/exercises/decks/female_core_pro_wipers_straight.webp",
                 reps: 7,
                 eachSide: true,
                 specialInstruction:
@@ -6057,86 +6057,86 @@ const DECK_EXERCISES: Record<
             },
             queen: {
               exerciseName: "Hanging L-hold",
-              imagePath: "/assets/exercises/hanging l hold.webp",
+              imagePath: "/assets/exercises/decks/female_core_pro_hanging_l_hold.webp",
               isIsometric: true,
               holdSeconds: 20,
               specialInstruction:
                 "Hanging L-hold, 20 seconds, legs extended at 90°.",
             },
-            defaultImagePath: "/assets/exercises/windshield wipers.webp",
+            defaultImagePath: "/assets/exercises/decks/female_core_pro_wipers_straight.webp",
           },
           // Diamonds — Planche Progression (floor)
           Diamonds: {
             cardMap: {
               2: {
                 exerciseName: "Planche Lean",
-                imagePath: "/assets/exercises/planche lean.webp",
+                imagePath: "/assets/exercises/decks/female_core_pro_planche_lean.webp",
                 isIsometric: true,
                 holdSeconds: 15,
                 specialInstruction: "lean shoulders forward over hands",
               },
               3: {
                 exerciseName: "Planche Lean",
-                imagePath: "/assets/exercises/planche lean.webp",
+                imagePath: "/assets/exercises/decks/female_core_pro_planche_lean.webp",
                 isIsometric: true,
                 holdSeconds: 20,
                 specialInstruction: "lean shoulders forward over hands",
               },
               4: {
                 exerciseName: "Planche Lean",
-                imagePath: "/assets/exercises/planche lean.webp",
+                imagePath: "/assets/exercises/decks/female_core_pro_planche_lean.webp",
                 isIsometric: true,
                 holdSeconds: 25,
                 specialInstruction: "lean shoulders forward over hands",
               },
               5: {
                 exerciseName: "Planche Lean",
-                imagePath: "/assets/exercises/planche lean.webp",
+                imagePath: "/assets/exercises/decks/female_core_pro_planche_lean.webp",
                 isIsometric: true,
                 holdSeconds: 30,
                 specialInstruction: "lean shoulders forward over hands",
               },
               6: {
                 exerciseName: "Tuck Planche Hold",
-                imagePath: "/assets/exercises/tuck planche.webp",
+                imagePath: "/assets/exercises/decks/female_core_pro_tuck_planche.webp",
                 isIsometric: true,
                 holdSeconds: 5,
               },
               7: {
                 exerciseName: "Tuck Planche Hold",
-                imagePath: "/assets/exercises/tuck planche.webp",
+                imagePath: "/assets/exercises/decks/female_core_pro_tuck_planche.webp",
                 isIsometric: true,
                 holdSeconds: 6,
               },
               8: {
                 exerciseName: "Tuck Planche Hold",
-                imagePath: "/assets/exercises/tuck planche.webp",
+                imagePath: "/assets/exercises/decks/female_core_pro_tuck_planche.webp",
                 isIsometric: true,
                 holdSeconds: 7,
               },
               9: {
                 exerciseName: "Tuck Planche Hold",
-                imagePath: "/assets/exercises/tuck planche.webp",
+                imagePath: "/assets/exercises/decks/female_core_pro_tuck_planche.webp",
                 isIsometric: true,
                 holdSeconds: 8,
               },
               10: {
                 exerciseName: "Straddle Planche Attempt",
-                imagePath: "/assets/exercises/tuck planche.webp",
+                imagePath: "/assets/exercises/decks/female_core_pro_straddle_planche.webp",
                 isIsometric: true,
                 holdSeconds: 3,
                 specialInstruction: "straddle legs, brief hold attempts",
               },
               11: {
                 exerciseName: "Straddle Planche Attempt",
-                imagePath: "/assets/exercises/tuck planche.webp",
+                imagePath: "/assets/exercises/decks/female_core_pro_straddle_planche.webp",
                 isIsometric: true,
                 holdSeconds: 4,
                 specialInstruction: "straddle legs, brief hold attempts",
               },
               12: {
                 exerciseName: "Straddle Planche Attempt",
-                imagePath: "/assets/exercises/tuck planche.webp",
+                imagePath: "/assets/exercises/decks/female_core_pro_straddle_planche.webp",
                 isIsometric: true,
                 holdSeconds: 5,
                 specialInstruction: "straddle legs, brief hold attempts",
@@ -6144,47 +6144,47 @@ const DECK_EXERCISES: Record<
             },
             queen: {
               exerciseName: "Hollow Body Planche Rock",
-              imagePath: "/assets/exercises/planche lean.webp",
+              imagePath: "/assets/exercises/decks/female_core_pro_planche_rock.webp",
               reps: 10,
               specialInstruction:
                 "Hollow Body Planche Rock, 10 controlled rocks, maintain hollow body.",
             },
-            defaultImagePath: "/assets/exercises/planche lean.webp",
+            defaultImagePath: "/assets/exercises/decks/female_core_pro_planche_lean.webp",
           },
           // Clubs — Side Plank & Human Flag (floor / post)
           Clubs: {
             cardMap: {
               2: {
                 exerciseName: "Side Plank with Hip Dip",
-                imagePath: "/assets/exercises/side plank hip dip.webp",
+                imagePath: "/assets/exercises/decks/female_core_pro_side_plank_hip_dip.webp",
                 reps: 8,
                 eachSide: true,
                 specialInstruction: "dip hips toward floor, each side",
               },
               3: {
                 exerciseName: "Side Plank with Hip Dip",
-                imagePath: "/assets/exercises/side plank hip dip.webp",
+                imagePath: "/assets/exercises/decks/female_core_pro_side_plank_hip_dip.webp",
                 reps: 10,
                 eachSide: true,
                 specialInstruction: "dip hips toward floor, each side",
               },
               4: {
                 exerciseName: "Side Plank with Hip Dip",
-                imagePath: "/assets/exercises/side plank hip dip.webp",
+                imagePath: "/assets/exercises/decks/female_core_pro_side_plank_hip_dip.webp",
                 reps: 12,
                 eachSide: true,
                 specialInstruction: "dip hips toward floor, each side",
               },
               5: {
                 exerciseName: "Side Plank with Hip Dip",
-                imagePath: "/assets/exercises/side plank hip dip.webp",
+                imagePath: "/assets/exercises/decks/female_core_pro_side_plank_hip_dip.webp",
                 reps: 14,
                 eachSide: true,
                 specialInstruction: "dip hips toward floor, each side",
               },
               6: {
                 exerciseName: "Copenhagen Plank",
-                imagePath: "/assets/exercises/copenhagen plank.webp",
+                imagePath: "/assets/exercises/decks/female_core_pro_copenhagen_plank.webp",
                 isIsometric: true,
                 holdSeconds: 5,
                 eachSide: true,
@@ -6192,7 +6192,7 @@ const DECK_EXERCISES: Record<
               },
               7: {
                 exerciseName: "Copenhagen Plank",
-                imagePath: "/assets/exercises/copenhagen plank.webp",
+                imagePath: "/assets/exercises/decks/female_core_pro_copenhagen_plank.webp",
                 isIsometric: true,
                 holdSeconds: 6,
                 eachSide: true,
@@ -6200,7 +6200,7 @@ const DECK_EXERCISES: Record<
               },
               8: {
                 exerciseName: "Copenhagen Plank",
-                imagePath: "/assets/exercises/copenhagen plank.webp",
+                imagePath: "/assets/exercises/decks/female_core_pro_copenhagen_plank.webp",
                 isIsometric: true,
                 holdSeconds: 7,
                 eachSide: true,
@@ -6208,7 +6208,7 @@ const DECK_EXERCISES: Record<
               },
               9: {
                 exerciseName: "Copenhagen Plank",
-                imagePath: "/assets/exercises/copenhagen plank.webp",
+                imagePath: "/assets/exercises/decks/female_core_pro_copenhagen_plank.webp",
                 isIsometric: true,
                 holdSeconds: 8,
                 eachSide: true,
@@ -6216,21 +6216,21 @@ const DECK_EXERCISES: Record<
               },
               10: {
                 exerciseName: "Human Flag Attempt",
-                imagePath: "/assets/exercises/human flag attempt.webp",
+                imagePath: "/assets/exercises/decks/female_core_pro_human_flag.webp",
                 isIsometric: true,
                 holdSeconds: 3,
                 specialInstruction: "max effort, hold as long as possible",
               },
               11: {
                 exerciseName: "Human Flag Attempt",
-                imagePath: "/assets/exercises/human flag attempt.webp",
+                imagePath: "/assets/exercises/decks/female_core_pro_human_flag.webp",
                 isIsometric: true,
                 holdSeconds: 4,
                 specialInstruction: "max effort, hold as long as possible",
               },
               12: {
                 exerciseName: "Human Flag Attempt",
-                imagePath: "/assets/exercises/human flag attempt.webp",
+                imagePath: "/assets/exercises/decks/female_core_pro_human_flag.webp",
                 isIsometric: true,
                 holdSeconds: 5,
                 specialInstruction: "max effort, hold as long as possible",
@@ -6238,20 +6238,20 @@ const DECK_EXERCISES: Record<
             },
             queen: {
               exerciseName: "Star Side Plank",
-              imagePath: "/assets/exercises/side plank hip dip.webp",
+              imagePath: "/assets/exercises/decks/female_core_pro_star_side_plank.webp",
               reps: 5,
               eachSide: true,
               specialInstruction:
                 "Star Side Plank, full side plank, raise top arm and leg simultaneously. 5 each side.",
             },
-            defaultImagePath: "/assets/exercises/side plank hip dip.webp",
+            defaultImagePath: "/assets/exercises/decks/female_core_pro_side_plank_hip_dip.webp",
           },
         },
         joker: {
           exerciseName: "Combo Finisher",
           imagePath: "/assets/exercises/combo finisher pro female.webp",
           comboList: [
-            { reps: 3, exerciseName: "Dragon Flag" },
+            { reps: 3, exerciseName: "Full Dragon Flag" },
             { reps: 5, exerciseName: "Windshield Wipers Straight" },
             { reps: 10, exerciseName: "Planche Lean" },
             { reps: 5, exerciseName: "Copenhagen Plank", eachSide: true },
@@ -6648,7 +6648,7 @@ const DECK_EXERCISES: Record<
             },
             queen: {
               exerciseName: "Burpee Hold",
-              imagePath: "/assets/exercises/decks/female_fb_beg_burpee.webp",
+              imagePath: "/assets/exercises/decks/female_fb_beg_burpee_hold.webp",
               reps: 5,
               specialInstruction: "5 sec hold in plank · 5 reps",
             },
@@ -7933,42 +7933,42 @@ const DECK_EXERCISES: Record<
           Diamonds: {
             cardMap: {
               2: {
-                exerciseName: "Bulgarian Split Squat",
+                exerciseName: "Split Squat",
                 imagePath: "/assets/exercises/decks/female_lb_adv_bulgarian_split_squat.webp",
                 eachLeg: true,
               },
               3: {
-                exerciseName: "Bulgarian Split Squat",
+                exerciseName: "Split Squat",
                 imagePath: "/assets/exercises/decks/female_lb_adv_bulgarian_split_squat.webp",
                 eachLeg: true,
               },
               4: {
-                exerciseName: "Bulgarian Split Squat",
+                exerciseName: "Split Squat",
                 imagePath: "/assets/exercises/decks/female_lb_adv_bulgarian_split_squat.webp",
                 eachLeg: true,
               },
               5: {
-                exerciseName: "Bulgarian Split Squat",
+                exerciseName: "Split Squat",
                 imagePath: "/assets/exercises/decks/female_lb_adv_bulgarian_split_squat.webp",
                 eachLeg: true,
               },
               6: {
-                exerciseName: "Elevated Bulgarian Split Squat",
+                exerciseName: "Bulgarian Split Squat",
                 imagePath: "/assets/exercises/decks/female_lb_adv_elevated_bg_split_squat.webp",
                 eachLeg: true,
               },
               7: {
-                exerciseName: "Elevated Bulgarian Split Squat",
+                exerciseName: "Bulgarian Split Squat",
                 imagePath: "/assets/exercises/decks/female_lb_adv_elevated_bg_split_squat.webp",
                 eachLeg: true,
               },
               8: {
-                exerciseName: "Elevated Bulgarian Split Squat",
+                exerciseName: "Bulgarian Split Squat",
                 imagePath: "/assets/exercises/decks/female_lb_adv_elevated_bg_split_squat.webp",
                 eachLeg: true,
               },
               9: {
-                exerciseName: "Elevated Bulgarian Split Squat",
+                exerciseName: "Bulgarian Split Squat",
                 imagePath: "/assets/exercises/decks/female_lb_adv_elevated_bg_split_squat.webp",
                 eachLeg: true,
               },

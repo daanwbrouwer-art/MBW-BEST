@@ -1152,25 +1152,6 @@ const LOCAL_EXERCISE_INFO: Record<string, LocalExerciseInfo> = {
     muscleGroups: ["Quads", "Glutes", "Hamstrings", "Core (Stability)"],
     difficulty: "Advanced",
   },
-  "elevated bulgarian split squat": {
-    exerciseName: "Elevated Bulgarian Split Squat",
-    description:
-      "Set up like a standard Bulgarian Split Squat, but place the front foot on a small plate or low riser so the back knee can travel below the level of the front foot at the bottom of the rep. The extra range of motion increases the stretch on the rear-leg hip flexor and the load on the front-leg glute. Descend slowly until the back knee grazes the floor, pause for a beat at the bottom, then press back up through the front heel. Balance is the limiting factor, pick a fixed gaze point and brace hard.",
-    keyPoints: [
-      "Front foot on a low plate or riser",
-      "Back knee travels below the front foot at the bottom",
-      "Pause for a beat at the bottom of each rep",
-      "Press through the front heel back to standing",
-      "Fix your gaze on a point to hold balance",
-    ],
-    muscleGroups: [
-      "Quads",
-      "Glutes",
-      "Hip Flexors (Stretch)",
-      "Core (Stability)",
-    ],
-    difficulty: "Advanced",
-  },
   "deficit bulgarian split squat": {
     exerciseName: "Deficit Bulgarian Split Squat",
     description:
@@ -3123,12 +3104,12 @@ const LOCAL_EXERCISE_INFO: Record<string, LocalExerciseInfo> = {
   "windshield wipers tuck": {
     exerciseName: "Windshield Wipers Tuck",
     description:
-      "Lie on your back, arms out for a base, knees tucked to the chest. Rotate the tucked knees side to side toward the floor, keeping the shoulders pinned flat throughout.",
+      "Hang from the bar and pull your knees up to hip height, legs bent. Keep them tucked and rotate them slowly to one side, then to the other. The arms stay straight and the upper body stays still.",
     keyPoints: [
-      "Arms out for a base",
-      "Knees tucked to chest",
-      "Rotate side to side",
-      "Shoulders stay pinned flat",
+      "Hang with straight arms",
+      "Knees tucked at hip height",
+      "Rotate slowly from side to side",
+      "No swinging",
     ],
     muscleGroups: ["Obliques", "Core"],
     difficulty: "Pro",
@@ -3731,6 +3712,33 @@ const LOCAL_EXERCISE_INFO: Record<string, LocalExerciseInfo> = {
       "Steady rhythm",
     ],
     muscleGroups: ["Abs", "Obliques", "Shoulders"],
+    difficulty: "Beginner",
+  },
+  "split squat": {
+    exerciseName: "Split Squat",
+    description:
+      "Stand in a long stride with both feet on the floor, front foot flat and back heel lifted. Lower straight down until the back knee almost touches the floor and the front thigh is parallel, then push through the front heel to stand up. The feet stay where they are. Finish all reps on one leg before you switch.",
+    keyPoints: [
+      "Both feet on the floor in a long stride",
+      "Back heel stays lifted",
+      "Lower until the back knee almost touches the floor",
+      "Push through the front heel",
+      "Finish one leg, then switch",
+    ],
+    muscleGroups: ["Quads", "Glutes", "Hamstrings"],
+    difficulty: "Advanced",
+  },
+  "bear crawl hold": {
+    exerciseName: "Bear Crawl Hold",
+    description:
+      "Start on hands and knees, hands under the shoulders and knees under the hips. Lift both knees about 2 cm off the floor and hold them there. Keep the back flat and breathe steadily.",
+    keyPoints: [
+      "Hands under the shoulders, knees under the hips",
+      "Knees 2 cm off the floor",
+      "Back flat, belly tight",
+      "Keep breathing",
+    ],
+    muscleGroups: ["Core", "Shoulders", "Quads"],
     difficulty: "Beginner",
   },
 };

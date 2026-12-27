@@ -13,8 +13,6 @@ type Gender = "male" | "female";
 export const HIDDEN_EXERCISES: Record<Gender, ReadonlySet<string>> = {
   // No men's picture of this exact exercise yet.
   male: new Set<string>([
-    // Only an underhand chin-up picture exists; the card showed "coming soon".
-    "Close Grip Pull-up",
     // The only men's picture shows the hands on a bench (incline), not a
     // floor mountain climber.
     "Ring Dip",
@@ -37,22 +35,6 @@ export const HIDDEN_EXERCISES: Record<Gender, ReadonlySet<string>> = {
     "Nordic Curl",
     "Lateral Bound",
     "Lateral Bound Hold",
-    // Core
-    "Dragon Flag Negative",
-    "Tuck Dragon Flag",
-    "Full Dragon Flag",
-    "Front Lever Hold",
-    "Windshield Wipers Tuck",
-    "Windshield Wipers Straight",
-    "Hanging L-hold",
-    "Planche Lean",
-    "Tuck Planche Hold",
-    "Straddle Planche Attempt",
-    "Hollow Body Planche Rock",
-    "Side Plank with Hip Dip",
-    "Copenhagen Plank",
-    "Human Flag Attempt",
-    "Star Side Plank",
     // Full Body
     "Modified Burpee",
     "Crab Walk",
@@ -72,7 +54,7 @@ export const HIDDEN_EXERCISES: Record<Gender, ReadonlySet<string>> = {
 /** Decks shown as "Coming soon" (too few pictured exercises to play). */
 const COMING_SOON_DECKS: Record<Gender, ReadonlyArray<`${DeckCategory}:${DeckDifficulty}`>> = {
   male: [],
-  female: ["Core:Pro"],
+  female: [],
 };
 
 export function isExerciseHidden(name: string | undefined, gender: Gender): boolean {

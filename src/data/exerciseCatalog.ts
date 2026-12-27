@@ -144,7 +144,7 @@ export const EXERCISE_CATALOG: CatalogExercise[] = [
     eachSide: true,
   },
   {
-    name: "Elevated Bulgarian Split Squat",
+    name: "Split Squat",
     categories: ["LowerBody"],
     movementCategory: "Legs",
     bodyRegion: "LowerBody",

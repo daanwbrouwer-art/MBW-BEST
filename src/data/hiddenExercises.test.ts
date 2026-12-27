@@ -58,10 +58,39 @@ describe("hidden exercises", () => {
       }
   });
 
-  it("women's Core Pro is coming soon", () => {
-    expect(isDeckComingSoon("Core", "Pro", "female")).toBe(true);
-    expect(isDeckComingSoon("Core", "Pro", "male")).toBe(false);
-    expect(getDeckExerciseConfig("Core", "Pro", "female")).toBeNull();
+  it("women's Core Pro is open and every card has its own picture", () => {
+    expect(isDeckComingSoon("Core", "Pro", "female")).toBe(false);
+    const cfg = getDeckExerciseConfig("Core", "Pro", "female")!;
+    const names = new Map<string, string>(); // picture -> move
+    for (const s of Object.values(cfg.suits))
+      for (const e of [...Object.values(s.cardMap), s.queen]) {
+        expect(names.get(e.imagePath!) ?? e.exerciseName).toBe(e.exerciseName);
+        names.set(e.imagePath!, e.exerciseName);
+      }
+  });
+
+  it("every deck picture path, jokers included, points at a real file", () => {
+    const missing: string[] = [];
+    for (const g of ["female", "male"] as const)
+      for (const c of CATS)
+        for (const l of LEVELS) {
+          const cfg = getDeckExerciseConfig(c, l, g);
+          for (const j of cfg?.joker?.comboList ?? []) {
+            const src = j.imagePath ?? resolveExerciseIllustration(j.exerciseName, g);
+            if (src === COMING_SOON_ILLUSTRATION || !fileExists(src))
+              missing.push(`${g} ${c} ${l} joker: ${j.exerciseName} (${src})`);
+          }
+        }
+    expect(missing).toEqual([]);
+  });
+
+  it("the women's split squat names match their pictures", () => {
+    for (const [c, l] of [["LowerBody", "Advanced"], ["FullBody", "Pro"]] as const)
+      for (const s of Object.values(getDeckExerciseConfig(c, l, "female")!.suits))
+        for (const e of Object.values(s.cardMap)) {
+          if (e.exerciseName === "Split Squat") expect(e.imagePath).toMatch(/bulgarian_split_squat/);
+          if (e.exerciseName === "Bulgarian Split Squat") expect(e.imagePath).toMatch(/elevated_bg/);
+        }
   });
 
   it("men's Upper Advanced Diamonds keeps pulling on 10+ (no Row swapped in)", () => {

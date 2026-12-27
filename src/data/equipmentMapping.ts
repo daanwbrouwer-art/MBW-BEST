@@ -436,7 +436,7 @@ export const EQUIPMENT_MAPPING: Record<string, EquipmentSuggestion[]> = {
   "Deficit Bulgarian Split Squat": [
     { equipment: "vest", direction: "harder", label: "Add weighted vest" },
   ],
-  "Elevated Bulgarian Split Squat": [
+  "Split Squat": [
     { equipment: "vest", direction: "harder", label: "Add weighted vest" },
   ],
   "Bulgarian Split Squat Hold": [
@@ -945,16 +945,63 @@ export const EQUIPMENT_MAPPING: Record<string, EquipmentSuggestion[]> = {
     { equipment: "vest", direction: "harder", label: "Add weighted vest" },
     { equipment: "rings", direction: "harder", label: "Feet in rings" },
   ],
-  "Plank to Push-up": [{ equipment: "vest", direction: "harder", label: "Add weighted vest" }, { equipment: "rings", direction: "harder", label: "Feet in rings" }],
-  "Burpee Broad Jump": [{ equipment: "vest", direction: "harder", label: "Light weighted vest (5-10% of body weight), only if you land softly" }],
-  "Man Maker": [{ equipment: "vest", direction: "harder", label: "Add weighted vest" }],
-  "Hanging Oblique Raise": [{ equipment: "rings", direction: "harder", label: "Hang from rings" }],
-  "Spider-Man Plank": [{ equipment: "vest", direction: "harder", label: "Add weighted vest" }],
-  "Diamond Push-up to Jump Squat": [{ equipment: "vest", direction: "harder", label: "Light weighted vest (5-10% of body weight), only if you land softly" }],
-  "Burpee Box Jump": [{ equipment: "vest", direction: "harder", label: "Light weighted vest (5-10% of body weight), only if you land softly" }],
-  "Box Jump to Squat Hold": [{ equipment: "vest", direction: "harder", label: "Light weighted vest (5-10% of body weight), only if you land softly" }],
-  "Box Jump": [{ equipment: "vest", direction: "harder", label: "Light weighted vest (5-10% of body weight), only if you land softly" }],
-  "Pull-up to Dip Complex": [{ equipment: "vest", direction: "harder", label: "Add weighted vest" }, { equipment: "rings", direction: "harder", label: "Try on rings" }],
+  "Plank to Push-up": [
+    { equipment: "vest", direction: "harder", label: "Add weighted vest" },
+    { equipment: "rings", direction: "harder", label: "Feet in rings" },
+  ],
+  "Burpee Broad Jump": [
+    {
+      equipment: "vest",
+      direction: "harder",
+      label:
+        "Light weighted vest (5-10% of body weight), only if you land softly",
+    },
+  ],
+  "Man Maker": [
+    { equipment: "vest", direction: "harder", label: "Add weighted vest" },
+  ],
+  "Hanging Oblique Raise": [
+    { equipment: "rings", direction: "harder", label: "Hang from rings" },
+  ],
+  "Spider-Man Plank": [
+    { equipment: "vest", direction: "harder", label: "Add weighted vest" },
+  ],
+  "Diamond Push-up to Jump Squat": [
+    {
+      equipment: "vest",
+      direction: "harder",
+      label:
+        "Light weighted vest (5-10% of body weight), only if you land softly",
+    },
+  ],
+  "Burpee Box Jump": [
+    {
+      equipment: "vest",
+      direction: "harder",
+      label:
+        "Light weighted vest (5-10% of body weight), only if you land softly",
+    },
+  ],
+  "Box Jump to Squat Hold": [
+    {
+      equipment: "vest",
+      direction: "harder",
+      label:
+        "Light weighted vest (5-10% of body weight), only if you land softly",
+    },
+  ],
+  "Box Jump": [
+    {
+      equipment: "vest",
+      direction: "harder",
+      label:
+        "Light weighted vest (5-10% of body weight), only if you land softly",
+    },
+  ],
+  "Pull-up to Dip Complex": [
+    { equipment: "vest", direction: "harder", label: "Add weighted vest" },
+    { equipment: "rings", direction: "harder", label: "Try on rings" },
+  ],
   "Cross-body Mountain Climber": [
     {
       equipment: "elastic",
@@ -1050,6 +1097,94 @@ export const EQUIPMENT_MAPPING: Record<string, EquipmentSuggestion[]> = {
     },
     { equipment: "vest", direction: "harder", label: "Add weighted vest" },
     { equipment: "rings", direction: "harder", label: "Feet in rings" },
+  ],
+  "Dragon Flag Negative": [
+    {
+      equipment: "elastic",
+      direction: "easier",
+      label: "Band under the hips for support",
+    },
+  ],
+  "Tuck Dragon Flag": [
+    {
+      equipment: "elastic",
+      direction: "easier",
+      label: "Band under the hips for support",
+    },
+  ],
+  "Full Dragon Flag": [
+    {
+      equipment: "elastic",
+      direction: "easier",
+      label: "Band under the hips for support",
+    },
+  ],
+  "Front Lever Hold": [
+    {
+      equipment: "elastic",
+      direction: "easier",
+      label: "Band around bar and hips for support",
+    },
+    { equipment: "rings", direction: "harder", label: "Hold it on rings" },
+  ],
+  "Windshield Wipers Tuck": [
+    { equipment: "rings", direction: "harder", label: "Hang from rings" },
+  ],
+  "Windshield Wipers Straight": [
+    { equipment: "rings", direction: "harder", label: "Hang from rings" },
+  ],
+  "Full Toes to Bar": [
+    { equipment: "vest", direction: "harder", label: "Add weighted vest" },
+  ],
+  "Hanging L-hold": [
+    { equipment: "vest", direction: "harder", label: "Add weighted vest" },
+    { equipment: "rings", direction: "harder", label: "Hang from rings" },
+  ],
+  "Tuck Planche Hold": [
+    {
+      equipment: "elastic",
+      direction: "easier",
+      label: "Band under the hips for support",
+    },
+    {
+      equipment: "parallel_bars",
+      direction: "easier",
+      label: "Parallettes ease the wrists",
+    },
+  ],
+  "Straddle Planche Attempt": [
+    {
+      equipment: "elastic",
+      direction: "easier",
+      label: "Band under the hips for support",
+    },
+    {
+      equipment: "parallel_bars",
+      direction: "easier",
+      label: "Parallettes ease the wrists",
+    },
+  ],
+  "Hollow Body Planche Rock": [
+    {
+      equipment: "parallel_bars",
+      direction: "easier",
+      label: "Parallettes ease the wrists",
+    },
+    { equipment: "vest", direction: "harder", label: "Add weighted vest" },
+  ],
+  "Side Plank with Hip Dip": [
+    { equipment: "elastic", direction: "harder", label: "Band above knees" },
+    { equipment: "vest", direction: "harder", label: "Add weighted vest" },
+  ],
+  "Copenhagen Plank": [
+    { equipment: "vest", direction: "harder", label: "Add weighted vest" },
+  ],
+  "Human Flag Attempt": [
+    {
+      equipment: "elastic",
+      direction: "easier",
+      label: "Band around the pole and hips for support",
+    },
   ],
   "Star Side Plank": [
     { equipment: "vest", direction: "harder", label: "Add weighted vest" },

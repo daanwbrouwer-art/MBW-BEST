@@ -8,7 +8,7 @@ const RULES: { label: string; test: (name: string) => boolean }[] = [
   {
     label: "pull-up bar",
     test: (n) =>
-      /pull-up|chin-up|hanging|toes to bar|muscle-up|knee raise|knee tuck|\brow\b/i.test(
+      /pull-up|chin-up|hanging|toes to bar|muscle-up|knee raise|knee tuck|windshield|front lever|\brow\b/i.test(
         n,
       ) && !/doorframe|superman|seated|incline row|horizontal row|row hold/i.test(n),
   },
@@ -24,10 +24,11 @@ const RULES: { label: string; test: (name: string) => boolean }[] = [
   {
     label: "bench or step",
     test: (n) =>
-      /bench|step-up|box|elevated|decline|bss|bulgarian|hip thrust|incline/i.test(
+      /bench|step-up|box|elevated|decline|bss|bulgarian|dragon flag|copenhagen|hip thrust|incline/i.test(
         n,
       ),
   },
+  { label: "vertical pole", test: (n) => /human flag/i.test(n) },
 ];
 
 /** What a deck level needs beyond bodyweight, e.g. ["pull-up bar", "dip bars"]. */
