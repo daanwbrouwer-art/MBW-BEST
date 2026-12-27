@@ -7974,17 +7974,17 @@ const DECK_EXERCISES: Record<
               },
               10: {
                 exerciseName: "Pistol Squat",
-                imagePath: "/assets/exercises/decks/female_fb_pro_pistol_squat.webp",
+                imagePath: "/assets/exercises/decks/female_lb_pro_pistol_squat.webp",
                 eachLeg: true,
               },
               11: {
                 exerciseName: "Pistol Squat",
-                imagePath: "/assets/exercises/decks/female_fb_pro_pistol_squat.webp",
+                imagePath: "/assets/exercises/decks/female_lb_pro_pistol_squat.webp",
                 eachLeg: true,
               },
               12: {
                 exerciseName: "Pistol Squat",
-                imagePath: "/assets/exercises/decks/female_fb_pro_pistol_squat.webp",
+                imagePath: "/assets/exercises/decks/female_lb_pro_pistol_squat.webp",
                 eachLeg: true,
               },
             },
@@ -8080,7 +8080,7 @@ const DECK_EXERCISES: Record<
           comboList: [
             { reps: 3, exerciseName: "Muscle-Up Attempt", imagePath: "/assets/exercises/decks/female_fb_pro_muscle_up.webp", eachLeg: false },
             { reps: 3, exerciseName: "Clapping Push-up", imagePath: "/assets/exercises/decks/female_fb_pro_clapping_push_up.webp", eachLeg: false },
-            { reps: 3, exerciseName: "Pistol Squat", imagePath: "/assets/exercises/decks/female_fb_pro_pistol_squat.webp", eachLeg: true },
+            { reps: 3, exerciseName: "Pistol Squat", imagePath: "/assets/exercises/decks/female_lb_pro_pistol_squat.webp", eachLeg: true },
             { reps: 3, exerciseName: "Handstand Push-up", imagePath: "/assets/exercises/decks/female_ub_adv_handstand_push_up.webp", eachLeg: false },
           ],
         },

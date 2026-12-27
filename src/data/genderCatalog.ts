@@ -90,12 +90,32 @@ export function getGenderCatalog(gender: WorkoutGender): GenderCatalogExercise[]
   return list;
 }
 
-/** The picture for a custom-deck exercise: the same one the workout card
- * shows (ExerciseCard: the card's own image first, else the resolver). A
- * card image that doesn't exist yet becomes "coming soon" (see main.tsx). */
+/** Same movement, named differently in the men's and women's decks. */
+const SAME_MOVE = [
+  ["burpee", "standard burpee"],
+  ["calf raise", "standing calf raise"],
+  ["jumping lunges", "jumping lunge"],
+  ["normal squat", "regular squat"],
+  ["pull-up", "pull-up overhand"],
+];
+
+/** The deck picture that shows exactly this exercise: this gender's own card,
+ * else the other gender's. Undefined when no deck has a picture of it. */
+export function deckImage(name: string, gender: WorkoutGender): string | undefined {
+  const key = name.trim().toLowerCase();
+  const names = SAME_MOVE.find((group) => group.includes(key)) ?? [key];
+  const other: WorkoutGender = gender === "female" ? "male" : "female";
+  for (const g of [gender, other]) {
+    for (const n of [key, ...names]) {
+      const hit = getGenderCatalog(g).find((e) => e.name.toLowerCase() === n);
+      if (hit?.imagePath) return hit.imagePath;
+    }
+  }
+  return undefined;
+}
+
+/** The picture for an exercise by name (custom decks, parties, progress). The
+ * resolver only guesses from keywords, so it is the last resort. */
 export function customExerciseImage(name: string, gender: WorkoutGender): string {
-  const found = getGenderCatalog(gender).find(
-    (e) => e.name.toLowerCase() === name.trim().toLowerCase(),
-  );
-  return found?.imagePath ?? resolveExerciseIllustration(name, gender);
+  return deckImage(name, gender) ?? resolveExerciseIllustration(name, gender);
 }

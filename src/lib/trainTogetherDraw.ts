@@ -1,4 +1,5 @@
 import { EXERCISE_CATALOG } from "@/data/exerciseCatalog";
+import { deckImage } from "@/data/genderCatalog";
 // Card-draw algorithm for Train Together v2 sessions. Draws from the same
 // exercise pool the Custom Workout Builder uses (src/data/exerciseCatalog.ts)
 // and reuses buildCustomWorkoutSteps() for the Double/Half modifier-card
@@ -35,9 +36,14 @@ function shuffle<T>(items: T[]): T[] {
   return arr;
 }
 
-function poolForCategory(category: TrainTogetherCategory) {
-  if (category === "FullBody") return EXERCISE_CATALOG;
-  return EXERCISE_CATALOG.filter((ex) => ex.categories.includes(category));
+/** The exercises a party can draw. Moves without their own picture (and the
+ * joker placeholders) are left out, so a card never shows another exercise. */
+export function poolForCategory(category: TrainTogetherCategory) {
+  return EXERCISE_CATALOG.filter(
+    (ex) =>
+      (category === "FullBody" || ex.categories.includes(category)) &&
+      deckImage(ex.name, "male") !== undefined,
+  );
 }
 
 /** How many distinct exercises are available for this category once exclusions are applied — used by the setup UI to warn before a count that can't be filled without heavy repetition. */

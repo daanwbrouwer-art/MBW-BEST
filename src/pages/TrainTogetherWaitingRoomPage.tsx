@@ -13,7 +13,6 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
-import { EXERCISE_CATALOG } from "@/data/exerciseCatalog";
 import { supabase } from "@/lib/supabaseClient";
 import {
   type TrainTogetherCustomDeck,
@@ -33,6 +32,7 @@ import {
   STANDARD_CARD_COUNT,
   type TrainTogetherCategory,
   availablePoolSize,
+  poolForCategory,
 } from "@/lib/trainTogetherDraw";
 import { cn } from "@/lib/utils";
 import { useCustomWorkoutStore } from "@/store/customWorkout";
@@ -110,9 +110,7 @@ function WorkoutSetupSheet({
     new Set(initialExcluded),
   );
 
-  const pool = EXERCISE_CATALOG.filter(
-    (ex) => category === "FullBody" || ex.categories.includes(category),
-  );
+  const pool = poolForCategory(category);
   const poolSize = availablePoolSize(category, excluded);
   const isCoreEmpty = category === "Core" && pool.length === 0;
   const selectedDeck = savedDecks.find((d) => d.id === selectedDeckId);
@@ -275,8 +273,7 @@ function WorkoutSetupSheet({
               {DECK_CHOICES.map((cat) => {
                 const disabled =
                   cat === "Core" &&
-                  EXERCISE_CATALOG.filter((ex) => ex.categories.includes(cat))
-                    .length === 0;
+                  poolForCategory(cat).length === 0;
                 return (
                   <button
                     key={cat}
