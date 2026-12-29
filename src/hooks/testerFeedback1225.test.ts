@@ -41,6 +41,7 @@ describe("tester feedback 25 December", () => {
       new Set([
         "Pull-up",
         "Close Grip Pull-up",
+        "Close Grip Chin-up",
         "Negative Pull-up",
         "Chin-up",
         "Assisted Pull-up",

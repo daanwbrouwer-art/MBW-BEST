@@ -472,10 +472,10 @@ const LOCAL_EXERCISE_INFO: Record<string, LocalExerciseInfo> = {
     muscleGroups: ["Triceps", "Lower Chest", "Front Shoulders"],
     difficulty: "Advanced",
   },
-  "chest dip": {
-    exerciseName: "Chest Dip",
+  "deep dip": {
+    exerciseName: "Deep Dip",
     description:
-      "A chest-emphasis variation of the parallel bar dip. From a locked support position, lean the torso forward 20-30 degrees and lower under control until the shoulders drop below the elbows, a deeper range than the upright dip. Press back up through the lower chest and triceps, keeping the forward lean throughout. Targets the lower pectorals far more than the upright dip.",
+      "A deeper parallel bar dip. From a locked support position, lean the torso forward 20-30 degrees and lower under control until the shoulders drop below the elbows, a deeper range than the upright dip. Press back up through the lower chest and triceps, keeping the forward lean throughout. Targets the lower pectorals far more than the upright dip.",
     keyPoints: [
       "Start in a locked support on the bars, shoulders stacked over the hands",
       "Lean the torso forward 20-30 degrees and hold that angle throughout",
@@ -684,20 +684,6 @@ const LOCAL_EXERCISE_INFO: Record<string, LocalExerciseInfo> = {
     muscleGroups: ["Deltoids", "Triceps", "Core", "Wrists", "Balance"],
     difficulty: "Pro",
   },
-  "pullup overhand": {
-    exerciseName: "Pull-up Overhand",
-    description:
-      "Hang from the bar with a pronated (palms-away) shoulder-width grip, arms fully extended and shoulders engaged in a full dead hang. Pull the chin over the bar by driving the elbows down, squeezing the lats hard at the top, then lower back to a full dead hang under control. No swinging or kipping, every rep starts and ends from a strict dead hang.",
-    keyPoints: [
-      "Full dead hang, arms extended, shoulders engaged",
-      "Pronated (palms-away) grip, shoulder-width",
-      "Pull the chin over the bar, no swinging",
-      "Squeeze the lats hard at the top",
-      "Lower to a full dead hang, strict reps only",
-    ],
-    muscleGroups: ["Lats", "Biceps", "Rear Deltoids", "Core"],
-    difficulty: "Pro",
-  },
   "wide grip pullup": {
     exerciseName: "Wide Grip Pull-up",
     description:
@@ -724,6 +710,20 @@ const LOCAL_EXERCISE_INFO: Record<string, LocalExerciseInfo> = {
       "Lower under control, no kipping",
     ],
     muscleGroups: ["Inner Lats", "Biceps", "Mid-back"],
+    difficulty: "Pro",
+  },
+  "close grip chinup": {
+    exerciseName: "Close Grip Chin-up",
+    description:
+      "Hang from the bar with an underhand (palms towards you) grip, hands nearly touching at the centre of the bar. Pull the chin over the bar with the elbows driving straight down, then lower back to a full dead hang. The underhand grip lets the biceps help more than in the overhand version.",
+    keyPoints: [
+      "Underhand grip, hands nearly touching at bar centre",
+      "Full dead hang start and finish",
+      "Pull the chin over the bar, elbows drive straight down",
+      "Targets the biceps and lats",
+      "Lower under control, no kipping",
+    ],
+    muscleGroups: ["Biceps", "Lats", "Mid-back"],
     difficulty: "Pro",
   },
   "lsit pullup": {
@@ -1549,20 +1549,6 @@ const LOCAL_EXERCISE_INFO: Record<string, LocalExerciseInfo> = {
       "Wrist flexors",
       "Core",
     ],
-    difficulty: "Pro",
-    videoUrl: "coming soon",
-  },
-  "front lever hold pro": {
-    exerciseName: "Front Lever Hold",
-    description:
-      "Hang from bar. Raise body to horizontal position (tuck version: knees pulled to chest). Hold 5 seconds per rep.",
-    keyPoints: [
-      "Hang from bar",
-      "Raise body to horizontal position",
-      "Tuck version: knees pulled to chest",
-      "Hold 5 seconds per rep",
-    ],
-    muscleGroups: ["Lats", "Core", "Rear deltoids", "Biceps"],
     difficulty: "Pro",
     videoUrl: "coming soon",
   },
@@ -2683,8 +2669,8 @@ const LOCAL_EXERCISE_INFO: Record<string, LocalExerciseInfo> = {
     muscleGroups: ["Quads", "Glutes", "Balance"],
     difficulty: "Pro",
   },
-  "pistol squat isometric": {
-    exerciseName: "Pistol Squat Isometric",
+  "pistol squat hold": {
+    exerciseName: "Pistol Squat Hold",
     description:
       "Lower into a single-leg squat, extended leg held forward, and pause at the lowest controllable position for the timed hold. Rebuild to standing between sides.",
     keyPoints: [
@@ -3415,19 +3401,6 @@ const LOCAL_EXERCISE_INFO: Record<string, LocalExerciseInfo> = {
     muscleGroups: ["Lats", "Chest", "Triceps"],
     difficulty: "Pro",
   },
-  "pullup to dip complex": {
-    exerciseName: "Pull-up to Dip Complex",
-    description:
-      "Three strict pull-ups immediately followed by three parallel bar dips, with no rest between the two movements, one round. Complete the target number of rounds back to back.",
-    keyPoints: [
-      "3 pull-ups, no rest",
-      "Straight into 3 dips",
-      "No rest between movements",
-      "4 rounds total",
-    ],
-    muscleGroups: ["Lats", "Triceps", "Chest"],
-    difficulty: "Pro",
-  },
   "clapping pushup": {
     exerciseName: "Clapping Push-up",
     description:
@@ -3636,8 +3609,8 @@ const LOCAL_EXERCISE_INFO: Record<string, LocalExerciseInfo> = {
     muscleGroups: ["Upper Back", "Lower Back", "Rear Shoulders"],
     difficulty: "Beginner",
   },
-  "prone ytw raise": {
-    exerciseName: "Prone Y-T-W Raise",
+  "lying shoulder raise": {
+    exerciseName: "Lying Shoulder Raise",
     description:
       "Lie face down with your forehead on a rolled-up towel. Lift your arms a few centimetres off the floor in a Y shape overhead, hold for 2 counts and lower. Repeat with the arms out to the sides (T), then with the elbows bent next to the ribs (W). Each letter counts as one rep.",
     keyPoints: [

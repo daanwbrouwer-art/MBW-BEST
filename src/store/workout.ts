@@ -1,3 +1,4 @@
+import { MAX_HOLD_SECONDS } from "@/lib/holdTime";
 import type { CardCount } from "@/backend";
 import type { EquipmentProfile } from "@/types/user";
 import type {
@@ -246,8 +247,8 @@ export const useWorkoutStore = create<WorkoutState & WorkoutActions>()(
             // Beginner: an Ace never asks for a hold longer than 30 seconds.
             resolvedHoldSeconds = prevHold
               ? get().selectedDifficulty === "Beginner"
-                ? Math.min(30, Math.max(prevHold, prevHold * 2))
-                : prevHold * 2
+                ? Math.max(prevHold, Math.min(30, prevHold * 2))
+                : Math.min(MAX_HOLD_SECONDS, prevHold * 2)
               : undefined;
           } else {
             // Never below 3: a King asking for 2 reps isn't worth a card.

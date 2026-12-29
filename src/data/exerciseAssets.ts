@@ -1216,6 +1216,7 @@ const FEMALE_EXERCISE_ILLUSTRATION_MAP: Array<[string[], string]> = [
     ],
     FEMALE_UPPER_BODY_PRO_ASSETS.widePullUp,
   ],
+  [["close grip chin up", "close grip chin-up"], "/assets/exercises/decks/female_ub_pro_close_grip_chin_up.webp"],
   // Close Grip Pull-up — before generic pull up
   [
     [

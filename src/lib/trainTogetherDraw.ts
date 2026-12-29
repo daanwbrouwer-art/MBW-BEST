@@ -1,3 +1,4 @@
+import { randomHoldSeconds } from "@/lib/holdTime";
 import { EXERCISE_CATALOG } from "@/data/exerciseCatalog";
 import { deckImage } from "@/data/genderCatalog";
 // Card-draw algorithm for Train Together v2 sessions. Draws from the same
@@ -162,7 +163,7 @@ export function drawTrainTogetherSteps(
       // (buildCustomWorkoutSteps) apply on top of this and are
       // deliberately not clamped, same reasoning as Ace/King elsewhere.
       value: ex.isIsometric
-        ? (ex.defaultHoldSeconds ?? 20)
+        ? (randomHoldSeconds(ex.name, "Advanced") ?? ex.defaultHoldSeconds ?? 20)
         : Math.min(10, Math.max(3, ex.defaultReps ?? 10)),
       eachSide: ex.eachSide,
     }));

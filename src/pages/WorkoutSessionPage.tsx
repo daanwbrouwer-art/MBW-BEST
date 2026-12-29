@@ -20,6 +20,7 @@ import {
   getSuggestionsForOwned,
   ownedEquipment,
 } from "@/data/equipmentMapping";
+import { MAX_HOLD_SECONDS } from "@/lib/holdTime";
 import { notify } from "@/lib/inAppNotifications";
 import { useEquipmentTier } from "@/hooks/use-equipment-tier";
 import { useExerciseInfo } from "@/hooks/use-exercise-info";
@@ -403,7 +404,7 @@ export default function WorkoutSessionPage() {
     if (isPaused || jokerActive || !holdStarted) return;
 
     const interval = setInterval(() => {
-      setHoldUpCount((prev) => prev + 1);
+      setHoldUpCount((prev) => Math.min(MAX_HOLD_SECONDS, prev + 1));
     }, 1000);
 
     return () => clearInterval(interval);

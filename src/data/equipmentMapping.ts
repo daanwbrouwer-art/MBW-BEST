@@ -256,6 +256,15 @@ export const EQUIPMENT_MAPPING: Record<string, EquipmentSuggestion[]> = {
     { equipment: "vest", direction: "harder", label: "Add weighted vest" },
     { equipment: "rings", direction: "harder", label: "Try on rings" },
   ],
+  "Close Grip Chin-up": [
+    {
+      equipment: "elastic",
+      direction: "easier",
+      label: "Elastic under foot for assist",
+    },
+    { equipment: "vest", direction: "harder", label: "Add weighted vest" },
+    { equipment: "rings", direction: "harder", label: "Try on rings" },
+  ],
   "Commando Pull-up": [
     {
       equipment: "elastic",
@@ -304,15 +313,6 @@ export const EQUIPMENT_MAPPING: Record<string, EquipmentSuggestion[]> = {
     { equipment: "vest", direction: "harder", label: "Add weighted vest" },
     { equipment: "rings", direction: "harder", label: "Try on rings" },
   ],
-  "Pull-up Overhand": [
-    {
-      equipment: "elastic",
-      direction: "easier",
-      label: "Elastic under foot for assist",
-    },
-    { equipment: "vest", direction: "harder", label: "Add weighted vest" },
-    { equipment: "rings", direction: "harder", label: "Try on rings" },
-  ],
   "Pull-up with Pause": [
     {
       equipment: "elastic",
@@ -331,7 +331,7 @@ export const EQUIPMENT_MAPPING: Record<string, EquipmentSuggestion[]> = {
     { equipment: "vest", direction: "harder", label: "Add weighted vest" },
     { equipment: "rings", direction: "harder", label: "Try on rings" },
   ],
-  // Burpee Chin-up, Pull-up to Dip Complex — excluded (combo/impact, Part 4).
+  // Burpee Chin-up — excluded (combo/impact, Part 4).
 
   // ─── Pull — Row family ──────────────────────────────────────────────────
   "Horizontal Row": [
@@ -394,7 +394,7 @@ export const EQUIPMENT_MAPPING: Record<string, EquipmentSuggestion[]> = {
     },
     { equipment: "vest", direction: "harder", label: "Add weighted vest" },
   ],
-  "Chest Dip": [
+  "Deep Dip": [
     {
       equipment: "elastic",
       direction: "easier",
@@ -515,7 +515,7 @@ export const EQUIPMENT_MAPPING: Record<string, EquipmentSuggestion[]> = {
     },
     { equipment: "vest", direction: "harder", label: "Add weighted vest" },
   ],
-  "Pistol Squat Isometric": [
+  "Pistol Squat Hold": [
     {
       equipment: "elastic",
       direction: "easier",
@@ -714,14 +714,6 @@ export const EQUIPMENT_MAPPING: Record<string, EquipmentSuggestion[]> = {
       direction: "easier",
       label: "Band under feet for assist",
     },
-  ],
-  "Deep Dip": [
-    {
-      equipment: "elastic",
-      direction: "easier",
-      label: "Elastic across bars for assist",
-    },
-    { equipment: "vest", direction: "harder", label: "Add weighted vest" },
   ],
   "Slow Dip": [
     {
@@ -998,10 +990,6 @@ export const EQUIPMENT_MAPPING: Record<string, EquipmentSuggestion[]> = {
         "Light weighted vest (5-10% of body weight), only if you land softly",
     },
   ],
-  "Pull-up to Dip Complex": [
-    { equipment: "vest", direction: "harder", label: "Add weighted vest" },
-    { equipment: "rings", direction: "harder", label: "Try on rings" },
-  ],
   "Cross-body Mountain Climber": [
     {
       equipment: "elastic",
@@ -1118,14 +1106,6 @@ export const EQUIPMENT_MAPPING: Record<string, EquipmentSuggestion[]> = {
       direction: "easier",
       label: "Band under the hips for support",
     },
-  ],
-  "Front Lever Hold": [
-    {
-      equipment: "elastic",
-      direction: "easier",
-      label: "Band around bar and hips for support",
-    },
-    { equipment: "rings", direction: "harder", label: "Hold it on rings" },
   ],
   "Windshield Wipers Tuck": [
     { equipment: "rings", direction: "harder", label: "Hang from rings" },

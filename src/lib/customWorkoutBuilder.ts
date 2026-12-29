@@ -2,6 +2,7 @@
 // through — the user's picked exercises, plus the same Double (Ace) / Half
 // (King) modifier cards the real card decks use, inserted automatically so
 // custom workouts get the same game feel instead of being a plain checklist.
+import { MAX_HOLD_SECONDS } from "@/lib/holdTime";
 import type { CustomWorkoutExercise } from "@/store/customWorkout";
 
 export interface CustomWorkoutStep {
@@ -24,7 +25,11 @@ function applyModifier(
   base: CustomWorkoutExercise,
   kind: "double" | "half",
 ): number {
-  if (kind === "double") return base.value * 2;
+  // A hold already set longer than two minutes stays as the user set it.
+  if (kind === "double")
+    return base.isIsometric
+      ? Math.max(base.value, Math.min(MAX_HOLD_SECONDS, base.value * 2))
+      : base.value * 2;
   if (base.isIsometric) {
     return Math.max(MIN_ISOMETRIC_SECONDS, Math.round(base.value / 2));
   }

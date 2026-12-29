@@ -29,19 +29,25 @@ const march = (secs: number, name = "High Knee March") =>
   ]);
 
 // ---- Joint sweep, head → toe ----
-const neck = (secs: number, quick = false) =>
+const neck = (secs: number, quick = false) => [
   M(
-    "Neck & Shoulder Rolls",
-    quick ? "One easy round" : "Tilts, turns, 5 rolls each way",
-    secs,
+    "Neck Tilts & Turns",
+    quick ? "One easy round" : "3 each way",
+    secs - 15,
     [
       "Stand tall and slowly tilt your ear towards one shoulder, then the other.",
       "Turn your head to look over each shoulder.",
       "Nod gently: chin towards your chest, then back to level.",
-      "Roll your shoulders back 5 times, then forward 5 times.",
       "Keep it slow. No fast full head circles, and don't drop your head far back.",
     ],
-  );
+  ),
+  M("Shoulder Rolls", "5 back + 5 forward", 15, [
+    "Stand tall with your arms hanging loose and lift your shoulders towards your ears.",
+    "Roll them back and down, squeezing your shoulder blades together behind you.",
+    "Do 5 big, slow circles back, then 5 forward.",
+    "Only the shoulders move; neck and arms stay relaxed.",
+  ]),
+];
 const armCircles = (secs = 40) =>
   M("Arm Circles", "10 forward + 10 back", secs, [
     "Stand tall with your arms straight out to the sides.",
@@ -64,14 +70,14 @@ const wrists = (secs: number, circlesOnly = false) =>
     circlesOnly
       ? [
           "Make loose fists and circle your wrists slowly, 10 times each way.",
-          "Arm straight in front, palm up: with the other hand, gently pull the fingers down. Hold 5 s.",
-          "Turn the palm down and gently pull the back of the hand towards you. Hold 5 s.",
+          "Arm straight in front: with the other hand, gently pull the fingers back towards you. Hold 5 s.",
+          "Bend the hand down and gently pull the back of the hand towards you. Hold 5 s.",
           "Switch arms. A gentle stretch, never painful.",
         ]
       : [
           "Circle your wrists slowly, 10 times each way.",
-          "Arm straight in front, palm up: with the other hand, gently pull the fingers down. Hold 10 s.",
-          "Turn the palm down and gently pull the back of the hand towards you. Hold 10 s.",
+          "Arm straight in front: with the other hand, gently pull the fingers back towards you. Hold 10 s.",
+          "Bend the hand down and gently pull the back of the hand towards you. Hold 10 s.",
           "Switch arms. A gentle stretch, never painful.",
         ],
   );
@@ -82,13 +88,19 @@ const hipCircles = (secs = 40, reps = 10) =>
     `${reps} circles one way, then ${reps} the other way.`,
     "Keep your head and shoulders quiet; only the hips move.",
   ]);
-const ankles = (secs = 45) =>
-  M("Ankle Circles + Calf Raise", "8 each way + 12 raises", secs, [
-    "Stand on one leg; a hand on a wall is fine.",
-    "Lift the other foot and circle the ankle 8 times each way. Switch legs.",
-    "Then stand on both feet and rise onto your toes 12 times.",
-    "Lower slowly each time, all the way to the floor.",
-  ]);
+const ankles = (secs = 45) => [
+  M("Ankle Circles", "8 each way per foot", secs - 20, [
+    "Stand on one leg and rest the toes of the other foot on the floor, heel up.",
+    "Keep the toes on the floor and draw slow circles with the heel, 8 each way.",
+    "Keep that foot relaxed, with almost no weight on it. Switch feet.",
+    "A hand on a wall is fine.",
+  ]),
+  M("Calf Raise", "12 raises", 20, [
+    "Stand on both feet, hip-width apart.",
+    "Rise onto your toes as high as you can and pause for a moment.",
+    "Lower slowly, all the way to the floor. 12 times.",
+  ]),
+];
 
 // ---- Spine ----
 const catCow = () =>
@@ -125,6 +137,7 @@ const latLunge = (dose = "5 per side", secs = 50) =>
   M("Lateral Lunge", dose, secs, [
     "Stand with your feet wide, toes forward.",
     "Sit back into one hip, bending that knee; keep the other leg straight.",
+    "Go all the way down if you can, until you almost sit on your ankle. Only as deep as your heel stays on the floor.",
     "Knee follows your toes and your chest stays up.",
     "Push back to the middle and switch sides.",
   ]);
@@ -230,7 +243,7 @@ const scapPushUp = (knees: boolean) =>
     "Only the shoulder blades move; elbows stay locked.",
   ]);
 const proneYTW = () =>
-  M("Prone Y-T-W", "4 per letter", 60, [
+  M("Lying Shoulder Raise", "4 per letter", 60, [
     "Lie face down, forehead resting on a towel, thumbs up.",
     "Lift your arms into a Y above your head, hold 2 s, lower.",
     "Then a T out to the sides, then a W with elbows bent.",
@@ -271,12 +284,11 @@ const plankToDog = (
   pushUp: boolean,
 ) =>
   M(name, dose, secs, [
-    "Start in a plank, hands under your shoulders.",
-    pushUp
-      ? "Do one push-up (knees down is fine)."
-      : "Keep your arms straight and your core tight.",
-    "Push your hips up and back into an upside-down V, heels reaching down.",
-    "Come back to the plank with control and repeat.",
+    "Start in a high plank: arms straight, hands under your shoulders, body in one line.",
+    ...(pushUp ? ["Do one push-up (knees down is fine)."] : []),
+    "Push the floor away and lift your hips up and back until your body makes an upside-down V. That is the Downward Dog.",
+    "In the V, move your chest towards your legs and let your heels sink towards the floor. You feel it in your shoulders and the backs of your legs.",
+    "Lower your hips back to the plank. Plank, V and back is one rep.",
   ]);
 const jacks = () =>
   M("Jumping Jacks", "Step them for the first 20 s", 45, [
@@ -292,7 +304,7 @@ export const WARM_UPS: Record<DeckCategory, Deck> = {
   UpperBody: {
     male: [
       march(45),
-      neck(40),
+      ...neck(40),
       armCircles(),
       elbows(30),
       wrists(45),
@@ -304,7 +316,7 @@ export const WARM_UPS: Record<DeckCategory, Deck> = {
     ],
     female: [
       march(45, "High Knees"),
-      neck(40),
+      ...neck(40),
       armCircles(),
       elbows(30),
       wrists(45),
@@ -318,32 +330,32 @@ export const WARM_UPS: Record<DeckCategory, Deck> = {
   LowerBody: {
     male: [
       march(60),
-      neck(30, true),
+      ...neck(30, true),
       hipCircles(),
       legSwings(false, 80),
       hipHinge(),
       wgs(),
       latLunge(),
-      ankles(),
+      ...ankles(),
       squat(),
     ],
     female: [
       march(45, "High Knees"),
-      neck(30, true),
+      ...neck(30, true),
       hipCircles(),
       glutes(),
       clamshell(),
       hipHinge(),
       latLunge("4 per side", 45),
       balance("20 s per side", 45),
-      ankles(),
+      ...ankles(),
       sumo(),
     ],
   },
   Core: {
     male: [
       march(45),
-      neck(40),
+      ...neck(40),
       armCircles(),
       wrists(30, true),
       catCow(),
@@ -355,7 +367,7 @@ export const WARM_UPS: Record<DeckCategory, Deck> = {
     ],
     female: [
       march(45, "High Knees"),
-      neck(40),
+      ...neck(40),
       armCircles(),
       wrists(30),
       catCow(),
@@ -369,19 +381,19 @@ export const WARM_UPS: Record<DeckCategory, Deck> = {
   FullBody: {
     male: [
       march(60, "High Knee March → faster"),
-      neck(40),
+      ...neck(40),
       armCircles(),
       elbows(20),
       wrists(30),
       inchworm("5 reps", 60),
       wgs(),
       legSwings(true, 50),
-      ankles(40),
+      ...ankles(40),
       squat(),
     ],
     female: [
       jacks(),
-      neck(40),
+      ...neck(40),
       armCircles(),
       elbows(20),
       wrists(30),
@@ -417,7 +429,7 @@ export const WARM_UP_TIPS: Record<DeckCategory, WarmUpTips> = {
       },
       female: {
         title: "Stable shoulders first",
-        text: "Control beats stretching. In Y-T-W and scapular push-ups, squeeze and hold: stable shoulder blades protect you on chin-ups and push-ups.",
+        text: "Control beats stretching. In the Lying Shoulder Raise and scapular push-ups, squeeze and hold: stable shoulder blades protect you on chin-ups and push-ups.",
       },
     },
     training: [

@@ -4,13 +4,13 @@ import { WARM_UPS, WARM_UP_TIPS, warmUpSeconds } from "./warmups";
 describe("warm-up decks", () => {
   for (const [category, deck] of Object.entries(WARM_UPS)) {
     for (const gender of ["male", "female"] as const) {
-      it(`${category} ${gender}: 5–10 moves, 5–8 minutes, head-to-toe start`, () => {
+      it(`${category} ${gender}: 5–12 moves, 5–8 minutes, head-to-toe start`, () => {
         const moves = deck[gender];
         expect(moves.length).toBeGreaterThanOrEqual(5);
-        expect(moves.length).toBeLessThanOrEqual(10);
+        expect(moves.length).toBeLessThanOrEqual(12);
         expect(warmUpSeconds(moves)).toBeGreaterThanOrEqual(300);
         expect(warmUpSeconds(moves)).toBeLessThanOrEqual(480);
-        expect(moves[1].name).toBe("Neck & Shoulder Rolls");
+        expect(moves[1].name).toBe("Neck Tilts & Turns");
       });
     }
   }
