@@ -11,6 +11,8 @@ interface ExerciseInfoPanelProps {
   /** Active deck difficulty — used to resolve colliding display names
    * (e.g. "Normal Push-up", "Joker Combo") to the correct local fallback. */
   difficulty?: string;
+  /** The drawn card's own coaching cue. */
+  cue?: string;
   onClose: () => void;
 }
 
@@ -3752,6 +3754,7 @@ export function ExerciseInfoPanel({
   loading,
   exerciseName,
   difficulty,
+  cue,
   onClose,
 }: ExerciseInfoPanelProps) {
   // Prefer the backend Exercise record; fall back to the local form-cue table
@@ -3848,6 +3851,14 @@ export function ExerciseInfoPanel({
 
             {/* Scrollable content */}
             <div className="flex-1 overflow-y-auto px-5 py-5 flex flex-col gap-5">
+              {cue && (
+                <p
+                  className="font-display font-bold text-base text-foreground leading-snug first-letter:uppercase"
+                  data-ocid="workout-session.exercise_info_cue"
+                >
+                  {cue}
+                </p>
+              )}
               {loading && (
                 <div
                   className="flex flex-col items-center justify-center gap-3 py-12"

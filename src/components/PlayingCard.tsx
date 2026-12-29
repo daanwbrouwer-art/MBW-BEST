@@ -1,3 +1,4 @@
+import { ExercisePicture } from "@/components/ExercisePicture";
 import {
   SUIT_CONFIG,
   type SuitKey,
@@ -182,7 +183,7 @@ export function PlayingCard({
           <div
             className="flex-1 min-h-0 flex items-center justify-center"
             style={{
-              margin: compact ? "20px 10px 6px 10px" : "32px 14px 8px 14px",
+              margin: compact ? "20px 6px 6px" : "30px 8px 8px",
             }}
           >
             <div
@@ -190,7 +191,7 @@ export function PlayingCard({
               style={{
                 background: CREAM_BG,
                 borderRadius: "12px",
-                padding: compact ? "12px" : "14px",
+                padding: "6px",
               }}
             >
               {imageFailed ? (
@@ -208,11 +209,9 @@ export function PlayingCard({
                   {exerciseName || (isJoker ? "Joker" : "Exercise")}
                 </span>
               ) : (
-                <img
+                <ExercisePicture
                   src={illustration}
                   alt={exerciseName || "Exercise"}
-                  className="w-full h-full"
-                  style={{ objectFit: "contain" }}
                   onError={() => setImageFailed(true)}
                 />
               )}

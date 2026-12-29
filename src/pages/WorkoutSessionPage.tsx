@@ -1,7 +1,6 @@
 import { ExerciseCard } from "@/components/ExerciseCard";
 import { ExerciseInfoPanel } from "@/components/ExerciseInfoPanel";
 import { JokerOverlay } from "@/components/JokerOverlay";
-import { Logo } from "@/components/Logo";
 import { ProgressBar } from "@/components/ProgressBar";
 import {
   AlertDialog,
@@ -20,6 +19,7 @@ import {
   getSuggestionsForOwned,
   ownedEquipment,
 } from "@/data/equipmentMapping";
+import { fullCue, shortCue } from "@/lib/cardCue";
 import { MAX_HOLD_SECONDS } from "@/lib/holdTime";
 import { notify } from "@/lib/inAppNotifications";
 import { useEquipmentTier } from "@/hooks/use-equipment-tier";
@@ -46,42 +46,12 @@ import {
   X,
 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   needsWarmUp,
   WarmUpOverlay,
 } from "@/components/CoachOverlays";
 import { ModifierOverlay } from "../components/ModifierOverlay";
-
-interface StatPillProps {
-  icon: ReactNode;
-  value: string;
-  label: string;
-  accent?: boolean;
-}
-
-function StatPill({ icon, value, label, accent }: StatPillProps) {
-  return (
-    <div className="flex flex-1 items-center gap-1.5 bg-card/70 rounded-xl px-2.5 py-2 border border-border/40 backdrop-blur-sm">
-      <span
-        className={cn(
-          "shrink-0",
-          accent ? "text-orange-400" : "text-muted-foreground",
-        )}
-      >
-        {icon}
-      </span>
-      <div className="min-w-0">
-        <div className="font-display font-bold text-xs text-foreground leading-none tabular-nums select-none">
-          {value}
-        </div>
-        <div className="text-xs text-ink/60 font-body uppercase tracking-wider mt-0.5">
-          {label}
-        </div>
-      </div>
-    </div>
-  );
-}
 
 // ─── Pause Exercise Breakdown ───────────────────────────────────────────────
 function PauseExerciseBreakdown() {
@@ -511,6 +481,10 @@ export default function WorkoutSessionPage() {
   const isJoker =
     currentCard?.card?.rank === "Joker" || currentCard?.card?.suit === "Joker";
 
+  const cue = isJoker
+    ? "No rest between exercises"
+    : currentCard && shortCue(currentCard.card);
+
   // Any exercise with a hold target (e.g. Plank 30s, Pike Hold 20s, L-sit
   // Hold 15s) triggers the live countdown display path, not just Queens.
   const hasHoldTimer =
@@ -524,8 +498,8 @@ export default function WorkoutSessionPage() {
 
   const [voiceOn, toggleVoice] = useVoiceToggle();
   const timerRunning = holdStarted && !isPaused && !jokerActive;
-  useSpokenCount(holdCountdown, voiceOn && timerRunning && hasHoldTimer, voiceOn && holdComplete);
-  useSpokenCount(holdUpCount, voiceOn && timerRunning && isFreestandingHandstand, false);
+  useSpokenCount(holdCountdown, voiceOn && timerRunning && hasHoldTimer, voiceOn && holdComplete, gender);
+  useSpokenCount(holdUpCount, voiceOn && timerRunning && isFreestandingHandstand, false, gender);
   const voiceButton = (
     <button
       type="button"
@@ -596,12 +570,12 @@ export default function WorkoutSessionPage() {
       />
 
       {/* ── Header ── */}
-      <header className="relative flex items-center justify-between px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-2 shrink-0">
+      <header className="relative flex items-center justify-between px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-2 shrink-0">
         <AlertDialog>
           <AlertDialogTrigger asChild>
             <button
               type="button"
-              className="w-9 h-9 rounded-xl bg-card/60 border border-border/40 flex items-center justify-center text-ink/70 hover:text-ink transition-smooth"
+              className="w-10 h-10 rounded-xl bg-card/60 border border-border/40 flex items-center justify-center text-ink/70 hover:text-ink transition-smooth"
               data-ocid="workout-session.quit_button"
               aria-label="Quit workout"
             >
@@ -645,62 +619,45 @@ export default function WorkoutSessionPage() {
           </AlertDialogContent>
         </AlertDialog>
 
-        <Logo size="sm" />
+        <p
+          className="pointer-events-none absolute left-1/2 -translate-x-1/2 text-center font-display font-black text-base leading-none text-foreground tabular-nums"
+          data-ocid="workout-session.stats_bar"
+        >
+          <span className="sr-only">Card </span>
+          {current}
+          <span className="sr-only"> of </span>
+          <span aria-hidden="true">/</span>
+          {total}
+          <span className="ml-2 font-body text-sm font-normal text-ink/60">
+            {formatted}
+          </span>
+        </p>
 
+        <div className="flex items-center gap-2">
+        <button
+          type="button"
+          onClick={() => setInfoPanelOpen(true)}
+          disabled={!currentCard || isJoker}
+          className="w-10 h-10 rounded-xl bg-card/60 border border-border/40 flex items-center justify-center text-ink/70 hover:text-ink transition-smooth disabled:opacity-30 disabled:cursor-not-allowed"
+          aria-label="How to do this exercise"
+          data-ocid="workout-session.exercise_info_button"
+        >
+          <Info className="w-4 h-4" />
+        </button>
         <button
           type="button"
           onClick={() => setIsPaused(true)}
-          className="w-9 h-9 rounded-xl bg-card/60 border border-border/40 flex items-center justify-center text-ink/70 hover:text-ink transition-smooth"
+          className="w-10 h-10 rounded-xl bg-card/60 border border-border/40 flex items-center justify-center text-ink/70 hover:text-ink transition-smooth"
           data-ocid="workout-session.pause_button"
           aria-label="Pause workout"
         >
           <Pause className="w-4 h-4" />
         </button>
+        </div>
       </header>
 
-      {/* ── Stats bar ── */}
-      <div className="relative px-5 pt-2 pb-3">
-        <div
-          className="flex items-center gap-2"
-          data-ocid="workout-session.stats_bar"
-        >
-          <StatPill
-            icon={<Clock className="w-3 h-3" />}
-            value={formatted}
-            label="TIME"
-          />
-          <StatPill
-            icon={<Flame className="w-3 h-3" />}
-            value={String(calories)}
-            label="KCAL"
-            accent
-          />
-          <StatPill
-            icon={<CheckCircle2 className="w-3 h-3" />}
-            value={`${current}/${total}`}
-            label="CARDS"
-          />
-          {/* Info icon */}
-          <button
-            type="button"
-            onClick={() => setInfoPanelOpen(true)}
-            disabled={!currentCard || isJoker}
-            className="w-10 h-10 shrink-0 rounded-xl flex items-center justify-center border border-border/40 bg-card/60 text-ink/60 hover:text-ink hover:border-primary/50 hover:bg-card/80 transition-colors duration-200 disabled:opacity-30 disabled:cursor-not-allowed"
-            aria-label="Exercise info"
-            data-ocid="workout-session.exercise_info_button"
-          >
-            <Info className="w-4 h-4" />
-          </button>
-        </div>
-      </div>
-
-      {/* ── Progress bar ── */}
-      <div className="px-5 pb-4">
-        <ProgressBar
-          current={current}
-          total={total}
-          label={`CARD ${current} OF ${total}`}
-        />
+      <div className="px-4 pb-3 shrink-0">
+        <ProgressBar current={current} total={total} />
       </div>
 
       {/* ── HERO CARD AREA ── */}
@@ -720,8 +677,8 @@ export default function WorkoutSessionPage() {
                 animate={{ opacity: 1, scale: 1, rotateY: 0 }}
                 exit={{ opacity: 0, scale: 0.96, rotateY: 60 }}
                 transition={{ duration: 0.35, ease: [0.34, 1.56, 0.64, 1] }}
-                className="card-fit rounded-[20px] border border-border/40 bg-card/40 flex items-center justify-center"
-                style={{ aspectRatio: "2.5/3.5", willChange: "transform" }}
+                className="w-full h-full rounded-[20px] border border-border/40 bg-card/40 flex items-center justify-center"
+                style={{ willChange: "transform" }}
                 data-ocid="workout-session.loading_state"
               >
                 <div className="flex flex-col items-center gap-4">
@@ -737,12 +694,11 @@ export default function WorkoutSessionPage() {
                 sessionCard={currentCard}
                 previousCard={previousCard}
                 gender={gender}
-                className="card-hero card-fit"
+                className="card-hero"
               />
             ) : (
               <div
-                className="card-fit rounded-[20px] border border-border/40 bg-card/20 flex items-center justify-center"
-                style={{ aspectRatio: "2.5/3.5" }}
+                className="w-full h-full rounded-[20px] border border-border/40 bg-card/20 flex items-center justify-center"
                 data-ocid="workout-session.empty_state"
               >
                 <p className="text-ink/50 font-body text-sm">
@@ -755,41 +711,41 @@ export default function WorkoutSessionPage() {
       </div>
 
       {/* ── Exercise info strip below card ── */}
+      {/* Keeps its height while a card is drawn, so the picture never jumps. */}
+      <div className="h-24 shrink-0 px-4">
       {currentCard && !isFlipping && !isAnimating && (
         <motion.div
           key={`info-${currentCard.card.id}-${current}`}
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35, delay: 0.2 }}
-          className="px-5 pt-2 pb-3 flex items-end justify-between"
+          className="flex h-full items-center justify-between gap-3"
         >
-          <div className="min-w-0 flex-1 mr-4">
-            <p className="text-xs font-body text-ink/60 uppercase tracking-widest mb-1">
-              {isJoker ? "CHALLENGE" : "EXERCISE"}
-            </p>
-            <h2 className="font-display font-bold text-2xl text-foreground uppercase tracking-wide leading-tight line-clamp-2 break-words">
+          <div className="min-w-0 flex-1">
+            <h2 className="font-display font-black text-2xl text-foreground leading-[1.1] line-clamp-3">
               {exerciseName}
             </h2>
+            {cue && (
+              <p
+                className="mt-1 font-body text-sm leading-tight text-ink/70 line-clamp-2"
+                data-ocid="workout-session.cue"
+              >
+                {cue}
+              </p>
+            )}
           </div>
           {!isJoker && (
             <div className="text-right shrink-0">
               {(isFreestandingHandstand || hasHoldTimer) && !holdStarted ? (
-                <div
-                  className="text-right"
-                  data-ocid="workout-session.hold_start_prompt"
+                <Button
+                  className="h-14 px-5 font-display font-black text-lg rounded-2xl"
+                  onClick={() => setHoldStarted(true)}
+                  aria-label={hasHoldTimer ? `Start ${currentCard.card.holdSeconds} second hold` : "Start"}
+                  data-ocid="workout-session.hold_start_button"
                 >
-                  <div className="text-xs font-body text-ink/60 uppercase tracking-widest mb-1.5">
-                    Ready for {exerciseName}?
-                  </div>
-                  <Button
-                    className="h-9 px-4 font-display font-black text-xs tracking-[0.12em] rounded-xl uppercase"
-                    onClick={() => setHoldStarted(true)}
-                    data-ocid="workout-session.hold_start_button"
-                  >
-                    <Play className="w-3.5 h-3.5 mr-1.5" />
-                    Start
-                  </Button>
-                </div>
+                  <Play className="w-4 h-4 mr-1.5" />
+                  {hasHoldTimer ? `${currentCard.card.holdSeconds} sec` : "Start"}
+                </Button>
               ) : isFreestandingHandstand ? (
                 <div
                   className="text-right"
@@ -807,7 +763,7 @@ export default function WorkoutSessionPage() {
                 >
                   {holdComplete ? (
                     <div className="font-display font-black text-3xl text-primary leading-none tabular-nums text-shadow-glow">
-                      Hold complete!
+                      Done!
                     </div>
                   ) : (
                     <>
@@ -823,8 +779,8 @@ export default function WorkoutSessionPage() {
                   <div className="font-display font-black text-5xl text-primary leading-none text-shadow-glow tabular-nums">
                     {repCount}
                   </div>
-                  <div className="text-xs font-body text-ink/60 uppercase tracking-widest mt-1">
-                    REPS
+                  <div className="text-xs font-body text-ink/60 mt-0.5">
+                    reps
                   </div>
                 </>
               )}
@@ -832,20 +788,29 @@ export default function WorkoutSessionPage() {
           )}
         </motion.div>
       )}
-
-      {/* Remaining label */}
-      {remaining > 0 && !isFlipping && !isAnimating && (
-        <p className="text-center text-xs font-body text-ink/60 uppercase tracking-widest pb-2">
-          {remaining} card{remaining !== 1 ? "s" : ""} remaining
-        </p>
-      )}
+      </div>
 
       {/* ── NEXT CARD button ── */}
       <div
-        className="px-4 pt-1 relative flex flex-col gap-2 shrink-0"
+        className="px-4 relative flex gap-2 shrink-0"
         style={{ paddingBottom: "calc(12px + env(safe-area-inset-bottom))" }}
       >
+        <Button
+          type="button"
+          variant="ghost"
+          className="h-14 w-14 shrink-0 rounded-2xl border border-border/40 bg-card/60 text-ink/70 hover:text-ink disabled:opacity-30"
+          onClick={() => {
+            if (navigator.vibrate) navigator.vibrate(30);
+            goBackCard();
+          }}
+          disabled={cardHistoryLength === 0 || isDisabled}
+          aria-label="Previous card"
+          data-ocid="workout-session.back_card_button"
+        >
+          <ArrowLeft className="w-5 h-5" />
+        </Button>
         <motion.div
+          className="flex-1"
           whileTap={{ scale: 0.97 }}
           whileHover={{ scale: 1.01 }}
           animate={flashPress ? { scale: [1, 0.97, 1.02, 1] } : {}}
@@ -873,33 +838,6 @@ export default function WorkoutSessionPage() {
                 <ChevronRight className="w-5 h-5" />
               </span>
             )}
-          </Button>
-        </motion.div>
-
-        {/* ── BACK button ── */}
-        <motion.div whileTap={{ scale: 0.96 }} transition={{ duration: 0.2 }}>
-          <Button
-            type="button"
-            variant="ghost"
-            className={cn(
-              "w-full h-10 rounded-xl font-display font-bold text-sm tracking-[0.1em] uppercase transition-all duration-200",
-              "border border-border/30 bg-card/40",
-              cardHistoryLength === 0 || isDisabled
-                ? "opacity-30 cursor-not-allowed"
-                : "hover:bg-card/70 hover:border-border/60 text-ink/70 hover:text-ink",
-            )}
-            onClick={() => {
-              if (cardHistoryLength === 0 || isDisabled) return;
-              if (navigator.vibrate) navigator.vibrate(30);
-              goBackCard();
-            }}
-            disabled={cardHistoryLength === 0 || isDisabled}
-            data-ocid="workout-session.back_card_button"
-          >
-            <span className="flex items-center gap-1.5">
-              <ArrowLeft className="w-4 h-4" />
-              PREVIOUS CARD
-            </span>
           </Button>
         </motion.div>
       </div>
@@ -933,6 +871,7 @@ export default function WorkoutSessionPage() {
         loading={infoLoading}
         exerciseName={exerciseName}
         difficulty={selectedDifficulty ?? undefined}
+        cue={currentCard ? fullCue(currentCard.card) : undefined}
         onClose={() => setInfoPanelOpen(false)}
       />
 

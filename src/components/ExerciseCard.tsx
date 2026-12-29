@@ -7,7 +7,9 @@ import {
   resolveExerciseIllustration,
 } from "../data/exerciseAssets";
 import { useOnboarding } from "../hooks/use-onboarding";
-import { jokerStepAmount, type WorkoutGender } from "../hooks/use-workout";
+import type { WorkoutGender } from "../hooks/use-workout";
+import { ExercisePicture } from "./ExercisePicture";
+import { JokerComboGrid } from "./JokerComboGrid";
 
 interface CardData {
   suit: string;
@@ -47,66 +49,6 @@ interface ExerciseCardProps {
   gender?: WorkoutGender;
 }
 
-function toNum(v: number | bigint | undefined | null): number {
-  if (v == null) return 0;
-  return typeof v === "bigint" ? Number(v) : v;
-}
-
-/**
- * Returns an optional tempo cue (descent/pause timing) for exercises that
- * require a controlled tempo. Shown on screen below the rep count.
- */
-function getTempoCue(exerciseName: string): string | null {
-  const n = exerciseName.toLowerCase();
-  if (n.includes("pike push-up slow") || n.includes("pike push up slow")) {
-    return "3-sec descent";
-  }
-  if (n.includes("push-up negative") || n.includes("negative push")) {
-    return "5-sec descent";
-  }
-  if (
-    n.includes("bench dip slow negative") ||
-    n.includes("negative bench dip")
-  ) {
-    return "5-sec descent";
-  }
-  return null;
-}
-
-/**
- * Returns an optional subtext note shown under the exercise name for cards
- * that share an illustration but need a distinguishing label or extra cue.
- */
-function getExerciseSubtext(exerciseName: string): string | null {
-  const n = exerciseName.toLowerCase();
-  if (n.includes("horizontal row")) return "Body parallel";
-  if (n.includes("incline row")) return "Body at 45 deg";
-  if (n.includes("elevated bench dip")) return "feet also elevated";
-  if (n.includes("incline push")) return "hands on elevated surface";
-  return null;
-}
-
-function getDisplayReps(
-  sessionCard: SessionCardLocal,
-  previousCard?: SessionCardLocal | null,
-): number {
-  const rank = sessionCard.card.rank;
-  // Ace/King reps are already resolved at draw time (previous × 2 / ÷ 2);
-  // recomputing from previousCard doubles twice after going back.
-  if ((rank === "Ace" || rank === "King") && toNum(sessionCard.reps) > 0) {
-    return toNum(sessionCard.reps);
-  }
-  if (rank === "Ace") {
-    const prev = toNum(previousCard?.reps);
-    return prev > 0 ? prev * 2 : 2;
-  }
-  if (rank === "King") {
-    const prev = toNum(previousCard?.reps);
-    return Math.max(3, Math.ceil(prev > 0 ? prev / 2 : 1));
-  }
-  return toNum(sessionCard.reps);
-}
-
 function getDisplayExercise(
   sessionCard: SessionCardLocal,
   previousCard: SessionCardLocal | null | undefined,
@@ -137,151 +79,6 @@ function getDisplayExercise(
     ? sessionCard.card.imagePath
     : resolveExerciseIllustration(name, gender);
   return { name, illustration };
-}
-
-interface JokerComboStep {
-  reps: number;
-  exerciseName: string;
-  eachLeg?: boolean;
-  imagePath?: string;
-}
-
-/**
- * Renders one mini-illustration per Joker combo step, aligned 1:1 with the
- * numbered exercise list below it. Each illustration is resolved via
- * resolveExerciseIllustration(step.exerciseName, gender) so male/female mode
- * shows the correct illustration set. Falls back to the exercise name text if
- * an image fails to load.
- */
-function JokerMiniGrid({
-  steps,
-  gender,
-  accent,
-}: {
-  steps: JokerComboStep[];
-  gender: WorkoutGender;
-  accent: string;
-}) {
-  // 2x2 grid for the common 4-exercise case; responsive flex-wrap otherwise.
-  const gridStyle: React.CSSProperties =
-    steps.length === 4
-      ? {
-          display: "grid",
-          gridTemplateColumns: "1fr 1fr",
-          gridTemplateRows: "1fr 1fr",
-          gap: "6px",
-          width: "100%",
-          height: "100%",
-        }
-      : {
-          display: "flex",
-          flexWrap: "wrap",
-          gap: "6px",
-          width: "100%",
-          height: "100%",
-          alignContent: "center",
-          justifyContent: "center",
-        };
-
-  const cellFlex =
-    steps.length === 4 ? undefined : steps.length <= 2 ? "1 1 100%" : "1 1 45%";
-
-  return (
-    <div style={gridStyle}>
-      {steps.map((step, i) => (
-        <MiniIllustration
-          key={`${step.exerciseName}-${i}`}
-          step={step}
-          index={i}
-          gender={gender}
-          accent={accent}
-          flexBasis={cellFlex}
-        />
-      ))}
-    </div>
-  );
-}
-
-function MiniIllustration({
-  step,
-  index,
-  gender,
-  accent,
-  flexBasis,
-}: {
-  step: JokerComboStep;
-  index: number;
-  gender: WorkoutGender;
-  accent: string;
-  flexBasis?: string;
-}) {
-  const [imageFailed, setImageFailed] = useState(false);
-  const src =
-    step.imagePath ?? resolveExerciseIllustration(step.exerciseName, gender);
-
-  return (
-    <div
-      style={{
-        position: "relative",
-        borderRadius: "8px",
-        overflow: "hidden",
-        background: "#fafafa",
-        border: `1px solid ${accent.replace(")", " / 0.18)").replace("oklch(", "oklch(")}`,
-        padding: "8px",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        minHeight: 0,
-        minWidth: 0,
-        flex: flexBasis,
-        aspectRatio: flexBasis ? undefined : "1 / 1",
-      }}
-    >
-      {/* Numbered badge aligned to the list item index */}
-      <span
-        style={{
-          position: "absolute",
-          top: "2px",
-          left: "4px",
-          fontSize: "8px",
-          fontWeight: "900",
-          color: accent,
-          letterSpacing: "0.5px",
-          zIndex: 2,
-        }}
-      >
-        {index + 1}.
-      </span>
-      {imageFailed ? (
-        <span
-          style={{
-            fontSize: "8px",
-            fontWeight: "700",
-            color: "oklch(0.20 0.01 var(--neutral-hue))",
-            textAlign: "center",
-            lineHeight: 1.2,
-            padding: "2px",
-            textTransform: "uppercase",
-            letterSpacing: "0.3px",
-          }}
-        >
-          {step.exerciseName}
-        </span>
-      ) : (
-        <img
-          src={src}
-          alt={step.exerciseName}
-          loading="lazy"
-          style={{
-            width: "100%",
-            height: "100%",
-            objectFit: "contain",
-          }}
-          onError={() => setImageFailed(true)}
-        />
-      )}
-    </div>
-  );
 }
 
 export const ExerciseCard: React.FC<ExerciseCardProps> = ({
@@ -340,7 +137,6 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
     ? SUIT_CONFIG.Joker
     : (SUIT_CONFIG[suit] ?? SUIT_CONFIG.Hearts);
 
-  const reps = getDisplayReps(sessionCard, previousCard);
   const exercise = getDisplayExercise(sessionCard, previousCard, gender);
   // Only the modifiers keep a corner label; number ranks and Queens show just the suit.
   const displayValue = isAce ? "A" : isKing ? "K" : isJoker ? "\u2605" : "";
@@ -362,8 +158,7 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
 
   const cardWrapper: React.CSSProperties = {
     width: "100%",
-    maxWidth: "320px",
-    aspectRatio: "2.5/3.5",
+    height: "100%",
     borderRadius: "16px",
     overflow: "hidden",
     position: "relative",
@@ -415,7 +210,6 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
   if (isJoker) {
     const exerciseName = sessionCard.card.exercise || "";
     const jokerComboList = sessionCard.card.jokerComboList ?? [];
-    const isComboJoker = jokerComboList.length > 0;
     const jokerAccent = "oklch(var(--primary))";
 
     return (
@@ -457,149 +251,37 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
           </div>
         )}
         <div
-          style={{
-            padding: "12px 16px",
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-          }}
+          className="flex items-center justify-between px-3 py-1.5 font-display text-lg font-black leading-none"
+          style={{ color: jokerAccent }}
         >
-          <span
-            style={{
-              fontSize: "26px",
-              fontWeight: "900",
-              color: jokerAccent,
-              textShadow: "0 0 12px oklch(var(--primary-fill) / 0.9)",
-            }}
-          >
-            {"\u2605"}
-          </span>
-          <span
-            style={{
-              fontSize: "12px",
-              letterSpacing: "3px",
-              color: jokerAccent,
-              fontWeight: "700",
-              textTransform: "uppercase",
-            }}
-          >
-            WILD CARD
-          </span>
-          <span
-            style={{
-              fontSize: "26px",
-              fontWeight: "900",
-              color: jokerAccent,
-              textShadow: "0 0 12px oklch(var(--primary-fill) / 0.9)",
-            }}
-          >
-            {"★"}
-          </span>
+          <span aria-hidden="true">{"\u2605"}</span>
+          <span className="text-sm tracking-[0.2em]">JOKER</span>
+          <span aria-hidden="true">{"\u2605"}</span>
         </div>
-        <div style={{ textAlign: "center", marginBottom: "6px" }}>
-          <span
-            style={{
-              fontSize: "28px",
-              fontWeight: "900",
-              letterSpacing: "6px",
-              color: jokerAccent,
-              textShadow: "0 0 20px oklch(var(--primary-fill) / 0.9)",
-            }}
-          >
-            JOKER
-          </span>
-        </div>
-        <div
-          style={{
-            margin: "0 16px",
-            borderRadius: "10px",
-            overflow: "hidden",
-            background: "oklch(var(--primary-fill) / 0.04)",
-            border: "1px solid oklch(var(--primary) / 0.2)",
-            flex: 1,
-            minHeight: 0,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: isComboJoker ? "8px" : 0,
-          }}
-        >
-          {isComboJoker ? (
-            <JokerMiniGrid
-              steps={jokerComboList}
-              gender={gender}
-              accent={jokerAccent}
-            />
-          ) : (
-            <img
-              src={
-                illustrationFailed
-                  ? resolveExerciseIllustration(exerciseName || "plank", gender)
-                  : (sessionCard.card.imagePath ??
-                    resolveExerciseIllustration(
-                      exerciseName || "plank",
-                      gender,
-                    ))
-              }
-              onError={() => {
-                if (!illustrationFailed) setIllustrationFailed(true);
-              }}
-              alt="Challenge"
-              style={{
-                width: "100%",
-                height: "100%",
-                objectFit: "contain",
-                padding: "8px",
-              }}
-            />
-          )}
-        </div>
-        <div
-          style={{
-            background: "oklch(0.08 0.005 var(--neutral-hue))",
-            padding: "10px 14px",
-            textAlign: "center",
-          }}
-        >
-          {isComboJoker ? (
-            <>
-              <div
-                style={{
-                  fontSize: "12px",
-                  color: "oklch(var(--primary) / 0.6)",
-                  letterSpacing: "2px",
-                  textTransform: "uppercase",
-                  marginBottom: "4px",
-                }}
-              >
-                JOKER
-              </div>
-              {jokerComboList.map((step, i) => (
-                <div
-                  key={`${step.exerciseName}-${i}`}
-                  style={{
-                    fontSize: "12px",
-                    fontWeight: "700",
-                    color: jokerAccent,
-                    letterSpacing: "0.5px",
-                    lineHeight: 1.5,
-                  }}
-                >
-                  {i + 1}. {jokerStepAmount(step)} {step.exerciseName}
-                  {step.eachLeg ? " (each leg)" : ""}
-                </div>
-              ))}
-            </>
+        <div className="min-h-0 flex-1 px-2 pb-2">
+          {jokerComboList.length > 0 ? (
+            <JokerComboGrid steps={jokerComboList} gender={gender} />
           ) : (
             <div
-              style={{
-                fontSize: "12px",
-                color: "oklch(var(--primary) / 0.6)",
-                letterSpacing: "2px",
-                textTransform: "uppercase",
-              }}
+              className="h-full rounded-xl p-3"
+              style={{ background: "oklch(0.98 0.005 70)" }}
             >
-              CHALLENGE
+              <ExercisePicture
+                src={
+                  illustrationFailed
+                    ? resolveExerciseIllustration(
+                        exerciseName || "plank",
+                        gender,
+                      )
+                    : (sessionCard.card.imagePath ??
+                      resolveExerciseIllustration(
+                        exerciseName || "plank",
+                        gender,
+                      ))
+                }
+                alt="Challenge"
+                onError={() => setIllustrationFailed(true)}
+              />
             </div>
           )}
         </div>
@@ -657,40 +339,20 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
         />
       )}
 
-      {/* Corner rank + suit */}
+      {/* Suit, modifier and logo: one slim row, the rest is picture */}
       <div
-        style={{
-          padding: "10px 12px 0",
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "flex-start",
-          position: "relative",
-          zIndex: 1,
-        }}
+        className="relative z-[1] flex h-9 shrink-0 items-center justify-between px-3 font-display font-black leading-none"
+        style={{ color: accentColor }}
       >
-        <div>
-          <div
-            style={{
-              fontSize: isSpecial ? "28px" : "22px",
-              fontWeight: "900",
-              color: accentColor,
-              textShadow: `0 0 10px ${glowColor}`,
-              lineHeight: 1,
-            }}
-          >
-            {displayValue}
-          </div>
-          <div
-            style={{
-              fontSize: "16px",
-              color: accentColor,
-              lineHeight: 1,
-              marginTop: "1px",
-            }}
-          >
-            {suitCfg.symbol}
-          </div>
-        </div>
+        <span className="text-lg">
+          {displayValue} {suitCfg.symbol}
+        </span>
+        {(isAce || isKing) && (
+          <span className="text-sm tracking-[0.1em]">
+            {isAce ? "DOUBLE" : "HALF"}{" "}
+            {sessionCard.card.holdSeconds ? "TIME" : "REPS"}
+          </span>
+        )}
         <img
           src="/assets/images/mbw-logo-white-icon.webp"
           alt="MBW"
@@ -710,8 +372,8 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
       <div
         style={{
           flex: 1,
-          margin: "6px 12px",
-          borderRadius: "8px",
+          margin: "0 8px 8px",
+          borderRadius: "12px",
           overflow: "hidden",
           background:
             "radial-gradient(ellipse at 50% 40%, oklch(0.99 0.005 70) 0%, oklch(0.97 0.008 70) 60%, oklch(0.95 0.012 70) 100%)",
@@ -724,7 +386,7 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          padding: "14px",
+          padding: "6px",
         }}
       >
         {sessionCard.card.illustrationComingSoon ? (
@@ -753,254 +415,16 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
             </span>
           </div>
         ) : (
-          <img
+          <ExercisePicture
             src={
               illustrationFailed
                 ? resolveExerciseIllustration(exercise.name, gender)
                 : exercise.illustration
             }
             alt={exercise.name}
-            style={{
-              width: "100%",
-              height: "100%",
-              objectFit: "contain",
-            }}
-            onError={() => {
-              if (!illustrationFailed) setIllustrationFailed(true);
-            }}
+            onError={() => setIllustrationFailed(true)}
           />
         )}
-      </div>
-
-      {/* Bottom strip — original black strip design with white typography */}
-      <div
-        style={{
-          background: "var(--card-black, oklch(0.08 0.005 var(--neutral-hue)))",
-          padding: "8px 12px 10px",
-          position: "relative",
-          zIndex: 1,
-        }}
-      >
-        {isAce && (
-          <div
-            style={{
-              fontSize: "12px",
-              letterSpacing: "2px",
-              color: "oklch(var(--prestige))",
-              fontWeight: "700",
-              background: "oklch(var(--prestige-fill) / 0.12)",
-              border: "1px solid oklch(var(--prestige) / 0.3)",
-              borderRadius: "3px",
-              display: "inline-block",
-              padding: "2px 6px",
-              marginBottom: "3px",
-            }}
-          >
-            ACE · DOUBLE {sessionCard.card.holdSeconds ? "TIME" : "REPS"}
-          </div>
-        )}
-        {isKing && (
-          <div
-            style={{
-              fontSize: "12px",
-              letterSpacing: "2px",
-              color: "oklch(0.78 0.04 var(--neutral-hue))",
-              fontWeight: "700",
-              background: "oklch(0.78 0.04 var(--neutral-hue) / 0.08)",
-              border: "1px solid oklch(0.78 0.04 var(--neutral-hue) / 0.25)",
-              borderRadius: "3px",
-              display: "inline-block",
-              padding: "2px 6px",
-              marginBottom: "3px",
-            }}
-          >
-            KING · HALF {sessionCard.card.holdSeconds ? "TIME" : "REPS"}
-          </div>
-        )}
-        {/* Reps or isometric hold seconds — the full cue text lives in the
-            Exercise Info panel now, not duplicated here on the card face. */}
-        {sessionCard.card.holdSeconds ? (
-          /* Isometric hold — show countdown seconds instead of reps */
-          <div style={{ display: "flex", alignItems: "baseline", gap: "4px" }}>
-            <span
-              style={{
-                fontSize: "42px",
-                fontWeight: "900",
-                color: "oklch(var(--primary))",
-                lineHeight: 1,
-                textShadow: "0 2px 8px oklch(0 0 0 / 0.5)",
-                letterSpacing: "-1px",
-                fontFamily: "var(--font-display, 'Space Grotesk', sans-serif)",
-              }}
-            >
-              {sessionCard.card.holdSeconds}
-            </span>
-            <span
-              style={{
-                fontSize: "14px",
-                fontWeight: "700",
-                color: "oklch(var(--primary) / 0.8)",
-                fontFamily: "var(--font-display, 'Space Grotesk', sans-serif)",
-              }}
-            >
-              sec
-            </span>
-          </div>
-        ) : (
-          /* Normal rep count */
-          <div style={{ display: "flex", alignItems: "baseline", gap: "6px" }}>
-            {(isAce || isKing) && (
-              <span
-                style={{
-                  fontSize: "16px",
-                  fontWeight: "700",
-                  color: isAce
-                    ? "oklch(var(--prestige) / 0.8)"
-                    : "oklch(0.78 0.04 var(--neutral-hue) / 0.8)",
-                }}
-              >
-                {isAce ? "\u00d72" : "\u00f72"}
-              </span>
-            )}
-            <span
-              style={{
-                fontSize: "42px",
-                fontWeight: "900",
-                color: "oklch(0.97 0.005 var(--neutral-hue))",
-                lineHeight: 1,
-                textShadow: "0 2px 8px oklch(0 0 0 / 0.5)",
-                letterSpacing: "-1px",
-                fontFamily: "var(--font-display, 'Space Grotesk', sans-serif)",
-              }}
-            >
-              {reps}
-            </span>
-          </div>
-        )}
-        <div
-          style={{
-            fontSize: "12px",
-            fontWeight: "700",
-            color: "oklch(0.92 0.01 var(--neutral-hue))",
-            textTransform: "uppercase",
-            letterSpacing: "0.5px",
-            lineHeight: 1.2,
-            marginTop: "1px",
-            fontFamily: "var(--font-display, 'Space Grotesk', sans-serif)",
-          }}
-        >
-          {exercise.name}
-        </div>
-        {/* Tempo cue for slow/negative exercises (the deck's own cue wins) */}
-        {(() => {
-          if (sessionCard.card.specialInstruction) return null;
-          const tempo = getTempoCue(exercise.name);
-          if (!tempo) return null;
-          return (
-            <div
-              style={{
-                fontSize: "12px",
-                fontWeight: "700",
-                color: "oklch(var(--prestige))",
-                letterSpacing: "1px",
-                textTransform: "uppercase",
-                marginTop: "2px",
-                background: "oklch(var(--prestige-fill) / 0.12)",
-                border: "1px solid oklch(var(--prestige) / 0.3)",
-                borderRadius: "3px",
-                display: "inline-block",
-                padding: "1px 5px",
-              }}
-            >
-              {tempo}
-            </div>
-          );
-        })()}
-        {/* The deck's coaching cue ("Feet elevated", "2 sec hold at top"),
-            else a built-in note for cards that share an illustration. */}
-        {(() => {
-          const sub =
-            sessionCard.card.specialInstruction ||
-            getExerciseSubtext(exercise.name);
-          if (!sub) return null;
-          return (
-            <div
-              style={{
-                fontSize: "12px",
-                fontWeight: "600",
-                color: "oklch(var(--primary) / 0.85)",
-                letterSpacing: "0.5px",
-                textTransform: "uppercase",
-                marginTop: "2px",
-              }}
-            >
-              {sub}
-            </div>
-          );
-        })()}
-        {/* Each leg / each side label */}
-        {(sessionCard.card.eachLeg || sessionCard.card.eachSide) &&
-          !/each (leg|side)/i.test(sessionCard.card.specialInstruction ?? "") && (
-          <div
-            style={{
-              fontSize: "12px",
-              fontWeight: "600",
-              color: "oklch(var(--primary) / 0.8)",
-              letterSpacing: "1px",
-              textTransform: "uppercase",
-              marginTop: "1px",
-            }}
-          >
-            {sessionCard.card.eachSide ? "each side" : "each leg"}
-          </div>
-        )}
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "3px",
-            marginTop: "3px",
-          }}
-        >
-          <span style={{ fontSize: "12px", color: suitCfg.accent }}>
-            {suitCfg.symbol}
-          </span>
-        </div>
-      </div>
-
-      {/* Bottom-right rotated corner rank — pinned above the strip */}
-      <div
-        style={{
-          position: "absolute",
-          bottom: "64px",
-          right: "12px",
-          textAlign: "right",
-          transform: "rotate(180deg)",
-          zIndex: 2,
-        }}
-      >
-        <div
-          style={{
-            fontSize: "16px",
-            fontWeight: "900",
-            color: accentColor,
-            opacity: 0.5,
-            lineHeight: 1,
-          }}
-        >
-          {displayValue}
-        </div>
-        <div
-          style={{
-            fontSize: "12px",
-            color: accentColor,
-            opacity: 0.5,
-            lineHeight: 1,
-            marginTop: "1px",
-          }}
-        >
-          {suitCfg.symbol}
-        </div>
       </div>
     </div>
   );

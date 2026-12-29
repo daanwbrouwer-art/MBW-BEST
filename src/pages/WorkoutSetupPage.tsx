@@ -1490,7 +1490,7 @@ function IdleShufflePreview({
           position: "relative",
         }}
       >
-        <PlayingCard card={defaultCard} />
+        <PlayingCard card={defaultCard} className="mx-auto w-48" />
         <div
           style={{
             position: "absolute",
@@ -1542,7 +1542,7 @@ function IdleShufflePreview({
           transition={{ duration: 0.6, ease: [0.4, 0, 0.2, 1] }}
           style={{ transformStyle: "preserve-3d", perspective: 1000 }}
         >
-          <PlayingCard card={currentCard} />
+          <PlayingCard card={currentCard} className="mx-auto w-48" />
         </motion.div>
       </AnimatePresence>
       <div

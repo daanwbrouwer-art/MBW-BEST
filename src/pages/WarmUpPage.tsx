@@ -1,3 +1,4 @@
+import { ExercisePicture } from "@/components/ExercisePicture";
 import { Button } from "@/components/ui/button";
 import { cardImage } from "@/data/warmupArt";
 import { WARM_UPS, WARM_UP_TIPS, type WarmUpMove } from "@/data/warmups";
@@ -186,15 +187,13 @@ export default function WarmUpPage() {
               className="w-full text-left rounded-2xl bg-card border border-border/60 overflow-hidden active:scale-[0.99] transition-smooth"
               data-ocid={`warm-up.card.${i}`}
             >
-              <div className="relative bg-white aspect-[3/2]">
-                <div className="absolute inset-0 grid grid-rows-[minmax(0,1fr)] place-items-center">
-                  <motion.img
-                    layoutId={`warm-up-${i}`}
-                    src={cardImage(m, gender)}
-                    alt=""
-                    className="max-w-full max-h-full"
-                  />
-                </div>
+              <div className="relative bg-white aspect-square">
+                <motion.div
+                  layoutId={`warm-up-${i}`}
+                  className="absolute inset-3"
+                >
+                  <ExercisePicture src={cardImage(m, gender)} alt="" />
+                </motion.div>
                 <span
                   className="absolute top-2 left-2 w-7 h-7 rounded-full flex items-center justify-center font-display font-black text-xs"
                   style={{
@@ -357,14 +356,13 @@ export function CardViewer({
         aria-label="Show the picture bigger"
         data-ocid="warm-up.viewer.picture"
       >
-        <motion.img
+        <motion.div
           key={index}
           layoutId={grownFrom === index ? `warm-up-${index}` : undefined}
-          src={cardImage(move, gender)}
-          alt={move.name}
-          draggable={false}
-          className="max-w-full max-h-full rounded-2xl"
-        />
+          className="h-full w-full p-3"
+        >
+          <ExercisePicture src={cardImage(move, gender)} alt={move.name} />
+        </motion.div>
       </motion.button>
 
       <button

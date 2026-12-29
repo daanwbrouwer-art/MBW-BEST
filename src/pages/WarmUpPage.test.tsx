@@ -68,8 +68,8 @@ describe("WarmUpPage", () => {
     expect(cards.length).toBe(moves.length);
     // every card has its picture, its how-to under it, and no timer
     const srcs = [
-      ...host.querySelectorAll('[data-ocid^="warm-up.card."] img'),
-    ].map((i) => i.getAttribute("src"));
+      ...host.querySelectorAll('[data-ocid^="warm-up.card."] image'),
+    ].map((i) => i.getAttribute("href"));
     expect(srcs.every(Boolean)).toBe(true);
     expect(srcs).not.toContain(COMING_SOON_ILLUSTRATION); // every warm-up move has art now
     expect(srcs.some((s) => s?.startsWith("/assets/exercises/"))).toBe(true);

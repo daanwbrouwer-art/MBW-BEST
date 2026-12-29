@@ -33,7 +33,7 @@ it("shows the deck card's own picture, not the name lookup's", () => {
       />,
     ),
   );
-  const img = host.querySelector('img[alt="Wall Shoulder Tap"]');
-  expect(img?.getAttribute("src")).toBe(imageUrl);
+  const img = host.querySelector('svg[aria-label="Wall Shoulder Tap"] image');
+  expect(img?.getAttribute("href")).toBe(imageUrl);
   act(() => root.unmount());
 });

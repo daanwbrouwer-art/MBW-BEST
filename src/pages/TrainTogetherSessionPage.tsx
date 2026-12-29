@@ -1,7 +1,7 @@
 import { FriendProfileSheet } from "@/components/FriendsPanel";
 import { PartyUnavailable } from "@/components/PartyUnavailable";
 import { cn } from "@/lib/utils";
-import { Logo } from "@/components/Logo";
+import { ExercisePicture } from "@/components/ExercisePicture";
 import { ProgressBar } from "@/components/ProgressBar";
 import {
   AlertDialog,
@@ -325,7 +325,7 @@ function SessionRunner({
     }
   }, [session.status]);
 
-  useSpokenCount(holdCountdown, !!current?.isIsometric, holdComplete);
+  useSpokenCount(holdCountdown, !!current?.isIsometric, holdComplete, gender);
 
   // Same tick-every-second / vibrate-on-complete pattern used everywhere
   // else in the app for isometric hold exercises. Keyed off the shared
@@ -397,7 +397,7 @@ function SessionRunner({
   if (!current) return null;
 
   return (
-    <div className="min-h-dvh bg-background flex flex-col max-w-[430px] mx-auto relative">
+    <div className="h-dvh overflow-y-auto bg-background flex flex-col max-w-[430px] mx-auto relative">
       <div
         className="pointer-events-none fixed inset-0 max-w-[430px] mx-auto"
         style={{
@@ -406,7 +406,7 @@ function SessionRunner({
         }}
       />
 
-      <header className="relative flex items-center gap-3 px-5 pt-12 pb-4">
+      <header className="relative flex items-center gap-3 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-2 shrink-0">
         <AlertDialog open={quitOpen} onOpenChange={setQuitOpen}>
           <AlertDialogTrigger asChild>
             <button
@@ -436,15 +436,21 @@ function SessionRunner({
             </AlertDialogFooter>
           </AlertDialogContent>
         </AlertDialog>
-        <Logo size="sm" iconOnly className="opacity-70" />
+        <p className="font-display font-black text-base text-foreground tabular-nums">
+          <span className="sr-only">Exercise </span>
+          {index + 1}
+          <span className="sr-only"> of </span>
+          <span aria-hidden="true">/</span>
+          {total}
+        </p>
       </header>
 
-      <div className="relative px-5 pb-3 flex flex-col gap-3">
-        <ProgressBar current={index + 1} total={total} label="PARTY" />
+      <div className="relative px-4 pb-3 flex flex-col gap-3 shrink-0">
+        <ProgressBar current={index + 1} total={total} />
         <LiveStatsStrip participants={participants} total={total} />
       </div>
 
-      <div className="relative flex-1 px-5 flex flex-col">
+      <div className="relative flex-1 min-h-0 px-4 flex flex-col">
         <AnimatePresence mode="wait">
           <motion.div
             key={current.key}
@@ -452,13 +458,12 @@ function SessionRunner({
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -24 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="flex-1 flex flex-col"
+            className="flex-1 min-h-0 flex flex-col"
           >
             <div
-              className="relative w-full rounded-3xl overflow-hidden mb-4"
+              className="relative w-full flex-1 min-h-[180px] rounded-3xl overflow-hidden p-3"
               style={{
-                aspectRatio: "1 / 1",
-                background: "oklch(var(--s16) 0.01 var(--neutral-hue))",
+                background: "oklch(0.98 0.005 70)",
                 border: current.modifier
                   ? `1.5px solid ${current.modifier === "double" ? "oklch(var(--prestige) / 0.4)" : "oklch(var(--t78) 0.04 var(--neutral-hue) / 0.35)"}`
                   : "1px solid oklch(var(--pulse) / 0.2)",
@@ -467,10 +472,9 @@ function SessionRunner({
                   : undefined,
               }}
             >
-              <img
+              <ExercisePicture
                 src={customExerciseImage(current.name, gender)}
                 alt={current.name}
-                className="w-full h-full object-cover"
               />
               {current.modifier && (
                 <div
@@ -489,11 +493,8 @@ function SessionRunner({
               )}
             </div>
 
-            <div className="flex items-end justify-between mb-2">
-              <div className="min-w-0 flex-1 mr-4">
-                <p className="text-xs font-body text-ink/60 uppercase tracking-widest mb-1">
-                  STEP {index + 1} OF {total}
-                </p>
+            <div className="flex min-h-24 shrink-0 items-center justify-between gap-3 py-2">
+              <div className="min-w-0 flex-1">
                 {owner && (
                   <p
                     className="text-xs font-display font-bold uppercase tracking-widest mb-1"
@@ -503,44 +504,26 @@ function SessionRunner({
                     {owner.username}'s turn
                   </p>
                 )}
-                <h2 className="font-display font-bold text-2xl text-foreground uppercase tracking-wide leading-tight">
+                <h2 className="font-display font-black text-2xl text-foreground leading-[1.1] line-clamp-2">
                   {current.name}
-                  {current.eachSide && (
-                    <span className="text-sm text-muted-foreground normal-case tracking-normal font-body">
-                      {" "}
-                      (each side)
-                    </span>
-                  )}
                 </h2>
-                {current.modifier && (
-                  <p
-                    className="text-xs font-display font-bold uppercase tracking-widest mt-1"
-                    style={{
-                      color:
-                        current.modifier === "double"
-                          ? "oklch(var(--prestige))"
-                          : "oklch(var(--t78) 0.04 var(--neutral-hue))",
-                    }}
-                  >
-                    {current.modifier === "double"
-                      ? "Double the previous exercise"
-                      : "Half the previous exercise"}
-                  </p>
+                {current.eachSide && (
+                  <p className="mt-1 font-body text-sm text-ink/70">Each side</p>
                 )}
               </div>
               <div className="text-right shrink-0">
                 {current.isIsometric ? (
                   holdComplete ? (
                     <div className="font-display font-black text-2xl text-pulse leading-none tabular-nums text-shadow-glow">
-                      Hold complete!
+                      Done!
                     </div>
                   ) : (
                     <>
                       <div className="font-display font-black text-5xl text-pulse leading-none text-shadow-glow tabular-nums">
                         {holdCountdown}
                       </div>
-                      <div className="text-xs font-body text-ink/60 uppercase tracking-widest mt-1">
-                        SECONDS
+                      <div className="text-xs font-body text-ink/60 mt-0.5">
+                        seconds
                       </div>
                     </>
                   )
@@ -549,8 +532,8 @@ function SessionRunner({
                     <div className="font-display font-black text-5xl text-pulse leading-none text-shadow-glow tabular-nums">
                       {current.value}
                     </div>
-                    <div className="text-xs font-body text-ink/60 uppercase tracking-widest mt-1">
-                      REPS
+                    <div className="text-xs font-body text-ink/60 mt-0.5">
+                      reps
                     </div>
                   </>
                 )}
@@ -560,7 +543,7 @@ function SessionRunner({
         </AnimatePresence>
       </div>
 
-      <div className="px-5 pt-1 pb-6">
+      <div className="px-4 pb-[calc(12px+env(safe-area-inset-bottom))] shrink-0">
         <motion.div whileTap={{ scale: 0.97 }} whileHover={{ scale: 1.01 }}>
           <Button
             variant="pulse"
@@ -576,7 +559,7 @@ function SessionRunner({
               </span>
             ) : (
               <span className="flex items-center gap-2">
-                NEXT EXERCISE
+                NEXT
                 <ChevronRight className="w-5 h-5" />
               </span>
             )}

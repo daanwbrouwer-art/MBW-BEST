@@ -1,8 +1,9 @@
 import { JokerChallenge } from "@/backend";
+import { JokerComboGrid } from "@/components/JokerComboGrid";
 import { Button } from "@/components/ui/button";
-import { resolveExerciseIllustration } from "@/data/exerciseAssets";
 import { useOnboarding } from "@/hooks/use-onboarding";
-import { type WorkoutGender, jokerStepAmount } from "@/hooks/use-workout";
+import type { WorkoutGender } from "@/hooks/use-workout";
+import { cn } from "@/lib/utils";
 import { JOKER_CHALLENGE_EMOJI, JOKER_CHALLENGE_LABEL } from "@/types/workout";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
@@ -43,13 +44,9 @@ export function JokerOverlay({
 
   const isComboJoker = jokerComboList && jokerComboList.length > 0;
   const challengeKey: string = challenge ?? JokerChallenge.DeadHang30;
-  // Always refer to the Joker as "Joker" — never "Combo Finisher".
-  const challengeLabel = isComboJoker
-    ? "Joker"
-    : (JOKER_CHALLENGE_LABEL[challengeKey] ?? "Complete a challenge!");
-  const challengeEmoji = isComboJoker
-    ? "🃏"
-    : (JOKER_CHALLENGE_EMOJI[challengeKey] ?? "🏋️");
+  const challengeLabel =
+    JOKER_CHALLENGE_LABEL[challengeKey] ?? "Complete a challenge!";
+  const challengeEmoji = JOKER_CHALLENGE_EMOJI[challengeKey] ?? "🏋️";
   const totalSeconds = isComboJoker ? 0 : getChallengeSeconds(challenge);
 
   const [countdown, setCountdown] = useState(totalSeconds);
@@ -117,7 +114,7 @@ export function JokerOverlay({
           transition={{ duration: 0.4, ease: [0.34, 1.56, 0.64, 1] }}
           // Scrollable overlay so the Continue button is always reachable,
           // even on small viewports with long combo lists.
-          className="dark text-foreground fixed inset-0 z-50 flex flex-col items-center justify-start overflow-y-auto py-8"
+          className="dark text-foreground fixed inset-0 z-50 flex flex-col items-center justify-start overflow-y-auto py-4"
           style={{
             background:
               "radial-gradient(ellipse at 50% 30%, oklch(0.2 0.07 var(--primary-h)) 0%, oklch(0.08 0.015 var(--neutral-hue)) 100%)",
@@ -163,19 +160,27 @@ export function JokerOverlay({
               damping: 24,
               delay: 0.1,
             }}
-            className="relative w-full max-w-sm px-6 text-center my-auto"
+            className={cn(
+              "relative w-full text-center my-auto",
+              isComboJoker ? "max-w-[430px] px-4" : "max-w-sm px-6",
+            )}
           >
             {/* Header */}
-            <motion.div
-              animate={{ rotate: [0, -6, 6, -3, 0] }}
-              transition={{ duration: 0.7, delay: 0.3 }}
-              className="text-7xl mb-3 leading-none"
-            >
-              🃏
-            </motion.div>
+            {!isComboJoker && (
+              <motion.div
+                animate={{ rotate: [0, -6, 6, -3, 0] }}
+                transition={{ duration: 0.7, delay: 0.3 }}
+                className="text-7xl mb-3 leading-none"
+              >
+                🃏
+              </motion.div>
+            )}
 
             <h2
-              className="font-display font-black text-6xl mb-1 tracking-tight"
+              className={cn(
+                "font-display font-black mb-1 tracking-tight",
+                isComboJoker ? "text-4xl" : "text-6xl",
+              )}
               style={{
                 color: "oklch(var(--primary))",
                 textShadow:
@@ -184,13 +189,18 @@ export function JokerOverlay({
             >
               JOKER!
             </h2>
-            <p className="text-muted-foreground font-body text-xs mb-5 uppercase tracking-[0.25em]">
-              Wild Challenge Drawn
+            <p className="text-muted-foreground font-body text-xs mb-4 uppercase tracking-[0.2em]">
+              {isComboJoker
+                ? "No rest between exercises"
+                : "Wild Challenge Drawn"}
             </p>
 
             {/* Challenge card */}
             <div
-              className="rounded-2xl px-5 py-5 mb-5 backdrop-blur-md border"
+              className={cn(
+                "rounded-2xl mb-4 backdrop-blur-md border",
+                isComboJoker ? "p-2" : "px-5 py-5",
+              )}
               style={{
                 background: "oklch(0.14 0.02 var(--neutral-hue) / 0.85)",
                 borderColor: "oklch(var(--primary) / 0.35)",
@@ -198,74 +208,18 @@ export function JokerOverlay({
                   "0 0 30px oklch(var(--primary-fill) / 0.12), inset 0 0 40px oklch(var(--primary-fill) / 0.04)",
               }}
             >
-              <div className="text-4xl mb-2">{challengeEmoji}</div>
-              <p className="font-display font-bold text-lg text-foreground mb-3 leading-snug">
-                {challengeLabel}
-              </p>
-
-              {/* Combo Joker: per-exercise mini-illustration grid aligned 1:1
-                  with the numbered list below. Each illustration is resolved
-                  via resolveExerciseIllustration(step.exerciseName, gender) so
-                  male/female mode shows the correct illustration set. */}
-              {isComboJoker ? (
-                <div className="w-full mb-3 text-left">
-                  <div
-                    className="mx-auto mb-3 rounded-xl p-2"
-                    style={{
-                      background: "oklch(0.16 0.015 var(--neutral-hue))",
-                      border: "1px solid oklch(var(--primary) / 0.18)",
-                    }}
-                  >
-                    <div
-                      className="grid gap-2"
-                      style={{
-                        gridTemplateColumns:
-                          jokerComboList!.length === 4 ? "1fr 1fr" : "1fr 1fr",
-                      }}
-                    >
-                      {jokerComboList!.map((step, i) => (
-                        <OverlayMiniIllustration
-                          key={`${step.exerciseName}-${i}`}
-                          step={step}
-                          index={i}
-                          gender={gender}
-                        />
-                      ))}
-                    </div>
-                  </div>
-                  {jokerComboList!.map((step, i) => (
-                    <div
-                      key={`${step.exerciseName}-${i}`}
-                      className="flex items-center gap-2 py-1.5"
-                      style={{
-                        borderBottom:
-                          i < jokerComboList!.length - 1
-                            ? "1px solid oklch(var(--primary) / 0.15)"
-                            : "none",
-                      }}
-                    >
-                      <span
-                        className="font-display font-black text-base shrink-0 w-6 text-center"
-                        style={{ color: "oklch(var(--primary))" }}
-                      >
-                        {i + 1}.
-                      </span>
-                      <span className="font-display font-bold text-sm text-foreground flex-1">
-                        {jokerStepAmount(step)} {step.exerciseName}
-                        {step.eachLeg && (
-                          <span
-                            className="text-xs font-body font-normal ml-1"
-                            style={{ color: "oklch(var(--primary) / 0.7)" }}
-                          >
-                            (each leg)
-                          </span>
-                        )}
-                      </span>
-                    </div>
-                  ))}
-                  <p className="text-xs text-muted-foreground mt-2 uppercase tracking-wider font-body">
-                    No rest between exercises
+              {!isComboJoker && (
+                <>
+                  <div className="text-4xl mb-2">{challengeEmoji}</div>
+                  <p className="font-display font-bold text-lg text-foreground mb-3 leading-snug">
+                    {challengeLabel}
                   </p>
+                </>
+              )}
+
+              {isComboJoker ? (
+                <div className="h-[66dvh]">
+                  <JokerComboGrid steps={jokerComboList!} gender={gender} />
                 </div>
               ) : (
                 /* Timer-based challenge */
@@ -375,71 +329,5 @@ export function JokerOverlay({
         </motion.div>
       )}
     </AnimatePresence>
-  );
-}
-
-/**
- * One mini-illustration for a Joker combo step, aligned 1:1 with the numbered
- * list below. Resolves the illustration via resolveExerciseIllustration with
- * the threaded gender so male/female mode shows the correct set. Falls back to
- * the exercise name text if the image fails to load.
- */
-function OverlayMiniIllustration({
-  step,
-  index,
-  gender,
-}: {
-  step: JokerComboStep;
-  index: number;
-  gender: WorkoutGender;
-}) {
-  const [imageFailed, setImageFailed] = useState(false);
-  const src =
-    step.imagePath ?? resolveExerciseIllustration(step.exerciseName, gender);
-
-  return (
-    <div
-      className="relative rounded-lg flex items-center justify-center"
-      style={{
-        background: "#fafafa",
-        border: "1px solid oklch(var(--primary) / 0.18)",
-        padding: "8px",
-        aspectRatio: "1 / 1",
-        minHeight: 0,
-        minWidth: 0,
-      }}
-    >
-      <span
-        className="absolute top-1 left-1.5 font-display font-black"
-        style={{
-          fontSize: "12px",
-          color: "oklch(var(--primary))",
-          zIndex: 2,
-        }}
-      >
-        {index + 1}.
-      </span>
-      {imageFailed ? (
-        <span
-          className="text-center font-display font-bold uppercase leading-tight px-1"
-          style={{
-            fontSize: "12px",
-            color: "oklch(0.20 0.01 var(--neutral-hue))",
-            letterSpacing: "0.3px",
-          }}
-        >
-          {step.exerciseName}
-        </span>
-      ) : (
-        <img
-          src={src}
-          alt={step.exerciseName}
-          loading="lazy"
-          className="w-full h-full"
-          style={{ objectFit: "contain" }}
-          onError={() => setImageFailed(true)}
-        />
-      )}
-    </div>
   );
 }
